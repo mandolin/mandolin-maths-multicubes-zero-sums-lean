@@ -8,14 +8,29 @@ theorem signedResidue_indicator (x : ℤ) :
   have h : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega
   rcases h with h|h|h <;> simp [signedResidue, residueNat, h]
 
+private theorem residue_count_sum (xs : List ℤ) :
+    ((xs.map signedResidue).sum : ℤ) =
+      ((xs.map (residueNat 3)).count 1 : ℤ) -
+      ((xs.map (residueNat 3)).count 2 : ℤ) := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, List.count_cons]
+    rw [ih, signedResidue_indicator]
+    by_cases h1 : residueNat 3 x = 1 <;>
+      by_cases h2 : residueNat 3 x = 2 <;>
+      simp [h1, h2] <;> omega
+
 theorem five_residue_balance (a b c d e : ℤ)
     (h : a^3+b^3+c^3+d^3+e^3 = 0) :
     let xs := [a,b,c,d,e].map (residueNat 3)
     xs.count 1 = xs.count 2 := by
   have hb := five_signed_balance a b c d e h
-  simp only [signedResidue_indicator] at hb
-  simp only [List.map_cons, List.map_nil, List.count_cons, List.count_nil]
-  split_ifs at * <;> omega
+  have hc := residue_count_sum [a,b,c,d,e]
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hc
+  change ([a,b,c,d,e].map (residueNat 3)).count 1 =
+    ([a,b,c,d,e].map (residueNat 3)).count 2
+  omega
 
 theorem integer_three_witness (a b c d e : ℤ)
     (h : a^3+b^3+c^3+d^3+e^3 = 0)
