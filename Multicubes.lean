@@ -16,3 +16,6 @@ import Multicubes.BezoutRecovery
 import Multicubes.AtlasPolynomial
 import Multicubes.AtlasGate
 import Multicubes.AtlasInterpolation
+import Multicubes.AtlasLeaf
+import Multicubes.AtlasLeafControl
+import Multicubes.AtlasCollinear
