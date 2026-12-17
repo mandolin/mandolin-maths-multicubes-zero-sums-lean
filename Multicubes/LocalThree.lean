@@ -7,7 +7,9 @@ def signedResidue (x : ℤ) : ℤ :=
 theorem signedResidue_bounds (x : ℤ) :
     -1 ≤ signedResidue x ∧ signedResidue x ≤ 1 := by
   unfold signedResidue
-  split <;> try split <;> omega
+  split
+  · norm_num
+  · split <;> norm_num
 
 theorem cube_signed_mod9 (x : ℤ) :
     x^3 % 9 = signedResidue x % 9 := by
