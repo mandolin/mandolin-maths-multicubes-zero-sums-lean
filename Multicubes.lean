@@ -25,3 +25,4 @@ import Multicubes.LocalThree
 import Multicubes.LocalResidueCount
 import Multicubes.LocalWitness
 import Multicubes.LocalThreeCertificate
+import Multicubes.LocalTwoCertificate0
