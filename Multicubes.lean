@@ -41,3 +41,4 @@ import Multicubes.LocalThreeBridge
 import Multicubes.LocalUnitBridge
 import Multicubes.LocalAnyUnit
 import Multicubes.SecantInverse
+import Multicubes.SecantChain
