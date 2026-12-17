@@ -7,3 +7,4 @@ import Multicubes.Composition
 import Multicubes.ExactScale
 import Multicubes.PairedFive
 import Multicubes.Permutation
+import Multicubes.Family
