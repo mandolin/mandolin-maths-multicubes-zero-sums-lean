@@ -23,3 +23,4 @@ import Multicubes.V3Labels
 import Multicubes.V3LeafInput
 import Multicubes.LocalThree
 import Multicubes.LocalResidueCount
+import Multicubes.LocalWitness
