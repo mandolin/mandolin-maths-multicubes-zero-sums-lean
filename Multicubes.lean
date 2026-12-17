@@ -44,3 +44,4 @@ import Multicubes.SecantInverse
 import Multicubes.SecantChain
 import Multicubes.SecantChainInverse
 import Multicubes.SecantFactorControl
+import Multicubes.SecantBezout
