@@ -30,6 +30,7 @@ theorem five_residue_balance (a b c d e : ℤ)
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero] at hc
   change ([a,b,c,d,e].map (residueNat 3)).count 1 =
     ([a,b,c,d,e].map (residueNat 3)).count 2
+  simp only [List.map_cons, List.map_nil] at ⊢
   omega
 
 theorem integer_three_witness (a b c d e : ℤ)
