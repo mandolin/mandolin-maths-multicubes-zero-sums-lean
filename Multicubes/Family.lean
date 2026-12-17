@@ -16,8 +16,10 @@ theorem exactCover_of_finite_index {n : ℕ} (I : Type) [Fintype I]
   · intro x hx
     obtain ⟨j, t, ht⟩ := hr x hx
     refine ⟨e j, ?_⟩
-    simpa only [Equiv.symm_apply_apply] using
-      (show ∃ t : Fin (r j) → ℤ, evaluate (F j) t = x from ⟨t, ht⟩)
+    change ∃ t : Fin (r (e.symm (e j))) → ℤ,
+      evaluate (F (e.symm (e j))) t = x
+    rw [e.symm_apply_apply j]
+    exact ⟨t, ht⟩
 
 theorem five_cover_from_general {k : ℕ}
     (r : Fin k → ℕ) (F : (j : Fin k) → PolyMap (r j) 5)
