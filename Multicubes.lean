@@ -21,3 +21,4 @@ import Multicubes.AtlasLeafControl
 import Multicubes.AtlasCollinear
 import Multicubes.V3Labels
 import Multicubes.V3LeafInput
+import Multicubes.LocalThree
