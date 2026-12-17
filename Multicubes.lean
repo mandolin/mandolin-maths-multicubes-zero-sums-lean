@@ -13,3 +13,6 @@ import Multicubes.AtlasTree
 import Multicubes.AtlasSelector
 import Multicubes.AtlasRecovery
 import Multicubes.BezoutRecovery
+import Multicubes.AtlasPolynomial
+import Multicubes.AtlasGate
+import Multicubes.AtlasInterpolation
