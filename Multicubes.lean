@@ -33,3 +33,4 @@ import Multicubes.LocalTwoCertificate4
 import Multicubes.LocalTwoCertificate5
 import Multicubes.LocalTwoCertificate6
 import Multicubes.LocalTwoCertificate7
+import Multicubes.LocalCertificateUnion
