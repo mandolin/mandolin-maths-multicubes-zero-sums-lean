@@ -8,3 +8,4 @@ import Multicubes.ExactScale
 import Multicubes.PairedFive
 import Multicubes.Permutation
 import Multicubes.Family
+import Multicubes.AtlasComposition
