@@ -50,6 +50,8 @@ theorem two_center_reverse {n : ℕ} (x y z : Fin n → ℤ)
   rw [secant_involution_scaled (secant x y) z hz]
   change secant (scaledPoint (mixed z (secant x y)^3) (secant x y)) y = _
   rw [secant_scaled, secant_involution_scaled x y hy]
-  rfl
+  funext i
+  simp only [scaledPoint]
+  ring
 
 end Multicubes
