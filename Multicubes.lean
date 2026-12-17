@@ -6,3 +6,4 @@ import Multicubes.PolynomialSecant
 import Multicubes.Composition
 import Multicubes.ExactScale
 import Multicubes.PairedFive
+import Multicubes.Permutation
