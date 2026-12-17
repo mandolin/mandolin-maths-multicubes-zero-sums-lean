@@ -6,12 +6,14 @@ def residueNat (m : ℕ) (x : ℤ) : ℕ := (x % (m : ℤ)).toNat
 theorem residueNat_bound (m : ℕ) (hm : 0 < m) (x : ℤ) :
     residueNat m x < m := by
   unfold residueNat
-  omega
+  exact (Int.toNat_lt_of_ne_zero (Nat.ne_of_gt hm)).2
+    (Int.emod_lt_of_pos x (by exact_mod_cast hm))
 
 theorem residueNat_congr (m : ℕ) (hm : 0 < m) (x : ℤ) :
     x ≡ (residueNat m x : ℤ) [ZMOD (m : ℤ)] := by
+  have hmz : (m : ℤ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
   unfold residueNat Int.ModEq
-  omega
+  rw [Int.toNat_of_nonneg (Int.emod_nonneg x hmz), Int.emod_emod]
 
 theorem integer_two_witness (a b c d e : ℤ)
     (h : a^3+b^3+c^3+d^3+e^3 = 0)
