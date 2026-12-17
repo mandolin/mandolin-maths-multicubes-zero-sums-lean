@@ -4,7 +4,7 @@ namespace Multicubes
 
 abbrev PolyMap (r n : ℕ) := Fin n → MvPolynomial (Fin r) ℤ
 
-def evaluate {r n : ℕ} (F : PolyMap r n) (t : Fin r → ℤ) :
+noncomputable def evaluate {r n : ℕ} (F : PolyMap r n) (t : Fin r → ℤ) :
     Fin n → ℤ := fun i => MvPolynomial.eval t (F i)
 
 def IsZeroMap {r n : ℕ} (F : PolyMap r n) : Prop :=
