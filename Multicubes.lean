@@ -45,3 +45,4 @@ import Multicubes.SecantChain
 import Multicubes.SecantChainInverse
 import Multicubes.SecantFactorControl
 import Multicubes.SecantBezout
+import Multicubes.RecoveryCoprime
