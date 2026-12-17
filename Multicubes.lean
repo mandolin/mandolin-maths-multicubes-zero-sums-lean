@@ -49,3 +49,4 @@ import Multicubes.RecoveryCoprime
 import Multicubes.SevenStageCRT
 import Multicubes.SevenStageCRTRecovery
 import Multicubes.SevenStageTemplates
+import Multicubes.JetQuotient
