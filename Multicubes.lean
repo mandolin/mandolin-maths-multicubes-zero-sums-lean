@@ -10,3 +10,6 @@ import Multicubes.Permutation
 import Multicubes.Family
 import Multicubes.AtlasComposition
 import Multicubes.AtlasTree
+import Multicubes.AtlasSelector
+import Multicubes.AtlasRecovery
+import Multicubes.BezoutRecovery
