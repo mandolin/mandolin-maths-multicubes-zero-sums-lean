@@ -47,3 +47,4 @@ import Multicubes.SecantFactorControl
 import Multicubes.SecantBezout
 import Multicubes.RecoveryCoprime
 import Multicubes.SevenStageCRT
+import Multicubes.SevenStageCRTRecovery
