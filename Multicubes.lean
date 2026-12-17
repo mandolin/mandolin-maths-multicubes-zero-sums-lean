@@ -48,3 +48,4 @@ import Multicubes.SecantBezout
 import Multicubes.RecoveryCoprime
 import Multicubes.SevenStageCRT
 import Multicubes.SevenStageCRTRecovery
+import Multicubes.SevenStageTemplates
