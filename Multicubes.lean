@@ -24,3 +24,4 @@ import Multicubes.V3LeafInput
 import Multicubes.LocalThree
 import Multicubes.LocalResidueCount
 import Multicubes.LocalWitness
+import Multicubes.LocalThreeCertificate
