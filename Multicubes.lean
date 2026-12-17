@@ -36,3 +36,4 @@ import Multicubes.LocalTwoCertificate7
 import Multicubes.LocalCertificateUnion
 import Multicubes.LocalReduction
 import Multicubes.LocalNormalize
+import Multicubes.LocalIntegerBridge
