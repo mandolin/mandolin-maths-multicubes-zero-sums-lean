@@ -77,3 +77,4 @@ import Multicubes.RR1296Sample
 import Multicubes.RR1296Norm
 import Multicubes.RR1296Dimensions
 import Multicubes.RR1296CertificateShape
+import Multicubes.RR1296ResidualSample
