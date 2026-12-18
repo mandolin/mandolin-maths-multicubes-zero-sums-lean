@@ -75,3 +75,4 @@ import Multicubes.DeltaPrimitive
 import Multicubes.RR1296Labels
 import Multicubes.RR1296Sample
 import Multicubes.RR1296Norm
+import Multicubes.RR1296Dimensions
