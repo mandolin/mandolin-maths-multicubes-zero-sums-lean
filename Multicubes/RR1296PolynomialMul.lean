@@ -4,8 +4,9 @@ namespace Multicubes
 theorem rrPoly_mul_coeff_range (a b : List RRField) (i : ℕ) :
     (rrPoly a * rrPoly b).coeff i =
       ∑ j ∈ Finset.range (i+1), rrCoeff a j * rrCoeff b (i-j) := by
-  rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ]
+  rw [Polynomial.coeff_mul]
   simp only [rrPoly_coeff]
+  exact Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun j k => rrCoeff a j * rrCoeff b k) i
 
 theorem rrPoly_mul_coeff_outside (a b : List RRField) (i : ℕ)
     (hi : a.length + b.length - 1 ≤ i) :
@@ -25,7 +26,10 @@ theorem rrPoly_mul (a b : List RRField) :
   rw [rrPoly_coeff]
   by_cases hi : i < a.length + b.length - 1
   · rw [rrMul_coeff_inside _ _ _ hi, rrPoly_mul_coeff_range]
-    simp [Finset.sum_range]
+    change ((List.range (i+1)).map (fun j => rrCoeff a j * rrCoeff b (i-j))).sum = _
+    induction (i+1) with
+    | zero => simp
+    | succ n ih => rw [List.range_succ, List.map_append, List.sum_append, Finset.sum_range_succ, ih]; simp
   · have h := Nat.le_of_not_gt hi
     rw [rrMul_coeff_outside _ _ _ h, rrPoly_mul_coeff_outside _ _ _ h]
 end Multicubes
