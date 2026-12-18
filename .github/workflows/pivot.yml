@@ -15,4 +15,4 @@ jobs:
           build: false
           test: false
           lint: false
-      - run: lake build Multicubes.PivotBlock Multicubes.PivotRecovery Multicubes.PivotSpecialization
+      - run: lake build Multicubes.PivotBlock Multicubes.PivotRecovery Multicubes.PivotSpecialization Multicubes.RR1296Labels Multicubes.RR1296Sample Multicubes.RR1296Norm
