@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'Multicubes/RR1296InverseCase*.lean'
+      - 'certificates/rr-inverse/*.zip'
+      - '.github/workflows/rr-inverse-batches.yml'
   workflow_dispatch:
 jobs:
   verify:
@@ -20,6 +22,22 @@ jobs:
           build: false
           test: false
           lint: false
+      - name: Extract certificate archives
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, re
+          for archive in sorted(pathlib.Path('certificates/rr-inverse').glob('*.zip')):
+              with zipfile.ZipFile(archive) as z:
+                  for member in z.infolist():
+                      name = pathlib.PurePosixPath(member.filename).name
+                      if not re.fullmatch(r'RR1296InverseCase[0-9]+\.lean', name):
+                          continue
+                      dest = pathlib.Path('Multicubes') / name
+                      data = z.read(member)
+                      if dest.exists() and dest.read_bytes() != data:
+                          raise ValueError(f'Conflicting certificate: {name}')
+                      dest.write_bytes(data)
+          PY
       - name: Verify assigned cases
         env:
           GROUP: ${{ matrix.group }}
