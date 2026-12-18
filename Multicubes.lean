@@ -54,3 +54,6 @@ import Multicubes.JetGeneral
 import Multicubes.DeltaOffset
 import Multicubes.GammaOffset
 import Multicubes.SlotCorrection
+import Multicubes.JetPowerFactor
+import Multicubes.SlotPower
+import Multicubes.GammaCoverage
