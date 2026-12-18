@@ -7,5 +7,5 @@ theorem gamma_Q_choice (H S Q : ℤ)
   obtain ⟨q,hq⟩ := hq
   refine ⟨-q*u,-q*v,?_⟩
   rw [hq]
-  linear_combination 3*q*huv
+  linear_combination -3*q*huv
 end Multicubes

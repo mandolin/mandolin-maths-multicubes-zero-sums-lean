@@ -1,0 +1,18 @@
+name: Lean gamma track
+on:
+  push:
+    paths:
+      - 'Multicubes/**'
+      - '.github/workflows/gamma.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - run: lake build Multicubes.GammaCoverage Multicubes.GammaRecovery
