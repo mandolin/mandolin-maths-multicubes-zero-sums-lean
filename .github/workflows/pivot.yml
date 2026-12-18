@@ -15,4 +15,4 @@ jobs:
           build: false
           test: false
           lint: false
-      - run: lake build Multicubes.PivotBlock
+      - run: lake build Multicubes.PivotBlock Multicubes.PivotRecovery

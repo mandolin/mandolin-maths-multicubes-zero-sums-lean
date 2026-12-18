@@ -66,3 +66,6 @@ import Multicubes.DeltaAffine
 import Multicubes.PivotBlock
 import Multicubes.GammaAffineEquiv
 import Multicubes.DeltaAffineEquiv
+import Multicubes.PivotRecovery
+import Multicubes.GammaPower
+import Multicubes.DeltaUnscaled
