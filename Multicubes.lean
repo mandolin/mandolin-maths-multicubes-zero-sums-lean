@@ -83,3 +83,4 @@ import Multicubes.RR1296Quotient
 import Multicubes.RR1296QuotientBatch
 import Multicubes.RR1296QuotientBridge
 import Multicubes.RR1296QuotientGlobal
+import Multicubes.RR1296Convolution
