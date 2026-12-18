@@ -79,3 +79,4 @@ import Multicubes.RR1296Dimensions
 import Multicubes.RR1296CertificateShape
 import Multicubes.RR1296ResidualSample
 import Multicubes.RR1296ResidualBatch1
+import Multicubes.RR1296Quotient
