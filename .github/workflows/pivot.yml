@@ -20,4 +20,4 @@ jobs:
           build: false
           test: false
           lint: false
-      - run: lake build Multicubes.PivotBlock Multicubes.PivotRecovery Multicubes.PivotSpecialization Multicubes.RR1296Labels Multicubes.RR1296Sample Multicubes.RR1296Norm Multicubes.RR1296Dimensions Multicubes.RR1296CertificateShape Multicubes.RR1296ResidualSample
+      - run: lake build Multicubes.PivotBlock Multicubes.PivotRecovery Multicubes.PivotSpecialization Multicubes.RR1296Labels Multicubes.RR1296Sample Multicubes.RR1296Norm Multicubes.RR1296Dimensions Multicubes.RR1296CertificateShape Multicubes.RR1296ResidualSample Multicubes.RR1296ResidualBatch1
