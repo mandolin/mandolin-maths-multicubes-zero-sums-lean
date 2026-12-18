@@ -53,3 +53,4 @@ import Multicubes.JetQuotient
 import Multicubes.JetGeneral
 import Multicubes.DeltaOffset
 import Multicubes.GammaOffset
+import Multicubes.SlotCorrection
