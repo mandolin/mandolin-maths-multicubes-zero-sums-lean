@@ -88,3 +88,4 @@ import Multicubes.RR1296Polynomial
 import Multicubes.RR1296PolynomialMul
 import Multicubes.RR1296PolynomialDvd
 import Multicubes.RR1296DvdAll
+import Multicubes.RR1296InverseCheck
