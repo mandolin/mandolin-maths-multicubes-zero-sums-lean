@@ -2,7 +2,8 @@ name: Lean pivot track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/Pivot*.lean'
+      - 'Multicubes/RR1296*.lean'
       - '.github/workflows/pivot.yml'
   workflow_dispatch:
 jobs:

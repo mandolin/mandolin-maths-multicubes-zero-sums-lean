@@ -2,7 +2,8 @@ name: Lean crt track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/SevenStage*.lean'
+      - 'Multicubes/Jet*.lean'
       - '.github/workflows/crt.yml'
   workflow_dispatch:
 jobs:

@@ -2,7 +2,7 @@ name: Lean atlas track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/Atlas*.lean'
       - '.github/workflows/atlas.yml'
   workflow_dispatch:
 jobs:

@@ -2,7 +2,7 @@ name: Lean delta track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/Delta*.lean'
       - '.github/workflows/delta.yml'
   workflow_dispatch:
 jobs:

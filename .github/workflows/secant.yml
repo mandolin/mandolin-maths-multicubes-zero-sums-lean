@@ -2,7 +2,7 @@ name: Lean secant track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/Secant*.lean'
       - '.github/workflows/secant.yml'
   workflow_dispatch:
 jobs:

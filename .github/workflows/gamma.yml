@@ -2,7 +2,7 @@ name: Lean gamma track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/Gamma*.lean'
       - '.github/workflows/gamma.yml'
   workflow_dispatch:
 jobs:

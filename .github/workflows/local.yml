@@ -2,7 +2,7 @@ name: Lean local track
 on:
   push:
     paths:
-      - 'Multicubes/**'
+      - 'Multicubes/Local*.lean'
       - '.github/workflows/local.yml'
   workflow_dispatch:
 jobs:
