@@ -1,0 +1,36 @@
+name: RR1296 inverse batches
+on:
+  push:
+    paths:
+      - 'Multicubes/RR1296InverseCase*.lean'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: Verify assigned cases
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          shopt -s nullglob
+          targets=()
+          for f in Multicubes/RR1296InverseCase*.lean; do
+            s=${f##*Case}
+            s=${s%.lean}
+            if ((10#$s % 8 == GROUP)); then
+              targets+=("Multicubes.RR1296InverseCase$s")
+            fi
+          done
+          if (( ${#targets[@]} )); then lake build "${targets[@]}"; fi
