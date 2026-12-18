@@ -7,7 +7,7 @@ theorem pivotBlock_scaled_recovery (A : Matrix n n R) (B : Matrix n k R)
     pivotBlock A B y = (A.det • x, A.det • y) := by
   have hh : B.mulVec y = -(A.mulVec x) := by
     apply eq_neg_of_add_eq_zero_left
-    exact h
+    simpa only [add_comm] using h
   simp only [pivotBlock, pivotVector_adjugate, hh, Matrix.mulVec_neg, neg_neg,
     Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec]
 end Multicubes
