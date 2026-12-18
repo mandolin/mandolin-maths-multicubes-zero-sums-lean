@@ -60,3 +60,6 @@ import Multicubes.GammaCoverage
 import Multicubes.DeltaRecovery
 import Multicubes.GammaRecovery
 import Multicubes.SlotScale
+import Multicubes.PivotKernel
+import Multicubes.GammaAffine
+import Multicubes.DeltaAffine
