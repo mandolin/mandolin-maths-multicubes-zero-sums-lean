@@ -15,4 +15,4 @@ jobs:
           build: false
           test: false
           lint: false
-      - run: lake build Multicubes.DeltaAffineEquiv Multicubes.SlotPower Multicubes.SlotScale Multicubes.DeltaUnscaled
+      - run: lake build Multicubes.DeltaAffineEquiv Multicubes.SlotPower Multicubes.SlotScale Multicubes.DeltaUnscaled Multicubes.DeltaPrimitive

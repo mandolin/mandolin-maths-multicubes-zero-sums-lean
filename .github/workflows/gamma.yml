@@ -15,4 +15,4 @@ jobs:
           build: false
           test: false
           lint: false
-      - run: lake build Multicubes.GammaCoverage Multicubes.GammaAffineEquiv Multicubes.GammaPower
+      - run: lake build Multicubes.GammaCoverage Multicubes.GammaAffineEquiv Multicubes.GammaPower Multicubes.GammaExactChoice

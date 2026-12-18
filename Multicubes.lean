@@ -69,3 +69,6 @@ import Multicubes.DeltaAffineEquiv
 import Multicubes.PivotRecovery
 import Multicubes.GammaPower
 import Multicubes.DeltaUnscaled
+import Multicubes.PivotSpecialization
+import Multicubes.GammaExactChoice
+import Multicubes.DeltaPrimitive
