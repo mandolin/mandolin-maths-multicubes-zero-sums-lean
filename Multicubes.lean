@@ -86,3 +86,4 @@ import Multicubes.RR1296QuotientGlobal
 import Multicubes.RR1296Convolution
 import Multicubes.RR1296Polynomial
 import Multicubes.RR1296PolynomialMul
+import Multicubes.RR1296PolynomialDvd
