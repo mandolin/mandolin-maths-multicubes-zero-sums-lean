@@ -63,3 +63,6 @@ import Multicubes.SlotScale
 import Multicubes.PivotKernel
 import Multicubes.GammaAffine
 import Multicubes.DeltaAffine
+import Multicubes.PivotBlock
+import Multicubes.GammaAffineEquiv
+import Multicubes.DeltaAffineEquiv
