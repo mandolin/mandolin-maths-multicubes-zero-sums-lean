@@ -52,3 +52,4 @@ import Multicubes.SevenStageTemplates
 import Multicubes.JetQuotient
 import Multicubes.JetGeneral
 import Multicubes.DeltaOffset
+import Multicubes.GammaOffset
