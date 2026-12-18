@@ -81,3 +81,4 @@ import Multicubes.RR1296ResidualSample
 import Multicubes.RR1296ResidualBatch1
 import Multicubes.RR1296Quotient
 import Multicubes.RR1296QuotientBatch
+import Multicubes.RR1296QuotientBridge
