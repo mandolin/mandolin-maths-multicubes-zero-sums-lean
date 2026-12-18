@@ -7,7 +7,9 @@ theorem rrQuotCheck_identity {r z q : List RRField}
   ext i
   have hc := rrQuotCheck_all_coeff h i
   simp only [← rrPoly_coeff, rrPoly_mul] at hc
-  simpa [pow_succ, Polynomial.coeff_add, Polynomial.coeff_sub,
+  have hz : rrPoly z ^ 3 = rrPoly z * rrPoly z * rrPoly z := by ring
+  rw [hz]
+  simpa only [Polynomial.coeff_add, Polynomial.coeff_sub,
     Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_one] using hc
 
 theorem rrQuotCheck_dvd {r z q : List RRField}
