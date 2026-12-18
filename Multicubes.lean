@@ -57,3 +57,6 @@ import Multicubes.SlotCorrection
 import Multicubes.JetPowerFactor
 import Multicubes.SlotPower
 import Multicubes.GammaCoverage
+import Multicubes.DeltaRecovery
+import Multicubes.GammaRecovery
+import Multicubes.SlotScale
