@@ -18,8 +18,13 @@ theorem rrInverseCheck_det {n : ℕ} {A B : Matrix (Fin n) (Fin n) RRField}
   rw [Matrix.det_mul, Matrix.det_one] at hd
   intro hz
   rw [hz, zero_mul] at hd
-  exact zero_ne_one hd
+  exact (show (0 : RRField) ≠ 1 by decide) hd
 
 theorem rrInverseCheck_identity_test :
     rrInverseCheck (1 : Matrix (Fin 3) (Fin 3) RRField) 1 = true := by decide
+def rrTestA : Matrix (Fin 2) (Fin 2) RRField := !![1,2;3,7]
+def rrTestB : Matrix (Fin 2) (Fin 2) RRField := !![7,-2;-3,1]
+theorem rrInverseCheck_nontrivial_test : rrInverseCheck rrTestA rrTestB = true := by decide
+theorem rrTestA_det_ne_zero : rrTestA.det ≠ 0 :=
+  rrInverseCheck_det rrInverseCheck_nontrivial_test
 end Multicubes
