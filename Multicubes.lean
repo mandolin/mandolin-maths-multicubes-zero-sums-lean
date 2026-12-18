@@ -95,3 +95,11 @@ import Multicubes.RR1296DvdData04
 import Multicubes.RR1296DvdData05
 import Multicubes.RR1296DvdData06
 import Multicubes.RR1296DvdData07
+import Multicubes.RR1296DvdData08
+import Multicubes.RR1296DvdData09
+import Multicubes.RR1296DvdData10
+import Multicubes.RR1296DvdData11
+import Multicubes.RR1296DvdData12
+import Multicubes.RR1296DvdData13
+import Multicubes.RR1296DvdData14
+import Multicubes.RR1296DvdData15
