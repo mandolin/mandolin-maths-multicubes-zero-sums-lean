@@ -109,13 +109,13 @@ noncomputable def rrFixedJetBlock {K : Type*} [Field K] (u i : K) (g : Fin 9) :
 
 /-- The four variable-point divisors from the original variable() routine,
     with leading coefficients normalized to one. -/
-open Polynomial in
+
 noncomputable def rrVariableDivisor {K : Type*} [Field K]
     (y : Fin 4 → K) (g : Fin 4) : Polynomial K :=
-  if g.val = 0 then X^3 + C (y 0)
-  else if g.val = 1 then X^3 + C ((y 1)⁻¹)
-  else if g.val = 2 then X^6 + C (2*y 2)*X^3 + 1
-  else X^6 + C ((2-y 3)/(2+y 3))
+  if g.val = 0 then Polynomial.X^3 + Polynomial.C (y 0)
+  else if g.val = 1 then Polynomial.X^3 + Polynomial.C ((y 1)⁻¹)
+  else if g.val = 2 then Polynomial.X^6 + Polynomial.C (2*y 2)*Polynomial.X^3 + 1
+  else Polynomial.X^6 + Polynomial.C ((2-y 3)/(2+y 3))
 
 def rrVariableRows : Fin 4 → ℕ := ![3,3,6,6]
 
@@ -131,6 +131,6 @@ open Polynomial in
 theorem rrVariableDivisor_monic {K : Type*} [Field K]
     (y : Fin 4 → K) (g : Fin 4) :
     (rrVariableDivisor y g).Monic := by
-  fin_cases g <;> simp [rrVariableDivisor] <;> monicity
+  fin_cases g <;> simp [rrVariableDivisor] <;> monicity <;> norm_num
 
 end Multicubes
