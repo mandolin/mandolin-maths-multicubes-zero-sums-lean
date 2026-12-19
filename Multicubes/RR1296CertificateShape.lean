@@ -65,4 +65,45 @@ theorem rrSimpleJet_origin {K : Type*} [Field K] (u : K) :
 theorem rrSimpleJet_branch_test :
     rrSimpleJet (2 : ℚ) 5 1 2 0 = -1 := by decide
 
+
+open Polynomial in
+noncomputable def rrWeierstrassJet {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) : K :=
+  let c := u^2*i/2
+  let D : Polynomial K := if g = 2 then X^2 - C (c^2)
+    else X^2 + C c * X + C (c^2)
+  let e := (a+b)/3
+  if h/2 = (a+b)%3 then
+    2^e * (Polynomial.modByMonic (X^(3*e+b)) D).coeff (h%2)
+  else 0
+
+open Polynomial in
+noncomputable def rrQuarticJet {K : Type*} [Field K] (u : K)
+    (g h a b : ℕ) : K :=
+  let m : K := if g = 6 then 1 else -1
+  let D : Polynomial K := X^4 + C (m^3*(u+u^2))*X^3 +
+    C (m^2*(2+u+u^2/2))*X^2 + C (m*(1+u+u^2/2))*X + C (u^2/2)
+  let Z : Polynomial K := C (-1-u/2-u^2/2) +
+    C (m*(-2-3*u/2-u^2))*X +
+    C (m^2*(-1-3*u/2-u^2))*X^2 +
+    C (m^3*(-1-u^2/2))*X^3
+  if h < 4 then
+    (Polynomial.modByMonic (X^a*Z^b) D).coeff h
+  else
+    (2*(a : K)) * (Polynomial.modByMonic (X^(a-1)*Z^(b+2)) D).coeff (h-4) +
+    (b : K) * (Polynomial.modByMonic (X^(a+5)*Z^(b-1)) D).coeff (h-4)
+
+/-- All nine fixed blocks, before clearing row denominators. -/
+noncomputable def rrFixedJet {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) : K :=
+  if g = 2 ∨ g = 3 then rrWeierstrassJet u i g h a b
+  else if g = 6 ∨ g = 7 then rrQuarticJet u g h a b
+  else rrSimpleJet u g h a b
+
+noncomputable def rrFixedJetBlock {K : Type*} [Field K] (u i : K) (g : Fin 9) :
+    Matrix (Fin (rrBlockRows.getD g.val 0)) (Fin 66) K :=
+  fun h j =>
+    let m := (rrMonomials 23).getD j.val (0,0)
+    rrFixedJet u i g.val h.val m.1 m.2
+
 end Multicubes
