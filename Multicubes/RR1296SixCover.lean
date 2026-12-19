@@ -74,4 +74,24 @@ theorem rrTargetMap_injective_of_coefficients {K : Type*} [CommRing K]
   obtain ⟨ha,hb,hc,hd,he,hf⟩ := h a b c d e f hz
   simp [rrSix, ha, hb, hc, hd, he, hf]
 
+
+/-- Separate the imaginary coefficients using a conjugation fixing the real generator. -/
+theorem rrSix_split_conjugate {K : Type*} [Field K] [CharZero K]
+    (u i : K) (hi : i^2 = -1) (σ : K →+* K)
+    (huσ : σ u = u) (hiσ : σ i = -i)
+    (a b c d e f : ℤ)
+    (h : (a : K) + b*u + c*u^2 + d*i + e*u*i + f*u^2*i = 0) :
+    (a : K) + b*u + c*u^2 = 0 ∧ (d : K) + e*u + f*u^2 = 0 := by
+  have hc := congrArg σ h
+  simp only [map_add, map_mul, map_pow, map_intCast, map_zero, huσ, hiσ] at hc
+  have hi0 : i ≠ 0 := by
+    intro hz
+    rw [hz] at hi
+    norm_num at hi
+  constructor
+  · linear_combination (h + hc) / 2
+  · have hz : ((d : K) + e*u + f*u^2) * i = 0 := by
+      linear_combination (h - hc) / 2
+    exact (mul_eq_zero.mp hz).resolve_right hi0
+
 end Multicubes
