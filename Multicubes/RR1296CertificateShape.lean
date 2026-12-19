@@ -162,4 +162,28 @@ theorem rrInverseXsq_identity {K : Type*} [Field K] (c d : K) (hd : d ≠ 0) :
   simp only [map_neg, map_one]
   ring
 
+
+/-- Row selection in the original all_charts routine, including the residual
+    infinity-independent branch block and all eighteen variable rows. -/
+def rrFixedSteps : Fin 9 → ℕ := ![3,3,6,6,1,2,4,4,1]
+
+def rrSelectedRows (b : RRLabel) (g : Fin 9) : ℕ :=
+  if h : g.val < 4 then rrFixedSteps g * (b.1 ⟨g.val,h⟩).val
+  else if h : g.val < 8 then
+    rrFixedSteps g * (b.2 ⟨g.val-4,by omega⟩).val
+  else rrL b
+
+theorem rrSelectedRows_bound :
+    ∀ b : RRLabel, ∀ g : Fin 9,
+      rrSelectedRows b g ≤ rrBlockRows.getD g.val 0 := by decide
+
+theorem rrSelectedRows_total :
+    ∀ b : RRLabel,
+      (∑ g : Fin 9, rrSelectedRows b g) + 18 = rrRowCount (rrN b) := by decide
+
+/-- Use the infinity shift only for the second fixed block. -/
+noncomputable def rrChartFixedEntry {K : Type*} [Field K] (u i : K)
+    (n : ℕ) (g : Fin 9) (h a b : ℕ) : K :=
+  rrFixedJet u i g.val h (if g.val = 1 then a+23-n else a) b
+
 end Multicubes
