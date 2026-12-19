@@ -139,11 +139,11 @@ theorem rrCubic_minpoly_degree {K : Type*} [Field K] [CharZero K]
     (hirr : Irreducible (Polynomial.X^3 - 2 : Polynomial ℚ)) :
     (minpoly ℚ u).natDegree = 3 := by
   have he : Polynomial.aeval u (Polynomial.X^3 - 2 : Polynomial ℚ) = 0 := by
-    simp [hu]
+    simp [hu, map_ofNat]
   have hm : (Polynomial.X^3 - 2 : Polynomial ℚ).Monic := by
-    monicity
-  rw [minpoly.eq_of_irreducible_of_monic hirr he hm]
-  compute_degree
+    monicity <;> norm_num
+  rw [← minpoly.eq_of_irreducible_of_monic hirr he hm]
+  compute_degree <;> norm_num
 
 /-- Combine the two real triples after conjugation. -/
 theorem rrSix_independent_of_cubic {K : Type*} [Field K] [CharZero K]
