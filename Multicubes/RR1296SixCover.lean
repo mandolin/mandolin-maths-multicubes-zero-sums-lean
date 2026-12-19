@@ -104,7 +104,13 @@ theorem rrTriple_independent_of_minpoly {K : Type*} [Field K] [CharZero K]
     Polynomial.C (b : ℚ) * Polynomial.X +
     Polynomial.C (c : ℚ) * Polynomial.X^2
   have hp : Polynomial.aeval u p = 0 := by
-    simpa [p, Polynomial.aeval_def, Polynomial.eval₂_intCast] using h
+    change (Polynomial.aeval u) (Polynomial.C (a : ℚ) +
+      Polynomial.C (b : ℚ) * Polynomial.X +
+      Polynomial.C (c : ℚ) * Polynomial.X^2) = 0
+    rw [map_add, map_add, map_mul, map_mul, map_pow,
+      Polynomial.aeval_C, Polynomial.aeval_C, Polynomial.aeval_C, Polynomial.aeval_X]
+    push_cast
+    exact h
   have hd : minpoly ℚ u ∣ p := minpoly.dvd ℚ u hp
   have hbound : p.natDegree ≤ 2 := by
     dsimp [p]
@@ -116,7 +122,15 @@ theorem rrTriple_independent_of_minpoly {K : Type*} [Field K] [CharZero K]
   have ha := congrArg (fun q : Polynomial ℚ => q.coeff 0) hp0
   have hb := congrArg (fun q : Polynomial ℚ => q.coeff 1) hp0
   have hc := congrArg (fun q : Polynomial ℚ => q.coeff 2) hp0
-  simp [p, Polynomial.coeff_add, Polynomial.coeff_intCast, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow] at ha hb hc
+  change (Polynomial.C (a : ℚ) + Polynomial.C (b : ℚ) * Polynomial.X +
+      Polynomial.C (c : ℚ) * Polynomial.X^2).coeff 0 = _ at ha
+  change (Polynomial.C (a : ℚ) + Polynomial.C (b : ℚ) * Polynomial.X +
+      Polynomial.C (c : ℚ) * Polynomial.X^2).coeff 1 = _ at hb
+  change (Polynomial.C (a : ℚ) + Polynomial.C (b : ℚ) * Polynomial.X +
+      Polynomial.C (c : ℚ) * Polynomial.X^2).coeff 2 = _ at hc
+  simp only [Polynomial.coeff_add, Polynomial.coeff_C, Polynomial.coeff_C_mul,
+    Polynomial.coeff_X, Polynomial.coeff_X_pow, Polynomial.coeff_zero] at ha hb hc
+  norm_num at ha hb hc
   exact ⟨by exact_mod_cast ha, by exact_mod_cast hb, by exact_mod_cast hc⟩
 
 end Multicubes
