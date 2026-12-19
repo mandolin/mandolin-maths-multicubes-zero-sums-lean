@@ -235,4 +235,28 @@ theorem rrComplexTarget_injective (r : ℝ) (hr : r^3 = 2) :
   · simp
   · simp
 
+
+noncomputable def rrRealRoot : ℝ := (2 : ℝ) ^ (1 / 3 : ℝ)
+
+theorem rrRealRoot_cube : rrRealRoot ^ 3 = 2 := by
+  unfold rrRealRoot
+  rw [← Real.rpow_natCast_mul (by norm_num : (0 : ℝ) ≤ 2)]
+  norm_num
+
+noncomputable def rrComplexEmbedding : RRIntegralRing →+* ℂ :=
+  rrTargetMap (rrRealRoot : ℂ) Complex.I
+    (by exact_mod_cast rrRealRoot_cube) Complex.I_sq
+
+theorem rrComplexEmbedding_injective : Function.Injective rrComplexEmbedding :=
+  rrComplexTarget_injective rrRealRoot rrRealRoot_cube
+
+theorem rrComplexEmbedding_eq_zero (x : RRIntegralRing) :
+    rrComplexEmbedding x = 0 ↔ x = 0 := by
+  constructor
+  · intro h
+    apply rrComplexEmbedding_injective
+    simpa only [map_zero] using h
+  · intro h
+    rw [h, map_zero]
+
 end Multicubes
