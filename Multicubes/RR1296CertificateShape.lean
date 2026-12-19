@@ -218,4 +218,34 @@ noncomputable def rrChartMatrix {K : Type*} [Field K] (u i : K)
     ((rrChartRows b).getD r.val (0,0))
     ((rrMonomials (rrN b)).getD j.val (0,0))
 
+
+/-- Independent sparse sample rows transcribed from the original JSON master table,
+    evaluated modulo 100049. The index is the column number, not the monomial exponent. -/
+def rrSimpleSampleRows : List (ℕ × ℕ × List (ℕ × ℕ)) :=
+  [(0,0,[(0,1),(24,78697),(46,84660)]),
+   (0,1,[(1,1),(25,78697),(47,84660)]),
+   (0,2,[(2,1),(26,78697),(48,84660)]),
+   (1,0,[(23,1),(45,21352),(65,84660)]),
+   (1,1,[(22,1),(44,21352),(64,84660)]),
+   (1,2,[(21,1),(43,21352),(63,84660)]),
+   (4,0,(List.range 24).map fun j => (j,if j%2=0 then 1 else 100048)),
+   (4,1,(List.range 22).map fun j => (24+j,if j%2=0 then 1 else 100048)),
+   (5,0,[(0,1),(2,100048),(3,1),(5,100048),(6,1),(8,100048),(9,1),(11,100048),(12,1),(14,100048),(15,1),(17,100048),(18,1),(20,100048),(21,1),(23,100048)]),
+   (5,1,[(1,1),(2,100048),(4,1),(5,100048),(7,1),(8,100048),(10,1),(11,100048),(13,1),(14,100048),(16,1),(17,100048),(19,1),(20,100048),(22,1),(23,100048)]),
+   (5,2,[(24,1),(26,100048),(27,1),(29,100048),(30,1),(32,100048),(33,1),(35,100048),(36,1),(38,100048),(39,1),(41,100048),(42,1),(44,100048),(45,1)]),
+   (5,3,[(25,1),(26,100048),(28,1),(29,100048),(31,1),(32,100048),(34,1),(35,100048),(37,1),(38,100048),(40,1),(41,100048),(43,1),(44,100048)]),
+   (8,0,(List.range 24).map fun j => (j,1)),
+   (8,1,(List.range 22).map fun j => (24+j,1))]
+
+def rrSimpleSampleCheck : Bool :=
+  rrSimpleSampleRows.all fun (g,h,row) =>
+    (List.range 66).all fun j =>
+      let m := (rrMonomials 23).getD j (0,0)
+      let v := (row.find? fun p => p.1 == j).map Prod.snd |>.getD 0
+      rrSimpleJet (42704 : ZMod 100049) g h m.1 m.2 == (v : ZMod 100049)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrSimpleSampleCheck_true : rrSimpleSampleCheck = true := by decide
+
 end Multicubes
