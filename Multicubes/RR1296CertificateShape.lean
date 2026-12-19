@@ -206,7 +206,7 @@ theorem rrChartRows_length :
 /-- Actual chart entry, with the same row and column ordering as all_charts. -/
 noncomputable def rrChartEntry {K : Type*} [Field K] (u i : K)
     (x y : Fin 4 → K) (n : ℕ) (r m : ℕ × ℕ) : K :=
-  if r.1 < 9 then rrChartFixedEntry u i n r.1 r.2 m.1 m.2
+  if h : r.1 < 9 then rrChartFixedEntry u i n ⟨r.1,h⟩ r.2 m.1 m.2
   else if h : r.1 - 9 < 4 then
     rrVariableJet y (rrVariableZ x y) ⟨r.1-9,h⟩ r.2 m.1 m.2
   else 0
