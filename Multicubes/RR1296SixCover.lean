@@ -158,4 +158,44 @@ theorem rrSix_independent_of_cubic {K : Type*} [Field K] [CharZero K]
   obtain ⟨hd,he,hf⟩ := rrTriple_independent_of_minpoly u hdeg d e f hi'
   exact ⟨ha,hb,hc,hd,he,hf⟩
 
+
+/-- The cubic has no rational root, by coprimality of numerator and denominator. -/
+theorem rrCubic_no_rat_root (q : ℚ) : q^3 ≠ 2 := by
+  intro h
+  have hd : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_nz
+  have hq : (q.num : ℚ) / (q.den : ℚ) = q := Rat.num_div_den q
+  have he : (q.num : ℚ)^3 = 2 * (q.den : ℚ)^3 := by
+    rw [← hq] at h
+    rw [div_pow, div_eq_iff (pow_ne_zero 3 hd)] at h
+    exact h
+  have hz : q.num^3 = 2 * (q.den : ℤ)^3 := by exact_mod_cast he
+  have hn : q.num % 2 = 0 := by
+    have hh : q.num^3 % 2 = 0 := by rw [hz]; omega
+    simp only [Int.pow_emod] at hh
+    have hb : 0 ≤ q.num % 2 ∧ q.num % 2 < 2 := by omega
+    rcases (show q.num % 2 = 0 ∨ q.num % 2 = 1 by omega) with h0 | h1
+    · exact h0
+    · rw [h1] at hh
+      norm_num at hh
+  have hd' : (q.den : ℤ) % 2 = 0 := by
+    have hn' : q.num = 2 * (q.num / 2) := by omega
+    rw [hn'] at hz
+    have hh : (q.den : ℤ)^3 % 2 = 0 := by
+      have hx : (q.den : ℤ)^3 = 4 * (q.num / 2)^3 := by
+        nlinarith [hz]
+      rw [hx]
+      omega
+    simp only [Int.pow_emod] at hh
+    rcases (show (q.den : ℤ) % 2 = 0 ∨ (q.den : ℤ) % 2 = 1 by omega) with h0 | h1
+    · exact h0
+    · rw [h1] at hh
+      norm_num at hh
+  have hnum : 2 ∣ q.num.natAbs := by
+    exact Int.natAbs_dvd_natAbs.mpr (Int.dvd_iff_emod_eq_zero.mpr hn : (2 : ℤ) ∣ q.num)
+  have hden : 2 ∣ q.den := by
+    exact_mod_cast (Int.dvd_iff_emod_eq_zero.mpr hd' : (2 : ℤ) ∣ (q.den : ℤ))
+  have hg := Nat.dvd_gcd hnum hden
+  rw [q.reduced.gcd_eq_one] at hg
+  norm_num at hg
+
 end Multicubes
