@@ -40,4 +40,18 @@ theorem rrSix_surjective (x : RRIntegralRing) :
     · refine ⟨-d,-e,-f,a,b,c,?_⟩
       rw [map_mul,ha]
       exact rrSix_mul_i a b c d e f
+
+/-- A target separating the six normal-form coefficients is faithful. -/
+theorem rrTargetMap_injective_of_six {K : Type*} [CommRing K]
+    (u i : K) (hu : u^3 = 2) (hi : i^2 = -1)
+    (h : ∀ a b c d e f : ℤ,
+      rrTargetMap u i hu hi (rrSix a b c d e f) = 0 →
+      rrSix a b c d e f = 0) :
+    Function.Injective (rrTargetMap u i hu hi) := by
+  intro x y hxy
+  obtain ⟨a,b,c,d,e,f,hs⟩ := rrSix_surjective (x - y)
+  have hz : rrTargetMap u i hu hi (rrSix a b c d e f) = 0 := by
+    rw [← hs, map_sub, hxy, sub_self]
+  exact sub_eq_zero.mp (hs.trans (h a b c d e f hz))
+
 end Multicubes
