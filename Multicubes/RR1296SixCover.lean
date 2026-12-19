@@ -132,4 +132,30 @@ theorem rrTriple_independent_of_minpoly {K : Type*} [Field K] [CharZero K]
   norm_num at ha hb hc
   exact ⟨by exact_mod_cast ha, by exact_mod_cast hb, by exact_mod_cast hc⟩
 
+
+/-- An irreducible cubic with root u is its monic minimal polynomial. -/
+theorem rrCubic_minpoly_degree {K : Type*} [Field K] [CharZero K]
+    (u : K) (hu : u^3 = 2)
+    (hirr : Irreducible (Polynomial.X^3 - 2 : Polynomial ℚ)) :
+    (minpoly ℚ u).natDegree = 3 := by
+  have he : Polynomial.aeval u (Polynomial.X^3 - 2 : Polynomial ℚ) = 0 := by
+    simp [hu]
+  have hm : (Polynomial.X^3 - 2 : Polynomial ℚ).Monic := by
+    monicity
+  rw [minpoly.eq_of_irreducible_of_monic hirr he hm]
+  compute_degree
+
+/-- Combine the two real triples after conjugation. -/
+theorem rrSix_independent_of_cubic {K : Type*} [Field K] [CharZero K]
+    (u i : K) (hi : i^2 = -1) (σ : K →+* K)
+    (huσ : σ u = u) (hiσ : σ i = -i)
+    (hdeg : (minpoly ℚ u).natDegree = 3)
+    (a b c d e f : ℤ)
+    (h : (a : K) + b*u + c*u^2 + d*i + e*u*i + f*u^2*i = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ e = 0 ∧ f = 0 := by
+  obtain ⟨hr, hi'⟩ := rrSix_split_conjugate u i hi σ huσ hiσ a b c d e f h
+  obtain ⟨ha,hb,hc⟩ := rrTriple_independent_of_minpoly u hdeg a b c hr
+  obtain ⟨hd,he,hf⟩ := rrTriple_independent_of_minpoly u hdeg d e f hi'
+  exact ⟨ha,hb,hc,hd,he,hf⟩
+
 end Multicubes
