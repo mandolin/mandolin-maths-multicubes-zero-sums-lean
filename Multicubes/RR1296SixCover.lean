@@ -225,4 +225,14 @@ theorem rrTargetMap_injective_cubic {K : Type*} [Field K] [CharZero K]
   exact rrSix_independent_of_cubic u i hi σ huσ hiσ
     (rrCubic_minpoly_degree u hu rrCubic_irreducible)
 
+
+/-- The complex realization is faithful for any real cube root of two. -/
+theorem rrComplexTarget_injective (r : ℝ) (hr : r^3 = 2) :
+    Function.Injective
+      (rrTargetMap (r : ℂ) Complex.I
+        (by exact_mod_cast hr) Complex.I_sq) := by
+  apply rrTargetMap_injective_cubic (σ := Complex.conjAe.toRingHom)
+  · simp
+  · simp
+
 end Multicubes
