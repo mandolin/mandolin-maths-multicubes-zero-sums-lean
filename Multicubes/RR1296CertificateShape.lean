@@ -173,10 +173,14 @@ def rrSelectedRows (b : RRLabel) (g : Fin 9) : ℕ :=
     rrFixedSteps g * (b.2 ⟨g.val-4,by omega⟩).val
   else rrL b
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem rrSelectedRows_bound :
     ∀ b : RRLabel, ∀ g : Fin 9,
       rrSelectedRows b g ≤ rrBlockRows.getD g.val 0 := by decide
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem rrSelectedRows_total :
     ∀ b : RRLabel,
       (∑ g : Fin 9, rrSelectedRows b g) + 18 = rrRowCount (rrN b) := by decide
