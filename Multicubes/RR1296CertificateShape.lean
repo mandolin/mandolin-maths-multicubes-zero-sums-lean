@@ -158,7 +158,8 @@ theorem rrInverseXsq_identity {K : Type*} [Field K] (c d : K) (hd : d ≠ 0) :
       Polynomial.C (-d⁻¹) * (Polynomial.X^6 + Polynomial.C c * Polynomial.X^3 + Polynomial.C d) := by
   have h : (-d⁻¹)*d = (-1 : K) := by rw [neg_mul, inv_mul_cancel₀ hd]
   unfold rrInverseXsq
-  rw [mul_add, mul_add, mul_add, ← map_mul, h, map_neg, map_one]
+  rw [mul_add, mul_add, mul_add, ← map_mul, h]
+  simp only [map_neg, map_one]
   ring
 
 end Multicubes
