@@ -252,4 +252,24 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem rrSimpleSampleCheck_true : rrSimpleSampleCheck = true := by decide
 
+
+/-- Explicit coefficient formula for the first variable block, using s³ = -y. -/
+def rrVariableFirstCoeff {K : Type*} [Field K] (x y : K)
+    (h a b : ℕ) : K :=
+  if a % 3 = h then (-y)^(a/3) * x^b else 0
+
+/-- The first three rows of the original case-0000 pivot, in column order. -/
+def rrFirstPivotRows : Fin 3 → Fin 18 → ZMod 100049 :=
+  !![1,0,0,44623,0,0,36931,0,0,64934,17361,0,0,20496,0,0,45099,0;
+     0,1,0,0,44623,0,0,36931,0,0,0,17361,0,0,20496,0,0,45099;
+     0,0,1,0,0,44623,0,0,36931,0,0,0,17361,0,0,20496,0,0]
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrFirstPivotRows_check :
+    ∀ h : Fin 3, ∀ j : Fin 18,
+      let m := (rrMonomials 9).getD j.val (0,0)
+      rrVariableFirstCoeff (17361 : ZMod 100049) 55426 h.val m.1 m.2 =
+        rrFirstPivotRows h j := by decide
+
 end Multicubes
