@@ -91,3 +91,4 @@ import Multicubes.RR1296DvdAll
 import Multicubes.RR1296InverseCheck
 import Multicubes.RR1296InverseSpecialization
 import Multicubes.RR1296PivotExtract
+import Multicubes.RR1296IntegralEval
