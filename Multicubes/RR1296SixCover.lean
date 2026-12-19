@@ -264,4 +264,27 @@ theorem rrComplexEmbedding_eq_zero (x : RRIntegralRing) :
   · intro h
     rw [h, map_zero]
 
+
+/-- Transfer a checked finite-field pivot certificate to the complex realization. -/
+theorem rrComplexClearedPivot_det {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) RRIntegralRing)
+    (T : Matrix (Fin n) (Fin n) ℂ) (d : ℂ)
+    (hc : rrComplexEmbedding.mapMatrix A = d • T)
+    (M B : Matrix (Fin n) (Fin n) RRField)
+    (he : ∀ i j, rrQuotientEval (A i j) = M i j)
+    (h : rrInverseCheck M B = true) : T.det ≠ 0 := by
+  exact rrClearedPivot_det rrComplexEmbedding rrComplexEmbedding_injective A T d hc M B he h
+
+theorem rrComplexPivotExtract_det {m k n : ℕ}
+    (J : Matrix (Fin m) (Fin k) RRIntegralRing)
+    (rows : Fin n → Fin m) (cols : Fin n → Fin k)
+    (M B : Matrix (Fin n) (Fin n) RRField)
+    (he : ∀ i j, rrQuotientEval (J (rows i) (cols j)) = M i j)
+    (h : rrInverseCheck M B = true) :
+    (rrComplexEmbedding.mapMatrix (rrPivotExtract J rows cols)).det ≠ 0 := by
+  have hn := rrPivotExtract_det rrQuotientEval J rows cols M B he h
+  rw [← rrComplexEmbedding.map_det]
+  intro hz
+  exact hn ((rrComplexEmbedding_eq_zero _).mp hz)
+
 end Multicubes
