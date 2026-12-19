@@ -237,6 +237,10 @@ def rrSimpleSampleRows : List (ℕ × ℕ × List (ℕ × ℕ)) :=
    (8,0,(List.range 24).map fun j => (j,1)),
    (8,1,(List.range 22).map fun j => (24+j,1))]
 
+private theorem rrSamplePrime : Nat.Prime 100049 := by norm_num
+
+local instance : Fact (Nat.Prime 100049) := ⟨rrSamplePrime⟩
+
 def rrSimpleSampleCheck : Bool :=
   rrSimpleSampleRows.all fun (g,h,row) =>
     (List.range 66).all fun j =>
