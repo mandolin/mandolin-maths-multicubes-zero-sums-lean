@@ -204,7 +204,8 @@ theorem rrCubic_no_rat_root (q : ℚ) : q^3 ≠ 2 := by
 
 
 theorem rrCubic_irreducible : Irreducible (Polynomial.X^3 - 2 : Polynomial ℚ) := by
-  have hC : (2 : Polynomial ℚ) = Polynomial.C 2 := by norm_num
+  have hC : (2 : Polynomial ℚ) = Polynomial.C 2 := by
+    exact (map_ofNat (Polynomial.C : ℚ →+* Polynomial ℚ) 2).symm
   rw [hC]
   apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot
   · have hd : (Polynomial.X^3 - Polynomial.C 2 : Polynomial ℚ).natDegree = 3 := by
