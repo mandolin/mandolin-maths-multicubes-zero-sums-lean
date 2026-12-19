@@ -94,3 +94,4 @@ import Multicubes.RR1296PivotExtract
 import Multicubes.RR1296IntegralEval
 import Multicubes.RR1296QuotientRing
 import Multicubes.RR1296ClearedPivot
+import Multicubes.RR1296SixTerm
