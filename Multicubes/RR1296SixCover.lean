@@ -54,4 +54,24 @@ theorem rrTargetMap_injective_of_six {K : Type*} [CommRing K]
     rw [← hs, map_sub, hxy, sub_self]
   exact sub_eq_zero.mp (hs.trans (h a b c d e f hz))
 
+
+theorem rrTargetMap_six_explicit {K : Type*} [CommRing K]
+    (u i : K) (hu : u^3 = 2) (hi : i^2 = -1)
+    (a b c d e f : ℤ) :
+    rrTargetMap u i hu hi (rrSix a b c d e f) =
+      (a : K) + b * u + c * u^2 + d * i + e * u * i + f * u^2 * i := by
+  simp [rrSix, rrU, rrI, rrTargetMap_mk, rrTargetEval]
+
+theorem rrTargetMap_injective_of_coefficients {K : Type*} [CommRing K]
+    (u i : K) (hu : u^3 = 2) (hi : i^2 = -1)
+    (h : ∀ a b c d e f : ℤ,
+      (a : K) + b * u + c * u^2 + d * i + e * u * i + f * u^2 * i = 0 →
+      a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0 ∧ e = 0 ∧ f = 0) :
+    Function.Injective (rrTargetMap u i hu hi) := by
+  apply rrTargetMap_injective_of_six
+  intro a b c d e f hz
+  rw [rrTargetMap_six_explicit] at hz
+  obtain ⟨ha,hb,hc,hd,he,hf⟩ := h a b c d e f hz
+  simp [rrSix, ha, hb, hc, hd, he, hf]
+
 end Multicubes
