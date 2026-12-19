@@ -190,4 +190,32 @@ noncomputable def rrChartFixedEntry {K : Type*} [Field K] (u i : K)
     (n : ℕ) (g : Fin 9) (h a b : ℕ) : K :=
   rrFixedJet u i g.val h (if g.val = 1 then a+23-n else a) b
 
+
+/-- Ordered row descriptors: fixed blocks first, then the four variable blocks. -/
+def rrChartRows (b : RRLabel) : List (ℕ × ℕ) :=
+  ((List.finRange 9).flatMap fun g =>
+    (List.range (rrSelectedRows b g)).map fun h => (g.val,h)) ++
+  ((List.finRange 4).flatMap fun g =>
+    (List.range (rrVariableRows g)).map fun h => (9+g.val,h))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrChartRows_length :
+    ∀ b : RRLabel, (rrChartRows b).length = rrRowCount (rrN b) := by decide
+
+/-- Actual chart entry, with the same row and column ordering as all_charts. -/
+noncomputable def rrChartEntry {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (n : ℕ) (r m : ℕ × ℕ) : K :=
+  if r.1 < 9 then rrChartFixedEntry u i n r.1 r.2 m.1 m.2
+  else if h : r.1 - 9 < 4 then
+    rrVariableJet y (rrVariableZ x y) ⟨r.1-9,h⟩ r.2 m.1 m.2
+  else 0
+
+noncomputable def rrChartMatrix {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (b : RRLabel) :
+    Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K :=
+  fun r j => rrChartEntry u i x y (rrN b)
+    ((rrChartRows b).getD r.val (0,0))
+    ((rrMonomials (rrN b)).getD j.val (0,0))
+
 end Multicubes
