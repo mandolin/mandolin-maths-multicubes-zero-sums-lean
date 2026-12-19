@@ -106,4 +106,31 @@ noncomputable def rrFixedJetBlock {K : Type*} [Field K] (u i : K) (g : Fin 9) :
     let m := (rrMonomials 23).getD j.val (0,0)
     rrFixedJet u i g.val h.val m.1 m.2
 
+
+/-- The four variable-point divisors from the original variable() routine,
+    with leading coefficients normalized to one. -/
+open Polynomial in
+noncomputable def rrVariableDivisor {K : Type*} [Field K]
+    (y : Fin 4 → K) (g : Fin 4) : Polynomial K :=
+  if g.val = 0 then X^3 + C (y 0)
+  else if g.val = 1 then X^3 + C ((y 1)⁻¹)
+  else if g.val = 2 then X^6 + C (2*y 2)*X^3 + 1
+  else X^6 + C ((2-y 3)/(2+y 3))
+
+def rrVariableRows : Fin 4 → ℕ := ![3,3,6,6]
+
+theorem rrVariableRows_count : (∑ g : Fin 4, rrVariableRows g) = 18 := by decide
+
+open Polynomial in
+noncomputable def rrVariableJet {K : Type*} [Field K]
+    (y : Fin 4 → K) (z : Fin 4 → Polynomial K)
+    (g : Fin 4) (h a b : ℕ) : K :=
+  (Polynomial.modByMonic (X^a * (z g)^b) (rrVariableDivisor y g)).coeff h
+
+open Polynomial in
+theorem rrVariableDivisor_monic {K : Type*} [Field K]
+    (y : Fin 4 → K) (g : Fin 4) :
+    (rrVariableDivisor y g).Monic := by
+  fin_cases g <;> simp [rrVariableDivisor] <;> monicity
+
 end Multicubes
