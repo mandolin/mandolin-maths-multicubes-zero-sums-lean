@@ -202,4 +202,26 @@ theorem rrCubic_no_rat_root (q : ℚ) : q^3 ≠ 2 := by
   rw [q.reduced.gcd_eq_one] at hg
   norm_num at hg
 
+
+theorem rrCubic_irreducible : Irreducible (Polynomial.X^3 - 2 : Polynomial ℚ) := by
+  have hC : (2 : Polynomial ℚ) = Polynomial.C 2 := by norm_num
+  rw [hC]
+  apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot
+  · have hd : (Polynomial.X^3 - Polynomial.C 2 : Polynomial ℚ).natDegree = 3 := by
+      compute_degree!
+    rw [hd]
+    decide
+  · intro q hq
+    rw [Polynomial.IsRoot.def, Polynomial.eval_sub, Polynomial.eval_pow,
+      Polynomial.eval_X, Polynomial.eval_C, sub_eq_zero] at hq
+    exact rrCubic_no_rat_root q hq
+
+theorem rrTargetMap_injective_cubic {K : Type*} [Field K] [CharZero K]
+    (u i : K) (hu : u^3 = 2) (hi : i^2 = -1) (σ : K →+* K)
+    (huσ : σ u = u) (hiσ : σ i = -i) :
+    Function.Injective (rrTargetMap u i hu hi) := by
+  apply rrTargetMap_injective_of_coefficients
+  exact rrSix_independent_of_cubic u i hi σ huσ hiσ
+    (rrCubic_minpoly_degree u hu rrCubic_irreducible)
+
 end Multicubes
