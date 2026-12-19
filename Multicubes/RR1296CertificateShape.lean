@@ -133,4 +133,32 @@ theorem rrVariableDivisor_monic {K : Type*} [Field K]
     (rrVariableDivisor y g).Monic := by
   fin_cases g <;> simp [rrVariableDivisor] <;> monicity <;> norm_num
 
+
+/-- The curve polynomial (s^6-1)/4 used by the original variable routine. -/
+noncomputable def rrBottom {K : Type*} [Field K] : Polynomial K :=
+  Polynomial.C (1/4 : K) * (Polynomial.X^6 - 1)
+
+/-- Explicit inverse of s² modulo s⁶ + c*s³ + d, when d is nonzero. -/
+noncomputable def rrInverseXsq {K : Type*} [Field K] (c d : K) : Polynomial K :=
+  Polynomial.C (-d⁻¹) * (Polynomial.X^4 + Polynomial.C c * Polynomial.X)
+
+noncomputable def rrVariableZ {K : Type*} [Field K]
+    (x y : Fin 4 → K) (g : Fin 4) : Polynomial K :=
+  if g.val = 0 then Polynomial.C (x 0)
+  else if g.val = 1 then Polynomial.C (-x 1) * Polynomial.X^2
+  else
+    let c : K := if g.val = 2 then 2*y 2 else 0
+    let d : K := if g.val = 2 then 1 else (2-y 3)/(2+y 3)
+    let k : K := if g.val = 2 then (x 2)⁻¹ else x 3
+    Polynomial.modByMonic (Polynomial.C k * rrBottom * rrInverseXsq c d)
+      (rrVariableDivisor y g)
+
+theorem rrInverseXsq_identity {K : Type*} [Field K] (c d : K) (hd : d ≠ 0) :
+    Polynomial.X^2 * rrInverseXsq c d - 1 =
+      Polynomial.C (-d⁻¹) * (Polynomial.X^6 + Polynomial.C c * Polynomial.X^3 + Polynomial.C d) := by
+  have h : (-d⁻¹)*d = (-1 : K) := by rw [neg_mul, inv_mul_cancel₀ hd]
+  unfold rrInverseXsq
+  rw [mul_add, mul_add, mul_add, ← map_mul, h, map_neg, map_one]
+  ring
+
 end Multicubes
