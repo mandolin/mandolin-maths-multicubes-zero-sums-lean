@@ -272,4 +272,34 @@ theorem rrFirstPivotRows_check :
       rrVariableFirstCoeff (17361 : ZMod 100049) 55426 h.val m.1 m.2 =
         rrFirstPivotRows h j := by decide
 
+
+open Polynomial in
+theorem rrCubicPower_dvd_sub {K : Type*} [Field K] (y : K) (k : ℕ) :
+    (X^3 + C y : Polynomial K) ∣ X^(3*k) - C ((-y)^k) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    obtain ⟨q,hq⟩ := ih
+    refine ⟨X^3*q + C ((-y)^k), ?_⟩
+    rw [Nat.mul_succ, pow_add, pow_succ, map_mul, map_neg]
+    calc
+      X^(3*k)*X^3 - C ((-y)^k)*(-C y) =
+          X^3*(X^(3*k)-C ((-y)^k)) + (X^3+C y)*C ((-y)^k) := by ring
+      _ = _ := by rw [hq]; ring
+
+open Polynomial in
+theorem rrFirstMonomial_dvd_sub {K : Type*} [Field K] (x y : K) (a b : ℕ) :
+    (X^3 + C y : Polynomial K) ∣
+      X^a * (C x)^b - C ((-y)^(a/3)*x^b)*X^(a%3) := by
+  obtain ⟨q,hq⟩ := rrCubicPower_dvd_sub y (a/3)
+  refine ⟨q * X^(a%3) * (C x)^b, ?_⟩
+  have ha : a = 3*(a/3)+a%3 := by omega
+  conv_lhs => rw [ha, pow_add]
+  rw [map_mul, map_pow]
+  calc
+    X^(3*(a/3))*X^(a%3)*(C x)^b -
+        C ((-y)^(a/3))*(C x)^b*X^(a%3) =
+      (X^(3*(a/3))-C ((-y)^(a/3)))*X^(a%3)*(C x)^b := by ring
+    _ = _ := by rw [hq]; ring
+
 end Multicubes
