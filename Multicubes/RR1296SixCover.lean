@@ -240,8 +240,13 @@ noncomputable def rrRealRoot : ℝ := (2 : ℝ) ^ (1 / 3 : ℝ)
 
 theorem rrRealRoot_cube : rrRealRoot ^ 3 = 2 := by
   unfold rrRealRoot
-  rw [← Real.rpow_natCast_mul (by norm_num : (0 : ℝ) ≤ 2)]
-  norm_num
+  calc
+    ((2 : ℝ) ^ (1 / 3 : ℝ)) ^ (3 : ℕ) =
+        ((2 : ℝ) ^ (1 / 3 : ℝ)) ^ (3 : ℝ) := by
+          exact (Real.rpow_natCast _ 3).symm
+    _ = (2 : ℝ) ^ ((1 / 3 : ℝ) * 3) := by
+          rw [Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+    _ = 2 := by norm_num
 
 noncomputable def rrComplexEmbedding : RRIntegralRing →+* ℂ :=
   rrTargetMap (rrRealRoot : ℂ) Complex.I
