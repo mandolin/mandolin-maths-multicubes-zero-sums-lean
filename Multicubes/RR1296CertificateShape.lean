@@ -32,4 +32,37 @@ theorem rrFiniteMonomials_master :
     ∀ n : Fin 15, (rrMonomials (n.val+9)).all
       (fun m => (rrMonomials 23).contains m) = true := by decide
 
+
+/-- Fixed blocks 0,1,4,5,8 from the original fixed() construction.
+    The parameter u represents the cube root of two. -/
+def rrSimpleJet {K : Type*} [Field K] (u : K)
+    (g h a b : ℕ) : K :=
+  if g = 0 then
+    if a = h then (-u / 2)^b else 0
+  else if g = 1 then
+    if 23-a-2*b = h then (u / 2)^b else 0
+  else if g = 4 then
+    if b = h then (-1)^a else 0
+  else if g = 5 then
+    if b = h/2 then
+      if a%3 = h%2 then 1 else if a%3 = 2 then -1 else 0
+    else 0
+  else if g = 8 then
+    if b = h then 1 else 0
+  else 0
+
+def rrSimpleJetBlock {K : Type*} [Field K] (u : K) (g : Fin 9) :
+    Matrix (Fin (rrBlockRows.getD g.val 0)) (Fin 66) K :=
+  fun h j =>
+    let m := (rrMonomials 23).getD j.val (0,0)
+    rrSimpleJet u g.val h.val m.1 m.2
+
+theorem rrSimpleJet_origin {K : Type*} [Field K] (u : K) :
+    rrSimpleJet u 0 0 0 2 = (u / 2)^2 := by
+  simp [rrSimpleJet]
+  ring
+
+theorem rrSimpleJet_branch_test :
+    rrSimpleJet (2 : ℚ) 5 1 2 0 = -1 := by decide
+
 end Multicubes
