@@ -94,4 +94,29 @@ theorem rrSix_split_conjugate {K : Type*} [Field K] [CharZero K]
       linear_combination (h - hc) / 2
     exact (mul_eq_zero.mp hz).resolve_right hi0
 
+
+/-- A cubic minimal polynomial rules out nonzero quadratic relations. -/
+theorem rrTriple_independent_of_minpoly {K : Type*} [Field K] [CharZero K]
+    (u : K) (hdeg : (minpoly ℚ u).natDegree = 3)
+    (a b c : ℤ) (h : (a : K) + b*u + c*u^2 = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  let p : Polynomial ℚ := Polynomial.C (a : ℚ) +
+    Polynomial.C (b : ℚ) * Polynomial.X +
+    Polynomial.C (c : ℚ) * Polynomial.X^2
+  have hp : Polynomial.aeval u p = 0 := by
+    simpa [p, Polynomial.aeval_def] using h
+  have hd : minpoly ℚ u ∣ p := minpoly.dvd ℚ u hp
+  have hbound : p.natDegree ≤ 2 := by
+    dsimp [p]
+    compute_degree
+  have hp0 : p = 0 := by
+    by_contra hn
+    have hh := Polynomial.natDegree_le_of_dvd hd hn
+    omega
+  have ha := congrArg (fun q : Polynomial ℚ => q.coeff 0) hp0
+  have hb := congrArg (fun q : Polynomial ℚ => q.coeff 1) hp0
+  have hc := congrArg (fun q : Polynomial ℚ => q.coeff 2) hp0
+  simp [p, Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow] at ha hb hc
+  exact ⟨by exact_mod_cast ha, by exact_mod_cast hb, by exact_mod_cast hc⟩
+
 end Multicubes
