@@ -281,7 +281,11 @@ theorem rrCubicPower_dvd_sub {K : Type*} [Field K] (y : K) (k : ℕ) :
   | succ k ih =>
     obtain ⟨q,hq⟩ := ih
     refine ⟨X^3*q + C ((-y)^k), ?_⟩
-    rw [Nat.mul_succ, pow_add, pow_succ, map_mul, map_neg]
+    have hp : (X : Polynomial K)^(3*(k+1)) = X^(3*k)*X^3 := by
+      rw [Nat.mul_succ, pow_add]
+    have hc : C ((-y)^(k+1)) = C ((-y)^k)*(-C y) := by
+      rw [pow_succ, map_mul, map_neg]
+    rw [hp, hc]
     calc
       X^(3*k)*X^3 - C ((-y)^k)*(-C y) =
           X^3*(X^(3*k)-C ((-y)^k)) + (X^3+C y)*C ((-y)^k) := by ring
@@ -294,8 +298,13 @@ theorem rrFirstMonomial_dvd_sub {K : Type*} [Field K] (x y : K) (a b : ℕ) :
   obtain ⟨q,hq⟩ := rrCubicPower_dvd_sub y (a/3)
   refine ⟨q * X^(a%3) * (C x)^b, ?_⟩
   have ha : a = 3*(a/3)+a%3 := by omega
-  conv_lhs => rw [ha, pow_add]
-  rw [map_mul, map_pow]
+  have hp : (X : Polynomial K)^a = X^(3*(a/3))*X^(a%3) := by
+    calc
+      X^a = X^(3*(a/3)+a%3) := congrArg (fun n : ℕ => (X : Polynomial K)^n) ha
+      _ = _ := pow_add _ _ _
+  have hc : C ((-y)^(a/3)*x^b) = C ((-y)^(a/3))*(C x)^b := by
+    rw [map_mul, map_pow]
+  rw [hp, hc]
   calc
     X^(3*(a/3))*X^(a%3)*(C x)^b -
         C ((-y)^(a/3))*(C x)^b*X^(a%3) =
