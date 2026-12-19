@@ -1,0 +1,43 @@
+import Multicubes.RR1296NormalForm
+namespace Multicubes
+noncomputable def rrSix (a b c d e f : ℤ) : RRIntegralRing :=
+  a + b * rrU + c * rrU^2 + d * rrI + e * rrU * rrI + f * rrU^2 * rrI
+
+theorem rrSix_add (a b c d e f A B C D E F : ℤ) :
+    rrSix a b c d e f + rrSix A B C D E F =
+      rrSix (a+A) (b+B) (c+C) (d+D) (e+E) (f+F) := by
+  simp only [rrSix, Int.cast_add]
+  ring
+
+theorem rrSix_mul_u (a b c d e f : ℤ) :
+    rrSix a b c d e f * rrU = rrSix (2*c) a b (2*f) d e := by
+  simp only [rrSix, Int.cast_mul, Int.cast_ofNat]
+  linear_combination (c : RRIntegralRing) * rrU_cube +
+    (f : RRIntegralRing) * rrI * rrU_cube
+
+theorem rrSix_mul_i (a b c d e f : ℤ) :
+    rrSix a b c d e f * rrI = rrSix (-d) (-e) (-f) a b c := by
+  simp only [rrSix, Int.cast_neg]
+  linear_combination ((d : RRIntegralRing) + e * rrU + f * rrU^2) * rrI_square
+
+theorem rrSix_surjective (x : RRIntegralRing) :
+    ∃ a b c d e f : ℤ, x = rrSix a b c d e f := by
+  obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
+  induction p using MvPolynomial.induction_on with
+  | C a =>
+    refine ⟨a,0,0,0,0,0,?_⟩
+    simp [rrSix]
+  | add p q hp hq =>
+    obtain ⟨a,b,c,d,e,f,ha⟩ := hp
+    obtain ⟨A,B,C,D,E,F,hb⟩ := hq
+    exact ⟨a+A,b+B,c+C,d+D,e+E,f+F,by rw [map_add,ha,hb,rrSix_add]⟩
+  | mul_X p j hp =>
+    obtain ⟨a,b,c,d,e,f,ha⟩ := hp
+    fin_cases j
+    · refine ⟨2*c,a,b,2*f,d,e,?_⟩
+      rw [map_mul,ha]
+      exact rrSix_mul_u a b c d e f
+    · refine ⟨-d,-e,-f,a,b,c,?_⟩
+      rw [map_mul,ha]
+      exact rrSix_mul_i a b c d e f
+end Multicubes

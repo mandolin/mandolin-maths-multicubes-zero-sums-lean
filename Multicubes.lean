@@ -97,3 +97,4 @@ import Multicubes.RR1296ClearedPivot
 import Multicubes.RR1296SixTerm
 import Multicubes.RR1296TargetMap
 import Multicubes.RR1296NormalForm
+import Multicubes.RR1296SixCover
