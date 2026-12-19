@@ -171,12 +171,13 @@ theorem rrCubic_no_rat_root (q : ℚ) : q^3 ≠ 2 := by
   have hz : q.num^3 = 2 * (q.den : ℤ)^3 := by exact_mod_cast he
   have hn : q.num % 2 = 0 := by
     have hh : q.num^3 % 2 = 0 := by rw [hz]; omega
-    simp only [Int.pow_emod] at hh
-    have hb : 0 ≤ q.num % 2 ∧ q.num % 2 < 2 := by omega
-    rcases (show q.num % 2 = 0 ∨ q.num % 2 = 1 by omega) with h0 | h1
-    · exact h0
-    · rw [h1] at hh
-      norm_num at hh
+    by_contra hne
+    have hx : q.num = 2 * (q.num / 2) + 1 := by omega
+    have hp : q.num^3 = 2 * (4*(q.num/2)^3 + 6*(q.num/2)^2 + 3*(q.num/2)) + 1 := by
+      calc
+        q.num^3 = (2 * (q.num / 2) + 1)^3 := congrArg (fun z : ℤ => z^3) hx
+        _ = _ := by ring
+    omega
   have hd' : (q.den : ℤ) % 2 = 0 := by
     have hn' : q.num = 2 * (q.num / 2) := by omega
     rw [hn'] at hz
@@ -185,11 +186,14 @@ theorem rrCubic_no_rat_root (q : ℚ) : q^3 ≠ 2 := by
         nlinarith [hz]
       rw [hx]
       omega
-    simp only [Int.pow_emod] at hh
-    rcases (show (q.den : ℤ) % 2 = 0 ∨ (q.den : ℤ) % 2 = 1 by omega) with h0 | h1
-    · exact h0
-    · rw [h1] at hh
-      norm_num at hh
+    by_contra hne
+    let t : ℤ := (q.den : ℤ) / 2
+    have hx : (q.den : ℤ) = 2*t+1 := by dsimp [t]; omega
+    have hp : (q.den : ℤ)^3 = 2*(4*t^3+6*t^2+3*t)+1 := by
+      calc
+        (q.den : ℤ)^3 = (2*t+1)^3 := congrArg (fun z : ℤ => z^3) hx
+        _ = _ := by ring
+    omega
   have hnum : 2 ∣ q.num.natAbs := by
     exact Int.natAbs_dvd_natAbs.mpr (Int.dvd_iff_emod_eq_zero.mpr hn : (2 : ℤ) ∣ q.num)
   have hden : 2 ∣ q.den := by
