@@ -109,8 +109,7 @@ theorem rrTriple_independent_of_minpoly {K : Type*} [Field K] [CharZero K]
       Polynomial.C (c : ℚ) * Polynomial.X^2) = 0
     rw [map_add, map_add, map_mul, map_mul, map_pow,
       Polynomial.aeval_C, Polynomial.aeval_C, Polynomial.aeval_C, Polynomial.aeval_X]
-    push_cast
-    exact h
+    simpa only [map_intCast] using h
   have hd : minpoly ℚ u ∣ p := minpoly.dvd ℚ u hp
   have hbound : p.natDegree ≤ 2 := by
     dsimp [p]
