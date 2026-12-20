@@ -681,4 +681,28 @@ set_option maxHeartbeats 0 in
 theorem rrCaseZeroVariablePivot_check :
     ∀ r j : Fin 18, rrCaseZeroVariablePivot r j = rrA0000 r j := by decide
 
+
+theorem rrCaseZeroVariablePivot_eq : rrCaseZeroVariablePivot = rrA0000 := by
+  ext r j
+  exact rrCaseZeroVariablePivot_check r j
+
+theorem rrCaseZeroVariablePivot_det : rrCaseZeroVariablePivot.det ≠ 0 := by
+  rw [rrCaseZeroVariablePivot_eq]
+  exact rrDet0000
+
+/-- Transfer the concrete computed pivot entries to the abstract variable Jet. -/
+theorem rrCaseZeroAbstractEntry (r j : Fin 18) :
+    let x : Fin 4 → ZMod 100049 := ![17361,18572,16047,32783]
+    let y : Fin 4 → ZMod 100049 := ![55426,36591,33476,848]
+    let m := (rrMonomials 9).getD j.val (0,0)
+    let g : Fin 4 := if r.val < 3 then 0 else if r.val < 6 then 1 else if r.val < 12 then 2 else 3
+    let h := if r.val < 3 then r.val else if r.val < 6 then r.val-3 else if r.val < 12 then r.val-6 else r.val-12
+    rrVariableJet y (rrVariableZ x y) g h m.1 m.2 = rrA0000 r j := by
+  dsimp only
+  rw [rrVariableCoeffComputable_eq]
+  · exact rrCaseZeroVariablePivot_check r j
+  · split <;> try omega
+    split <;> try omega
+    split <;> omega
+
 end Multicubes
