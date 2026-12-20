@@ -541,4 +541,35 @@ theorem rrSixMul_exact {K : Type*} [Field K] (c d : K) (v w : Fin 6 → K) :
   rw [rrSixDivisor_degree]
   exact lt_of_le_of_lt (rrSixPoly_degree _) (by decide)
 
+
+def rrSixPow {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
+    ℕ → Fin 6 → K
+  | 0 => ![1,0,0,0,0,0]
+  | n+1 => rrSixMul c d (rrSixPow c d v n) v
+
+open Polynomial in
+theorem rrSixPoly_one {K : Type*} [Field K] :
+    rrSixPoly (![1,0,0,0,0,0] : Fin 6 → K) = 1 := by
+  simp [rrSixPoly]
+
+open Polynomial in
+theorem rrSixPoly_reduced {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
+    rrSixPoly v %ₘ (X^6+C c*X^3+C d) = rrSixPoly v := by
+  have hm : (X^6+C c*X^3+C d : Polynomial K).Monic := by monicity <;> norm_num
+  apply (Polynomial.modByMonic_eq_self_iff hm).2
+  rw [rrSixDivisor_degree]
+  exact lt_of_le_of_lt (rrSixPoly_degree _) (by decide)
+
+open Polynomial in
+theorem rrSixPow_exact {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : ℕ) :
+    (rrSixPoly v)^n %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixPow c d v n) := by
+  induction n with
+  | zero =>
+    rw [pow_zero, rrSixPow, ← rrSixPoly_one (K := K)]
+    exact rrSixPoly_reduced c d _
+  | succ n ih =>
+    rw [pow_succ, Polynomial.mul_modByMonic, ih, rrSixPoly_reduced,
+      rrSixMul_exact, rrSixPow]
+
 end Multicubes
