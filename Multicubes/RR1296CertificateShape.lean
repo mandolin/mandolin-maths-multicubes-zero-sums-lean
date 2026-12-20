@@ -1146,4 +1146,31 @@ theorem rrAbstractSamplePivot_det (b : RRLabel)
   rw [rrChartMatrixComputable_eq]
   exact rrSamplePivot_det_of_certificate b cols A hc ha
 
+
+/-- A certificate must identify its actual columns and verify every entry. -/
+def rrPivotMatches (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)))
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField) : Bool :=
+  (List.finRange (rrRowCount (rrN b))).all fun r =>
+    (List.finRange (rrRowCount (rrN b))).all fun j =>
+      decide (rrSampleChart b r (cols j) = A r j)
+
+theorem rrPivotMatches_sound (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)))
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField)
+    (h : rrPivotMatches b cols A = true) :
+    ∀ r j, rrSampleChart b r (cols j) = A r j := by
+  intro r j
+  unfold rrPivotMatches at h
+  have hr := List.all_eq_true.mp h r (by simp)
+  have hj := List.all_eq_true.mp hr j (by simp)
+  exact of_decide_eq_true hj
+
+theorem rrPivotMatches_det (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)))
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField)
+    (h : rrPivotMatches b cols A = true) (ha : A.det ≠ 0) :
+    (rrSamplePivot b cols).det ≠ 0 :=
+  rrSamplePivot_det_of_certificate b cols A (rrPivotMatches_sound b cols A h) ha
+
 end Multicubes
