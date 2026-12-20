@@ -1112,4 +1112,38 @@ theorem rrZeroChartPivot_det : rrZeroChartPivot.det ≠ 0 := by
   rw [he]
   exact rrDet0000
 
+
+/-- Extract a square minor using the actual certificate column indices. -/
+def rrSamplePivot (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b))) :
+    Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField :=
+  fun r j => rrSampleChart b r (cols j)
+
+theorem rrSamplePivot_eq (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)))
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField)
+    (hc : ∀ r j, rrSampleChart b r (cols j) = A r j) :
+    rrSamplePivot b cols = A := by
+  ext r j
+  exact hc r j
+
+theorem rrSamplePivot_det_of_certificate (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)))
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField)
+    (hc : ∀ r j, rrSampleChart b r (cols j) = A r j)
+    (ha : A.det ≠ 0) :
+    (rrSamplePivot b cols).det ≠ 0 := by
+  rw [rrSamplePivot_eq b cols A hc]
+  exact ha
+
+theorem rrAbstractSamplePivot_det (b : RRLabel)
+    (cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)))
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRField)
+    (hc : ∀ r j, rrSampleChart b r (cols j) = A r j)
+    (ha : A.det ≠ 0) :
+    (Matrix.of (fun r j => rrChartMatrix (42704 : RRField) 17682
+      (fun k => (rrPoints k).1) (fun k => (rrPoints k).2) b r (cols j))).det ≠ 0 := by
+  rw [rrChartMatrixComputable_eq]
+  exact rrSamplePivot_det_of_certificate b cols A hc ha
+
 end Multicubes
