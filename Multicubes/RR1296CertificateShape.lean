@@ -1055,11 +1055,15 @@ theorem rrChartEntryComputable_eq {K : Type*} [Field K] (u i : K)
     (x y : Fin 4 → K) (n : ℕ) (r m : ℕ × ℕ)
     (hf : r.1 < 9 → r.2 < 8) (hv : 9 ≤ r.1 → r.2 < 6) :
     rrChartEntry u i x y n r m = rrChartEntryComputable u i x y n r m := by
-  unfold rrChartEntry rrChartEntryComputable
-  split_ifs with h₁ h₂
-  · exact rrFixedComputable_eq u i r.1 r.2 _ m.2 (hf h₁)
-  · exact rrVariableCoeffComputable_eq x y ⟨r.1-9,h₂⟩ r.2 m.1 m.2 (hv (by omega))
-  · rfl
+  by_cases h₁ : r.1 < 9
+  · simpa only [rrChartEntry, rrChartEntryComputable, dif_pos h₁, if_pos h₁,
+      rrChartFixedEntry] using
+      (rrFixedComputable_eq u i r.1 r.2 (if r.1 = 1 then m.1+23-n else m.1) m.2 (hf h₁))
+  · by_cases h₂ : r.1-9 < 4
+    · simpa only [rrChartEntry, rrChartEntryComputable, dif_neg h₁, if_neg h₁,
+        dif_pos h₂] using
+        (rrVariableCoeffComputable_eq x y ⟨r.1-9,h₂⟩ r.2 m.1 m.2 (hv (by omega)))
+    · simp only [rrChartEntry, rrChartEntryComputable, dif_neg h₁, if_neg h₁, dif_neg h₂]
 
 def rrChartMatrixComputable {K : Type*} [Field K] (u i : K)
     (x y : Fin 4 → K) (b : RRLabel) :
