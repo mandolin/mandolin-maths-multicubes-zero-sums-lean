@@ -1086,4 +1086,30 @@ theorem rrChartMatrixComputable_eq {K : Type*} [Field K] (u i : K)
   exact rrChartEntryComputable_eq u i x y (rrN b) _ _
     (rrChartRowBounds b r).1 (rrChartRowBounds b r).2
 
+
+/-- Check the complete zero-label chart's leading square pivot using the
+    unified chart implementation, rather than the separate variable-only code. -/
+def rrZeroLabel : RRLabel := (fun _ => 0, fun _ => 0)
+
+def rrSampleChart (b : RRLabel) :=
+  rrChartMatrixComputable (42704 : RRField) 17682
+    (fun j => (rrPoints j).1) (fun j => (rrPoints j).2) b
+
+def rrZeroChartPivot : Matrix (Fin 18) (Fin 18) RRField :=
+  fun r j => rrSampleChart rrZeroLabel
+    ⟨r.val, by have hr := r.isLt; change r.val < 18; exact hr⟩
+    ⟨j.val, by have hj := j.isLt; change j.val < 24; omega⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrZeroChartPivot_check :
+    ∀ r j : Fin 18, rrZeroChartPivot r j = rrA0000 r j := by decide
+
+theorem rrZeroChartPivot_det : rrZeroChartPivot.det ≠ 0 := by
+  have he : rrZeroChartPivot = rrA0000 := by
+    ext r j
+    exact rrZeroChartPivot_check r j
+  rw [he]
+  exact rrDet0000
+
 end Multicubes
