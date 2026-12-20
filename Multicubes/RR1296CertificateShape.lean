@@ -705,4 +705,51 @@ theorem rrCaseZeroAbstractEntry (r j : Fin 18) :
     split <;> try omega
     split <;> omega
 
+
+/-- Companion recurrence for X²+pX+q, used in both Weierstrass blocks. -/
+def rrTwoStep {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) : Fin 2 → K :=
+  ![-q*v 1, v 0-p*v 1]
+
+def rrTwoIter {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) :
+    ℕ → Fin 2 → K
+  | 0 => v
+  | n+1 => rrTwoStep p q (rrTwoIter p q v n)
+
+open Polynomial in
+noncomputable def rrTwoPoly {K : Type*} [Field K] (v : Fin 2 → K) : Polynomial K :=
+  C (v 0)+C (v 1)*X
+
+open Polynomial in
+theorem rrTwoStep_identity {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) :
+    X * rrTwoPoly v - rrTwoPoly (rrTwoStep p q v) =
+      (X^2+C p*X+C q)*C (v 1) := by
+  simp [rrTwoPoly, rrTwoStep, sub_eq_add_neg, Polynomial.C_add,
+    Polynomial.C_mul, Polynomial.C_neg]
+  ring
+
+open Polynomial in
+theorem rrTwoIter_dvd {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) (n : ℕ) :
+    (X^2+C p*X+C q : Polynomial K) ∣
+      X^n * rrTwoPoly v - rrTwoPoly (rrTwoIter p q v n) := by
+  induction n with
+  | zero => simp [rrTwoIter]
+  | succ n ih =>
+    obtain ⟨z,hz⟩ := ih
+    refine ⟨X*z+C (rrTwoIter p q v n 1), ?_⟩
+    have hs := rrTwoStep_identity p q (rrTwoIter p q v n)
+    simp only [rrTwoIter, pow_succ]
+    calc
+      X^n*X*rrTwoPoly v - rrTwoPoly (rrTwoStep p q (rrTwoIter p q v n)) =
+        X*(X^n*rrTwoPoly v-rrTwoPoly (rrTwoIter p q v n)) +
+        (X*rrTwoPoly (rrTwoIter p q v n)-rrTwoPoly (rrTwoStep p q (rrTwoIter p q v n))) := by ring
+      _ = _ := by rw [hz, hs]; ring
+
+open Polynomial in
+theorem rrTwoIter_mod {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) (n : ℕ) :
+    (X^n * rrTwoPoly v) %ₘ (X^2+C p*X+C q) =
+      rrTwoPoly (rrTwoIter p q v n) %ₘ (X^2+C p*X+C q) := by
+  apply Polynomial.modByMonic_eq_of_dvd_sub
+  · monicity <;> norm_num
+  · exact rrTwoIter_dvd p q v n
+
 end Multicubes
