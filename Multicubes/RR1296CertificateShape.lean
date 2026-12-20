@@ -344,4 +344,31 @@ theorem rrVariableFirstCoeff_eq {K : Type*} [Field K]
   rw [Polynomial.coeff_C_mul_X_pow]
   simp only [rrVariableFirstCoeff, eq_comm]
 
+
+/-- The second variable block reduces s^(a+2b) modulo s³+y⁻¹. -/
+def rrVariableSecondCoeff {K : Type*} [Field K] (x y : K)
+    (h a b : ℕ) : K :=
+  rrVariableFirstCoeff (-x) y⁻¹ h (a+2*b) b
+
+open Polynomial in
+theorem rrSecondMonomial_rearrange {K : Type*} [Field K] (x : K) (a b : ℕ) :
+    (X^a * (C (-x)*X^2)^b : Polynomial K) =
+      X^(a+2*b)*(C (-x))^b := by
+  rw [mul_pow, ← pow_mul, pow_add]
+  ring
+
+open Polynomial in
+theorem rrVariableSecondCoeff_eq {K : Type*} [Field K]
+    (x y : Fin 4 → K) (h a b : ℕ) :
+    rrVariableJet y (rrVariableZ x y) 1 h a b =
+      rrVariableSecondCoeff (x 1) (y 1) h a b := by
+  have hz : rrVariableZ x y 1 = C (-x 1)*X^2 := by
+    simp [rrVariableZ]
+  have hd : rrVariableDivisor y 1 = X^3+C ((y 1)⁻¹) := by
+    simp [rrVariableDivisor]
+  unfold rrVariableJet
+  rw [hz, hd, rrSecondMonomial_rearrange, rrFirstMonomial_mod]
+  rw [Polynomial.coeff_C_mul_X_pow]
+  simp only [rrVariableSecondCoeff, rrVariableFirstCoeff, eq_comm]
+
 end Multicubes
