@@ -329,8 +329,8 @@ theorem rrFirstMonomial_mod {K : Type*} [Field K] (x y : K) (a b : ℕ) :
   have hc : (C ((-y)^(a/3)*x^b) : Polynomial K).degree ≤ 0 := Polynomial.degree_C_le
   have hr : a%3 < 3 := Nat.mod_lt _ (by decide)
   calc
-    (C ((-y)^(a/3)*x^b) : Polynomial K).degree + (a%3 : WithBot ℕ) ≤
-        0 + (a%3 : WithBot ℕ) := add_le_add_right hc _
+    (C ((-y)^(a/3)*x^b) : Polynomial K).degree + ((a%3 : ℕ) : WithBot ℕ) ≤
+        0 + ((a%3 : ℕ) : WithBot ℕ) := add_le_add_right hc _
     _ < 3 := by simpa using hr
 
 open Polynomial in
@@ -340,7 +340,7 @@ theorem rrVariableFirstCoeff_eq {K : Type*} [Field K]
       rrVariableFirstCoeff (x 0) (y 0) h a b := by
   simp only [rrVariableJet, rrVariableZ, rrVariableDivisor, Fin.val_zero, if_true]
   rw [rrFirstMonomial_mod]
-  simp [rrVariableFirstCoeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
-    eq_comm]
+  rw [Polynomial.coeff_C_mul_X_pow]
+  simp only [rrVariableFirstCoeff, eq_comm]
 
 end Multicubes
