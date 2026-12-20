@@ -1,0 +1,54 @@
+name: RR1296 parallel linkage
+on:
+  push:
+    paths:
+      - '.github/workflows/rr1296-parallel-link.yml'
+  workflow_dispatch:
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        batch: [1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Generate independent linkage batch
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib
+          batch=int(os.environ['BATCH'])
+          ids=range(batch*24,(batch+1)*24)
+          lines=['import Multicubes.RR1296CertificateShape']
+          lines += [f'import Multicubes.RR1296InverseCase{k:04d}' for k in ids]
+          lines += ['namespace Multicubes','set_option maxRecDepth 100000','set_option maxHeartbeats 0']
+          for k in ids:
+              s=f'{k:04d}'
+              t=k%81
+              a=[t//27,t//9%3,t//3%3,t%3]
+              t=k//81
+              b=[t//8,t//4%2,t//2%2,t%2]
+              lines += [
+                f'def rrParallelLabel{s} : RRLabel := (![ {",".join(map(str,b))} ], ![ {",".join(map(str,a))} ])',
+                f'def rrParallelCols{s} : Fin (rrRowCount (rrN rrParallelLabel{s})) → Fin (rrColumnCount (rrN rrParallelLabel{s})) :=',
+                '  fun j => ⟨j.val, by have hj := j.isLt; unfold rrRowCount at hj; unfold rrColumnCount; omega⟩',
+                f'theorem rrParallelMatch{s} : rrPivotMatches rrParallelLabel{s} rrParallelCols{s} rrA{s} = true := by decide',
+                f'theorem rrParallelDet{s} : (rrSamplePivot rrParallelLabel{s} rrParallelCols{s}).det ≠ 0 :=',
+                f'  rrPivotMatches_det _ _ _ rrParallelMatch{s} rrDet{s}']
+          lines += ['end Multicubes']
+          pathlib.Path('Multicubes/RR1296ParallelBatch.lean').write_text('\n'.join(lines)+'\n')
+          PY
+      - name: Verify independent batch
+        run: lake build Multicubes.RR1296ParallelBatch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linkage-source-${{ matrix.batch }}
+          path: Multicubes/RR1296ParallelBatch.lean
