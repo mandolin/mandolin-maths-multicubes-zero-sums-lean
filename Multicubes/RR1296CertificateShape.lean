@@ -330,7 +330,8 @@ theorem rrFirstMonomial_mod {K : Type*} [Field K] (x y : K) (a b : ℕ) :
   have hr : a%3 < 3 := Nat.mod_lt _ (by decide)
   calc
     (C ((-y)^(a/3)*x^b) : Polynomial K).degree + ((a%3 : ℕ) : WithBot ℕ) ≤
-        0 + ((a%3 : ℕ) : WithBot ℕ) := add_le_add_right hc _
+        0 + ((a%3 : ℕ) : WithBot ℕ) := by
+      simpa only [add_comm] using (add_le_add_right hc ((a%3 : ℕ) : WithBot ℕ))
     _ < 3 := by simpa using hr
 
 open Polynomial in
