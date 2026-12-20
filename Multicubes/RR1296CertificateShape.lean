@@ -1,4 +1,5 @@
 import Multicubes.RR1296Dimensions
+import Multicubes.RR1296InverseCase0000
 namespace Multicubes
 def rrColumnCount (n : ℕ) := 3*n-3
 def rrRowCount (n : ℕ) := 3*n-9
@@ -666,5 +667,18 @@ theorem rrVariableCoeffComputable_eq {K : Type*} [Field K]
     simpa only [map_one] using rrSixVariableCoeff_exact (2*y 2) 1 (x 2)⁻¹ ⟨h,hh⟩ a b
   · have he := rrSixVariableCoeff_exact (0 : K) ((2-y 3)/(2+y 3)) (x 3) ⟨h,hh⟩ a b
     simpa [rrVariableJet, rrVariableZ, rrVariableDivisor, rrVariableCoeffComputable, hh] using he
+
+
+def rrCaseZeroVariablePivot : Matrix (Fin 18) (Fin 18) (ZMod 100049) :=
+  fun r j =>
+    let m := (rrMonomials 9).getD j.val (0,0)
+    let g : Fin 4 := if r.val < 3 then 0 else if r.val < 6 then 1 else if r.val < 12 then 2 else 3
+    let h := if r.val < 3 then r.val else if r.val < 6 then r.val-3 else if r.val < 12 then r.val-6 else r.val-12
+    rrVariableCoeffComputable ![17361,18572,16047,32783] ![55426,36591,33476,848] g h m.1 m.2
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrCaseZeroVariablePivot_check :
+    ∀ r j : Fin 18, rrCaseZeroVariablePivot r j = rrA0000 r j := by decide
 
 end Multicubes
