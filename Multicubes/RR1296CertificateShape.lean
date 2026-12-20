@@ -311,4 +311,36 @@ theorem rrFirstMonomial_dvd_sub {K : Type*} [Field K] (x y : K) (a b : ℕ) :
       (X^(3*(a/3))-C ((-y)^(a/3)))*X^(a%3)*(C x)^b := by ring
     _ = _ := by rw [hq]; ring
 
+
+open Polynomial in
+theorem rrFirstMonomial_mod {K : Type*} [Field K] (x y : K) (a b : ℕ) :
+    (X^a * (C x)^b : Polynomial K) %ₘ (X^3+C y) =
+      C ((-y)^(a/3)*x^b)*X^(a%3) := by
+  have hm : (X^3+C y : Polynomial K).Monic := by monicity <;> norm_num
+  rw [Polynomial.modByMonic_eq_of_dvd_sub hm (rrFirstMonomial_dvd_sub x y a b)]
+  apply (Polynomial.modByMonic_eq_self_iff hm).2
+  have hd : (X^3+C y : Polynomial K).degree = 3 := by
+    rw [Polynomial.degree_add_eq_left_of_degree_lt]
+    · simp
+    · exact lt_of_le_of_lt Polynomial.degree_C_le (by simp)
+  rw [hd]
+  apply lt_of_le_of_lt (Polynomial.degree_mul_le _ _)
+  rw [Polynomial.degree_X_pow]
+  have hc : (C ((-y)^(a/3)*x^b) : Polynomial K).degree ≤ 0 := Polynomial.degree_C_le
+  have hr : a%3 < 3 := Nat.mod_lt _ (by decide)
+  calc
+    (C ((-y)^(a/3)*x^b) : Polynomial K).degree + (a%3 : WithBot ℕ) ≤
+        0 + (a%3 : WithBot ℕ) := add_le_add_right hc _
+    _ < 3 := by simpa using hr
+
+open Polynomial in
+theorem rrVariableFirstCoeff_eq {K : Type*} [Field K]
+    (x y : Fin 4 → K) (h a b : ℕ) :
+    rrVariableJet y (rrVariableZ x y) 0 h a b =
+      rrVariableFirstCoeff (x 0) (y 0) h a b := by
+  simp only [rrVariableJet, rrVariableZ, rrVariableDivisor, Fin.val_zero, if_true]
+  rw [rrFirstMonomial_mod]
+  simp [rrVariableFirstCoeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
+    eq_comm]
+
 end Multicubes
