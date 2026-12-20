@@ -1,0 +1,36 @@
+name: RR1296 linkage diagnostics
+on:
+  push:
+    paths:
+      - '.github/workflows/rr1296-link-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Collect all jobs and failed logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api --paginate "repos/$REPO/actions/runs/50649719427/jobs?per_page=100&filter=latest" --jq '.jobs[] | [.id,.name,.status,.conclusion] | @tsv' > jobs.tsv
+          cat jobs.tsv
+          mkdir -p failed
+          while IFS=$'\t' read -r id name status conclusion; do
+            if [ "$conclusion" != success ]; then
+              gh api "repos/$REPO/actions/jobs/$id/logs" > "failed/$id.log" || true
+              echo "=== $name ($id) ==="
+              grep -Ei 'error:|\[error\]|killed|shutdown signal|traceback|no space' "failed/$id.log" | tail -30 || true
+            fi
+          done < jobs.tsv
+          echo '### Job totals' >> "$GITHUB_STEP_SUMMARY"
+          cut -f4 jobs.tsv | sort | uniq -c | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-linkage-diagnostics
+          path: |
+            jobs.tsv
+            failed/
