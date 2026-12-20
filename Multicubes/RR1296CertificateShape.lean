@@ -641,4 +641,30 @@ theorem rrSixVariableCoeff_exact {K : Type*} [Field K] (c d k : K)
     ← Polynomial.mul_modByMonic, rrSixIter_coeff]
   rfl
 
+
+def rrVariableCoeffComputable {K : Type*} [Field K] (x y : Fin 4 → K)
+    (g : Fin 4) (h a b : ℕ) : K :=
+  if g.val = 0 then rrVariableFirstCoeff (x 0) (y 0) h a b
+  else if g.val = 1 then rrVariableSecondCoeff (x 1) (y 1) h a b
+  else if hh : h < 6 then
+    if g.val = 2 then rrSixVariableCoeff (2*y 2) 1 (x 2)⁻¹ ⟨h,hh⟩ a b
+    else rrSixVariableCoeff 0 ((2-y 3)/(2+y 3)) (x 3) ⟨h,hh⟩ a b
+  else 0
+
+open Polynomial in
+theorem rrVariableCoeffComputable_eq {K : Type*} [Field K]
+    (x y : Fin 4 → K) (g : Fin 4) (h a b : ℕ) (hh : h < 6) :
+    rrVariableJet y (rrVariableZ x y) g h a b =
+      rrVariableCoeffComputable x y g h a b := by
+  fin_cases g
+  · exact rrVariableFirstCoeff_eq x y h a b
+  · exact rrVariableSecondCoeff_eq x y h a b
+  · change ((X^a * ((C ((x 2)⁻¹) * rrBottom * rrInverseXsq (2*y 2) 1) %ₘ
+        (X^6+C (2*y 2)*X^3+1))^b) %ₘ (X^6+C (2*y 2)*X^3+1)).coeff h = _
+    simp only [rrVariableCoeffComputable, Fin.val_two, Fin.val_zero, Fin.val_one,
+      Nat.reduceEqDiff, if_false, if_true, dif_pos hh]
+    simpa only [map_one] using rrSixVariableCoeff_exact (2*y 2) 1 (x 2)⁻¹ ⟨h,hh⟩ a b
+  · have he := rrSixVariableCoeff_exact (0 : K) ((2-y 3)/(2+y 3)) (x 3) ⟨h,hh⟩ a b
+    simpa [rrVariableJet, rrVariableZ, rrVariableDivisor, rrVariableCoeffComputable, hh] using he
+
 end Multicubes
