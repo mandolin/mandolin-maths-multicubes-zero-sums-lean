@@ -584,7 +584,8 @@ open Polynomial in
 theorem rrSixBottom_identity {K : Type*} [Field K] (c d : K) :
     (rrBottom : Polynomial K) - rrSixPoly (rrSixBottomVec c d) =
       (X^6+C c*X^3+C d)*C (1/4 : K) := by
-  simp [rrBottom, rrSixPoly, rrSixBottomVec]
+  simp [rrBottom, rrSixPoly, rrSixBottomVec, div_eq_mul_inv, sub_eq_add_neg,
+    Polynomial.C_add, Polynomial.C_mul, Polynomial.C_neg]
   ring
 
 open Polynomial in
