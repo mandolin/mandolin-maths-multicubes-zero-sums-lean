@@ -951,4 +951,53 @@ theorem rrFourMul_exact {K : Type*} [Field K] (d v w : Fin 4 → K) :
   rw [Polynomial.modByMonic_eq_of_dvd_sub (rrFourDivisor_monic d) (rrFourMul_dvd d v w)]
   exact rrFourReduced d _
 
+
+def rrFourPow {K : Type*} [Field K] (d v : Fin 4 → K) : ℕ → Fin 4 → K
+  | 0 => ![1,0,0,0]
+  | n+1 => rrFourMul d (rrFourPow d v n) v
+
+open Polynomial in
+theorem rrFourPoly_one {K : Type*} [Field K] :
+    rrFourPoly (![1,0,0,0] : Fin 4 → K) = 1 := by simp [rrFourPoly]
+
+open Polynomial in
+theorem rrFourPow_exact {K : Type*} [Field K] (d v : Fin 4 → K) (n : ℕ) :
+    (rrFourPoly v)^n %ₘ (X^4+rrFourPoly d) = rrFourPoly (rrFourPow d v n) := by
+  induction n with
+  | zero =>
+    rw [pow_zero, rrFourPow, ← rrFourPoly_one (K := K)]
+    exact rrFourReduced d _
+  | succ n ih =>
+    rw [pow_succ, Polynomial.mul_modByMonic, ih, rrFourReduced, rrFourMul_exact, rrFourPow]
+
+def rrFourJetD {K : Type*} [Field K] (u m : K) : Fin 4 → K :=
+  ![u^2/2, m*(1+u+u^2/2), m^2*(2+u+u^2/2), m^3*(u+u^2)]
+
+def rrFourJetZ {K : Type*} [Field K] (u m : K) : Fin 4 → K :=
+  ![-1-u/2-u^2/2, m*(-2-3*u/2-u^2), m^2*(-1-3*u/2-u^2), m^3*(-1-u^2/2)]
+
+def rrFourMonomialCoeff {K : Type*} [Field K] (d z : Fin 4 → K)
+    (a b : ℕ) (h : Fin 4) : K :=
+  rrFourIter d (rrFourPow d z b) a h
+
+open Polynomial in
+theorem rrFourMonomialCoeff_exact {K : Type*} [Field K] (d z : Fin 4 → K)
+    (a b : ℕ) (h : Fin 4) :
+    ((X^a*(rrFourPoly z)^b) %ₘ (X^4+rrFourPoly d)).coeff h.val =
+      rrFourMonomialCoeff d z a b h := by
+  rw [Polynomial.mul_modByMonic, rrFourPow_exact]
+  rw [← rrFourReduced d (rrFourPow d z b), ← Polynomial.mul_modByMonic,
+    rrFourIter_exact, rrFourPoly_coeff]
+  rfl
+
+def rrQuarticComputable {K : Type*} [Field K] (u : K) (g h a b : ℕ) : K :=
+  let m : K := if g = 6 then 1 else -1
+  let d := rrFourJetD u m
+  let z := rrFourJetZ u m
+  if hh : h < 4 then rrFourMonomialCoeff d z a b ⟨h,hh⟩
+  else if hh : h-4 < 4 then
+    (2*(a : K))*rrFourMonomialCoeff d z (a-1) (b+2) ⟨h-4,hh⟩ +
+    (b : K)*rrFourMonomialCoeff d z (a+5) (b-1) ⟨h-4,hh⟩
+  else 0
+
 end Multicubes
