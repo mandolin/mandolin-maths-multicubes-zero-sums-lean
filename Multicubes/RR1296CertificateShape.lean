@@ -371,4 +371,30 @@ theorem rrVariableSecondCoeff_eq {K : Type*} [Field K]
   rw [Polynomial.coeff_C_mul_X_pow]
   simp only [rrVariableSecondCoeff, rrVariableFirstCoeff, eq_comm]
 
+
+/-- One multiplication by X in the six-dimensional quotient, expressed
+    entirely in field arithmetic. -/
+def rrSixStep {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) : Fin 6 → K :=
+  ![-d*v 5, v 0, v 1, v 2-c*v 5, v 3, v 4]
+
+open Polynomial in
+def rrSixPoly {K : Type*} [Field K] (v : Fin 6 → K) : Polynomial K :=
+  C (v 0) + C (v 1)*X + C (v 2)*X^2 + C (v 3)*X^3 +
+    C (v 4)*X^4 + C (v 5)*X^5
+
+open Polynomial in
+theorem rrSixStep_identity {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
+    X * rrSixPoly v - rrSixPoly (rrSixStep c d v) =
+      (X^6 + C c*X^3 + C d)*C (v 5) := by
+  simp [rrSixPoly, rrSixStep]
+  ring
+
+open Polynomial in
+theorem rrSixStep_mod {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
+    (X * rrSixPoly v) %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixStep c d v) %ₘ (X^6+C c*X^3+C d) := by
+  apply Polynomial.modByMonic_eq_of_dvd_sub
+  · monicity <;> norm_num
+  · exact ⟨C (v 5), rrSixStep_identity c d v⟩
+
 end Multicubes
