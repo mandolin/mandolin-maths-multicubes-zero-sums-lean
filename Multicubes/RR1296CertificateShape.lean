@@ -820,4 +820,59 @@ theorem rrWeierstrassComputable_eq {K : Type*} [Field K] (u i : K)
       (3*((a+b)/3)+b) ⟨h%2,Nat.mod_lt _ (by decide)⟩
     exact congrArg (fun z : K => 2^((a+b)/3)*z) he
 
+
+/-- Companion recurrence for a general monic quartic. -/
+def rrFourStep {K : Type*} [Field K] (d : Fin 4 → K) (v : Fin 4 → K) : Fin 4 → K :=
+  ![-d 0*v 3, v 0-d 1*v 3, v 1-d 2*v 3, v 2-d 3*v 3]
+
+def rrFourIter {K : Type*} [Field K] (d : Fin 4 → K) (v : Fin 4 → K) :
+    ℕ → Fin 4 → K
+  | 0 => v
+  | n+1 => rrFourStep d (rrFourIter d v n)
+
+open Polynomial in
+noncomputable def rrFourPoly {K : Type*} [Field K] (v : Fin 4 → K) : Polynomial K :=
+  C (v 0)+C (v 1)*X+C (v 2)*X^2+C (v 3)*X^3
+
+open Polynomial in
+theorem rrFourStep_identity {K : Type*} [Field K] (d v : Fin 4 → K) :
+    X * rrFourPoly v - rrFourPoly (rrFourStep d v) =
+      (X^4+rrFourPoly d)*C (v 3) := by
+  simp [rrFourPoly, rrFourStep, sub_eq_add_neg, Polynomial.C_add,
+    Polynomial.C_mul, Polynomial.C_neg]
+  ring
+
+open Polynomial in
+theorem rrFourIter_dvd {K : Type*} [Field K] (d v : Fin 4 → K) (n : ℕ) :
+    (X^4+rrFourPoly d : Polynomial K) ∣
+      X^n * rrFourPoly v - rrFourPoly (rrFourIter d v n) := by
+  induction n with
+  | zero => simp [rrFourIter]
+  | succ n ih =>
+    obtain ⟨z,hz⟩ := ih
+    refine ⟨X*z+C (rrFourIter d v n 3), ?_⟩
+    have hs := rrFourStep_identity d (rrFourIter d v n)
+    simp only [rrFourIter, pow_succ]
+    calc
+      X^n*X*rrFourPoly v - rrFourPoly (rrFourStep d (rrFourIter d v n)) =
+        X*(X^n*rrFourPoly v-rrFourPoly (rrFourIter d v n)) +
+        (X*rrFourPoly (rrFourIter d v n)-rrFourPoly (rrFourStep d (rrFourIter d v n))) := by ring
+      _ = _ := by rw [hz, hs]; ring
+
+open Polynomial in
+theorem rrFourPoly_degree {K : Type*} [Field K] (v : Fin 4 → K) :
+    (rrFourPoly v).degree ≤ 3 := by
+  unfold rrFourPoly
+  have h0 : (C (v 0)).degree ≤ (3 : WithBot ℕ) :=
+    le_trans Polynomial.degree_C_le (by decide)
+  have h1 : (C (v 1)*X).degree ≤ (3 : WithBot ℕ) := by
+    simpa only [pow_one] using
+      (le_trans (Polynomial.degree_C_mul_X_pow_le 1 (v 1)) (show (1 : WithBot ℕ) ≤ 3 by decide))
+  have h2 : (C (v 2)*X^2).degree ≤ (3 : WithBot ℕ) :=
+    le_trans (Polynomial.degree_C_mul_X_pow_le _ _) (by decide)
+  have h3 : (C (v 3)*X^3).degree ≤ (3 : WithBot ℕ) :=
+    Polynomial.degree_C_mul_X_pow_le _ _
+  repeat' apply le_trans (Polynomial.degree_add_le _ _) (max_le _ _)
+  all_goals assumption
+
 end Multicubes
