@@ -1042,4 +1042,44 @@ theorem rrFixedComputable_eq {K : Type*} [Field K] (u i : K)
   · exact rrQuarticComputable_eq u g h a b hh
   · rfl
 
+
+def rrChartEntryComputable {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (n : ℕ) (r m : ℕ × ℕ) : K :=
+  if r.1 < 9 then
+    rrFixedComputable u i r.1 r.2 (if r.1 = 1 then m.1+23-n else m.1) m.2
+  else if h : r.1-9 < 4 then
+    rrVariableCoeffComputable x y ⟨r.1-9,h⟩ r.2 m.1 m.2
+  else 0
+
+theorem rrChartEntryComputable_eq {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (n : ℕ) (r m : ℕ × ℕ)
+    (hf : r.1 < 9 → r.2 < 8) (hv : 9 ≤ r.1 → r.2 < 6) :
+    rrChartEntry u i x y n r m = rrChartEntryComputable u i x y n r m := by
+  unfold rrChartEntry rrChartEntryComputable
+  split_ifs with h₁ h₂
+  · exact rrFixedComputable_eq u i r.1 r.2 _ m.2 (hf h₁)
+  · exact rrVariableCoeffComputable_eq x y ⟨r.1-9,h₂⟩ r.2 m.1 m.2 (hv (by omega))
+  · rfl
+
+def rrChartMatrixComputable {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (b : RRLabel) :
+    Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K :=
+  fun r j => rrChartEntryComputable u i x y (rrN b)
+    ((rrChartRows b).getD r.val (0,0))
+    ((rrMonomials (rrN b)).getD j.val (0,0))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrChartRowBounds :
+    ∀ b : RRLabel, ∀ r : Fin (rrRowCount (rrN b)),
+      let p := (rrChartRows b).getD r.val (0,0)
+      (p.1 < 9 → p.2 < 8) ∧ (9 ≤ p.1 → p.2 < 6) := by decide
+
+theorem rrChartMatrixComputable_eq {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (b : RRLabel) :
+    rrChartMatrix u i x y b = rrChartMatrixComputable u i x y b := by
+  ext r j
+  exact rrChartEntryComputable_eq u i x y (rrN b) _ _
+    (rrChartRowBounds b r).1 (rrChartRowBounds b r).2
+
 end Multicubes
