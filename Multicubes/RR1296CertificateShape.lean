@@ -303,7 +303,7 @@ theorem rrFirstMonomial_dvd_sub {K : Type*} [Field K] (x y : K) (a b : ℕ) :
       X^a = X^(3*(a/3)+a%3) := congrArg (fun n : ℕ => (X : Polynomial K)^n) ha
       _ = _ := pow_add _ _ _
   have hc : C ((-y)^(a/3)*x^b) = C ((-y)^(a/3))*(C x)^b := by
-    rw [map_mul, map_pow]
+    simp only [Polynomial.C_mul, Polynomial.C_pow]
   rw [hp, hc]
   calc
     X^(3*(a/3))*X^(a%3)*(C x)^b -
