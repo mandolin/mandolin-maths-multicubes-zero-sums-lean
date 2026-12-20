@@ -7,17 +7,37 @@ on:
 jobs:
   link:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '2'
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 16
       matrix:
-        batch: [1,2,3,4,5,6,7,8]
+        batch: [10,11,12,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107]
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
         with:
           build: false
           test: false
+          lint: false
+          use-github-cache: false
+      - name: Restore remaining inverse certificate sources
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, os
+          batch=int(os.environ['BATCH'])
+          wanted={f'RR1296InverseCase{k:04d}.lean' for k in range(batch*12,(batch+1)*12)}
+          if any(not (pathlib.Path('Multicubes')/n).exists() for n in wanted):
+              with zipfile.ZipFile('certificates/rr-inverse/RR1296_inverse_remaining.zip') as z:
+                  for p in z.namelist():
+                      n=pathlib.PurePosixPath(p).name
+                      if n in wanted: (pathlib.Path('Multicubes')/n).write_bytes(z.read(p))
+          assert all((pathlib.Path('Multicubes')/n).exists() for n in wanted)
+          PY
+        env:
+          BATCH: ${{ matrix.batch }}
       - name: Generate independent linkage batch
         env:
           BATCH: ${{ matrix.batch }}
@@ -25,7 +45,7 @@ jobs:
           python3 - <<'PY'
           import os, pathlib
           batch=int(os.environ['BATCH'])
-          ids=range(batch*24,(batch+1)*24)
+          ids=range(batch*12,(batch+1)*12)
           lines=['import Multicubes.RR1296CertificateShape']
           lines += [f'import Multicubes.RR1296InverseCase{k:04d}' for k in ids]
           lines += ['namespace Multicubes','set_option maxRecDepth 100000','set_option maxHeartbeats 0']
