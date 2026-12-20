@@ -481,7 +481,8 @@ theorem rrSixPoly_coeff {K : Type*} [Field K] (v : Fin 6 → K) (h : Fin 6) :
     (rrSixPoly v).coeff h.val = v h := by
   fin_cases h <;> simp only [rrSixPoly, Polynomial.coeff_add,
     Polynomial.C_mul_X_eq_monomial, Polynomial.C_mul_X_pow_eq_monomial,
-    Polynomial.coeff_monomial, Polynomial.coeff_C] <;> norm_num
+    Polynomial.coeff_monomial, Polynomial.coeff_C] <;> norm_num <;>
+    congr 1 <;> apply Fin.ext <;> decide
 
 open Polynomial in
 theorem rrSixIter_coeff {K : Type*} [Field K] (c d : K) (v : Fin 6 → K)
