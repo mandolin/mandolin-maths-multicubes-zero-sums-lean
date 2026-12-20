@@ -397,4 +397,36 @@ theorem rrSixStep_mod {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
   · monicity <;> norm_num
   · exact ⟨C (v 5), rrSixStep_identity c d v⟩
 
+
+/-- Iterate multiplication by X without constructing abstract polynomials. -/
+def rrSixIter {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
+    ℕ → Fin 6 → K
+  | 0 => v
+  | n+1 => rrSixStep c d (rrSixIter c d v n)
+
+open Polynomial in
+theorem rrSixIter_dvd {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : ℕ) :
+    (X^6+C c*X^3+C d : Polynomial K) ∣
+      X^n * rrSixPoly v - rrSixPoly (rrSixIter c d v n) := by
+  induction n with
+  | zero => simp [rrSixIter]
+  | succ n ih =>
+    obtain ⟨q,hq⟩ := ih
+    refine ⟨X*q+C (rrSixIter c d v n 5), ?_⟩
+    have hs := rrSixStep_identity c d (rrSixIter c d v n)
+    simp only [rrSixIter, pow_succ]
+    calc
+      X^n*X*rrSixPoly v - rrSixPoly (rrSixStep c d (rrSixIter c d v n)) =
+        X*(X^n*rrSixPoly v-rrSixPoly (rrSixIter c d v n)) +
+        (X*rrSixPoly (rrSixIter c d v n)-rrSixPoly (rrSixStep c d (rrSixIter c d v n))) := by ring
+      _ = _ := by rw [hq, hs]; ring
+
+open Polynomial in
+theorem rrSixIter_mod {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : ℕ) :
+    (X^n * rrSixPoly v) %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixIter c d v n) %ₘ (X^6+C c*X^3+C d) := by
+  apply Polynomial.modByMonic_eq_of_dvd_sub
+  · monicity <;> norm_num
+  · exact rrSixIter_dvd c d v n
+
 end Multicubes
