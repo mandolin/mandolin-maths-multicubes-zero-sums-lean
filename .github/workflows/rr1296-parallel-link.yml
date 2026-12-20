@@ -6,15 +6,15 @@ on:
   workflow_dispatch:
 jobs:
   link:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       LEAN_NUM_THREADS: '2'
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 8
       matrix:
-        batch: [10,11,12,13,14,15,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107]
+        batch: [98,99,102,103,106,107,152,153,156,157,160,161,204,205,206,207,208,209,210,211,212,213,214,215]
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
@@ -28,7 +28,7 @@ jobs:
           python3 - <<'PY'
           import zipfile, pathlib, os
           batch=int(os.environ['BATCH'])
-          wanted={f'RR1296InverseCase{k:04d}.lean' for k in range(batch*12,(batch+1)*12)}
+          wanted={f'RR1296InverseCase{k:04d}.lean' for k in range(batch*6,(batch+1)*6)}
           if any(not (pathlib.Path('Multicubes')/n).exists() for n in wanted):
               with zipfile.ZipFile('certificates/rr-inverse/RR1296_inverse_remaining.zip') as z:
                   for p in z.namelist():
@@ -45,7 +45,7 @@ jobs:
           python3 - <<'PY'
           import os, pathlib
           batch=int(os.environ['BATCH'])
-          ids=range(batch*12,(batch+1)*12)
+          ids=range(batch*6,(batch+1)*6)
           lines=['import Multicubes.RR1296CertificateShape']
           lines += [f'import Multicubes.RR1296InverseCase{k:04d}' for k in ids]
           lines += ['namespace Multicubes','set_option maxRecDepth 100000','set_option maxHeartbeats 0']
