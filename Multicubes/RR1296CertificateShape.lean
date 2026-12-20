@@ -875,4 +875,80 @@ theorem rrFourPoly_degree {K : Type*} [Field K] (v : Fin 4 → K) :
   repeat' apply le_trans (Polynomial.degree_add_le _ _) (max_le _ _)
   all_goals assumption
 
+
+open Polynomial in
+theorem rrFourDivisor_degree {K : Type*} [Field K] (d : Fin 4 → K) :
+    (X^4+rrFourPoly d : Polynomial K).degree = 4 := by
+  rw [Polynomial.degree_add_eq_left_of_degree_lt]
+  · simp
+  · rw [Polynomial.degree_X_pow]
+    exact lt_of_le_of_lt (rrFourPoly_degree _) (by decide)
+
+open Polynomial in
+theorem rrFourDivisor_monic {K : Type*} [Field K] (d : Fin 4 → K) :
+    (X^4+rrFourPoly d : Polynomial K).Monic := by
+  apply Polynomial.monic_X_pow_add
+  exact lt_of_le_of_lt (rrFourPoly_degree _) (by decide)
+
+open Polynomial in
+theorem rrFourReduced {K : Type*} [Field K] (d v : Fin 4 → K) :
+    rrFourPoly v %ₘ (X^4+rrFourPoly d) = rrFourPoly v := by
+  apply (Polynomial.modByMonic_eq_self_iff (rrFourDivisor_monic d)).2
+  rw [rrFourDivisor_degree]
+  exact lt_of_le_of_lt (rrFourPoly_degree _) (by decide)
+
+open Polynomial in
+theorem rrFourIter_exact {K : Type*} [Field K] (d v : Fin 4 → K) (n : ℕ) :
+    (X^n*rrFourPoly v) %ₘ (X^4+rrFourPoly d) =
+      rrFourPoly (rrFourIter d v n) := by
+  rw [Polynomial.modByMonic_eq_of_dvd_sub (rrFourDivisor_monic d) (rrFourIter_dvd d v n)]
+  exact rrFourReduced d _
+
+open Polynomial in
+theorem rrFourPoly_coeff {K : Type*} [Field K] (v : Fin 4 → K) (h : Fin 4) :
+    (rrFourPoly v).coeff h.val = v h := by
+  fin_cases h <;> simp only [rrFourPoly, Polynomial.coeff_add,
+    Polynomial.C_mul_X_eq_monomial, Polynomial.C_mul_X_pow_eq_monomial,
+    Polynomial.coeff_monomial, Polynomial.coeff_C] <;> norm_num <;>
+    congr 1 <;> apply Fin.ext <;> decide
+
+def rrFourMul {K : Type*} [Field K] (d v w : Fin 4 → K) : Fin 4 → K :=
+  fun h => ∑ j : Fin 4, w j * rrFourIter d v j.val h
+
+open Polynomial in
+theorem rrFourPoly_sum {K : Type*} [Field K] (v : Fin 4 → K) :
+    rrFourPoly v = ∑ j : Fin 4, C (v j)*X^j.val := by
+  simp [rrFourPoly, Fin.sum_univ_succ, add_assoc]
+
+open Polynomial in
+theorem rrFourPoly_linear {K : Type*} [Field K] (w : Fin 4 → K)
+    (v : Fin 4 → Fin 4 → K) :
+    rrFourPoly (fun h => ∑ j : Fin 4, w j * v j h) =
+      ∑ j : Fin 4, C (w j)*rrFourPoly (v j) := by
+  simp only [rrFourPoly_sum, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro h hh
+  ring
+
+open Polynomial in
+theorem rrFourMul_dvd {K : Type*} [Field K] (d v w : Fin 4 → K) :
+    (X^4+rrFourPoly d : Polynomial K) ∣
+      rrFourPoly v * rrFourPoly w - rrFourPoly (rrFourMul d v w) := by
+  unfold rrFourMul
+  rw [rrFourPoly_linear, rrFourPoly_sum w, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  apply Finset.dvd_sum
+  intro j hj
+  have h := rrFourIter_dvd d v j.val
+  convert dvd_mul_of_dvd_right h (C (w j)) using 1 <;> ring
+
+open Polynomial in
+theorem rrFourMul_exact {K : Type*} [Field K] (d v w : Fin 4 → K) :
+    (rrFourPoly v * rrFourPoly w) %ₘ (X^4+rrFourPoly d) =
+      rrFourPoly (rrFourMul d v w) := by
+  rw [Polynomial.modByMonic_eq_of_dvd_sub (rrFourDivisor_monic d) (rrFourMul_dvd d v w)]
+  exact rrFourReduced d _
+
 end Multicubes
