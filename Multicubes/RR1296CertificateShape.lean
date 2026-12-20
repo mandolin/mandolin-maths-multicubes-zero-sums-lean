@@ -500,4 +500,45 @@ theorem rrSixMul_one {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
   funext h
   simp [rrSixMul, Fin.sum_univ_succ, rrSixIter]
 
+
+open Polynomial in
+theorem rrSixPoly_sum {K : Type*} [Field K] (v : Fin 6 → K) :
+    rrSixPoly v = ∑ j : Fin 6, C (v j)*X^j.val := by
+  simp [rrSixPoly, Fin.sum_univ_succ]
+
+open Polynomial in
+theorem rrSixPoly_linear {K : Type*} [Field K] (w : Fin 6 → K)
+    (v : Fin 6 → Fin 6 → K) :
+    rrSixPoly (fun h => ∑ j : Fin 6, w j * v j h) =
+      ∑ j : Fin 6, C (w j)*rrSixPoly (v j) := by
+  simp only [rrSixPoly_sum, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro h hh
+  ring
+
+open Polynomial in
+theorem rrSixMul_dvd {K : Type*} [Field K] (c d : K) (v w : Fin 6 → K) :
+    (X^6+C c*X^3+C d : Polynomial K) ∣
+      rrSixPoly v * rrSixPoly w - rrSixPoly (rrSixMul c d v w) := by
+  unfold rrSixMul
+  rw [rrSixPoly_linear]
+  conv_lhs => rw [rrSixPoly_sum w, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  apply Finset.dvd_sum
+  intro j hj
+  have h := rrSixIter_dvd c d v j.val
+  convert dvd_mul_of_dvd_right h (C (w j)) using 1 <;> ring
+
+open Polynomial in
+theorem rrSixMul_exact {K : Type*} [Field K] (c d : K) (v w : Fin 6 → K) :
+    (rrSixPoly v * rrSixPoly w) %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixMul c d v w) := by
+  have hm : (X^6+C c*X^3+C d : Polynomial K).Monic := by monicity <;> norm_num
+  rw [Polynomial.modByMonic_eq_of_dvd_sub hm (rrSixMul_dvd c d v w)]
+  apply (Polynomial.modByMonic_eq_self_iff hm).2
+  rw [rrSixDivisor_degree]
+  exact lt_of_le_of_lt (rrSixPoly_degree _) (by decide)
+
 end Multicubes
