@@ -475,4 +475,28 @@ theorem rrSixIter_exact {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : �
   rw [rrSixDivisor_degree]
   exact lt_of_le_of_lt (rrSixPoly_degree _) (by decide)
 
+
+open Polynomial in
+theorem rrSixPoly_coeff {K : Type*} [Field K] (v : Fin 6 → K) (h : Fin 6) :
+    (rrSixPoly v).coeff h.val = v h := by
+  fin_cases h <;> simp only [rrSixPoly, Polynomial.coeff_add,
+    Polynomial.C_mul_X_eq_monomial, Polynomial.C_mul_X_pow_eq_monomial,
+    Polynomial.coeff_monomial, Polynomial.coeff_C] <;> norm_num
+
+open Polynomial in
+theorem rrSixIter_coeff {K : Type*} [Field K] (c d : K) (v : Fin 6 → K)
+    (n : ℕ) (h : Fin 6) :
+    ((X^n * rrSixPoly v) %ₘ (X^6+C c*X^3+C d)).coeff h.val =
+      rrSixIter c d v n h := by
+  rw [rrSixIter_exact, rrSixPoly_coeff]
+
+/-- Multiplication in the quotient by summing six shifted coefficient vectors. -/
+def rrSixMul {K : Type*} [Field K] (c d : K) (v w : Fin 6 → K) : Fin 6 → K :=
+  fun h => ∑ j : Fin 6, w j * rrSixIter c d v j.val h
+
+theorem rrSixMul_one {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
+    rrSixMul c d v ![1,0,0,0,0,0] = v := by
+  funext h
+  simp [rrSixMul, Fin.sum_univ_succ, rrSixIter]
+
 end Multicubes
