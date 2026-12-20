@@ -1000,4 +1000,46 @@ def rrQuarticComputable {K : Type*} [Field K] (u : K) (g h a b : ℕ) : K :=
     (b : K)*rrFourMonomialCoeff d z (a+5) (b-1) ⟨h-4,hh⟩
   else 0
 
+
+open Polynomial in
+theorem rrQuarticComputable_eq {K : Type*} [Field K] (u : K)
+    (g h a b : ℕ) (hh : h < 8) :
+    rrQuarticJet u g h a b = rrQuarticComputable u g h a b := by
+  let m : K := if g = 6 then 1 else -1
+  let d := rrFourJetD u m
+  let z := rrFourJetZ u m
+  have hd : (X^4+rrFourPoly d : Polynomial K) =
+      X^4 + C (m^3*(u+u^2))*X^3 +
+      C (m^2*(2+u+u^2/2))*X^2 + C (m*(1+u+u^2/2))*X + C (u^2/2) := by
+    simp [d, rrFourJetD, rrFourPoly]
+    ring
+  have hz : rrFourPoly z =
+      C (-1-u/2-u^2/2) + C (m*(-2-3*u/2-u^2))*X +
+      C (m^2*(-1-3*u/2-u^2))*X^2 + C (m^3*(-1-u^2/2))*X^3 := by
+    simp [z, rrFourJetZ, rrFourPoly]
+  by_cases h4 : h < 4
+  · have he := rrFourMonomialCoeff_exact d z a b ⟨h,h4⟩
+    rw [hd,hz] at he
+    simpa only [rrQuarticJet, rrQuarticComputable, if_pos h4, dif_pos h4, m, d, z] using he
+  · have hr : h-4 < 4 := by omega
+    have he := rrFourMonomialCoeff_exact d z (a-1) (b+2) ⟨h-4,hr⟩
+    have hf := rrFourMonomialCoeff_exact d z (a+5) (b-1) ⟨h-4,hr⟩
+    rw [hd,hz] at he hf
+    simpa only [rrQuarticJet, rrQuarticComputable, if_neg h4, dif_neg h4, dif_pos hr, m, d, z] using
+      (congrArg₂ (fun s t : K => (2*(a : K))*s + (b : K)*t) he hf)
+
+def rrFixedComputable {K : Type*} [Field K] (u i : K) (g h a b : ℕ) : K :=
+  if g = 2 ∨ g = 3 then rrWeierstrassComputable u i g h a b
+  else if g = 6 ∨ g = 7 then rrQuarticComputable u g h a b
+  else rrSimpleJet u g h a b
+
+theorem rrFixedComputable_eq {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) (hh : h < 8) :
+    rrFixedJet u i g h a b = rrFixedComputable u i g h a b := by
+  unfold rrFixedJet rrFixedComputable
+  split_ifs
+  · exact rrWeierstrassComputable_eq u i g h a b
+  · exact rrQuarticComputable_eq u g h a b hh
+  · rfl
+
 end Multicubes
