@@ -1,3 +1,19 @@
+import Multicubes.RR1296InverseCase0008
+import Multicubes.RR1296InverseCase0009
+import Multicubes.RR1296InverseCase0010
+import Multicubes.RR1296InverseCase0011
+import Multicubes.RR1296InverseCase0012
+import Multicubes.RR1296InverseCase0013
+import Multicubes.RR1296InverseCase0014
+import Multicubes.RR1296InverseCase0015
+import Multicubes.RR1296InverseCase0016
+import Multicubes.RR1296InverseCase0017
+import Multicubes.RR1296InverseCase0018
+import Multicubes.RR1296InverseCase0019
+import Multicubes.RR1296InverseCase0020
+import Multicubes.RR1296InverseCase0021
+import Multicubes.RR1296InverseCase0022
+import Multicubes.RR1296InverseCase0023
 import Multicubes.RR1296InverseCase0001
 import Multicubes.RR1296InverseCase0002
 import Multicubes.RR1296InverseCase0003
@@ -1244,5 +1260,151 @@ set_option maxHeartbeats 0 in
 theorem rrMatch0007 : rrPivotMatches rrLabel0007 rrCols0007 rrA0007 = true := by decide
 theorem rrLinkedDet0007 : (rrSamplePivot rrLabel0007 rrCols0007).det ≠ 0 :=
   rrPivotMatches_det _ _ _ rrMatch0007 rrDet0007
+
+
+
+def rrLabel0008 : RRLabel := (![0,0,0,0], ![0,0,2,2])
+def rrCols0008 : Fin (rrRowCount (rrN rrLabel0008)) → Fin (rrColumnCount (rrN rrLabel0008)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 36 at hj; change j.val < 42; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0008 : rrPivotMatches rrLabel0008 rrCols0008 rrA0008 = true := by decide
+theorem rrLinkedDet0008 : (rrSamplePivot rrLabel0008 rrCols0008).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0008 rrDet0008
+
+def rrLabel0009 : RRLabel := (![0,0,0,0], ![0,1,0,0])
+def rrCols0009 : Fin (rrRowCount (rrN rrLabel0009)) → Fin (rrColumnCount (rrN rrLabel0009)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 21 at hj; change j.val < 27; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0009 : rrPivotMatches rrLabel0009 rrCols0009 rrA0009 = true := by decide
+theorem rrLinkedDet0009 : (rrSamplePivot rrLabel0009 rrCols0009).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0009 rrDet0009
+
+def rrLabel0010 : RRLabel := (![0,0,0,0], ![0,1,0,1])
+def rrCols0010 : Fin (rrRowCount (rrN rrLabel0010)) → Fin (rrColumnCount (rrN rrLabel0010)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 24 at hj; change j.val < 30; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0010 : rrPivotMatches rrLabel0010 rrCols0010 rrA0010 = true := by decide
+theorem rrLinkedDet0010 : (rrSamplePivot rrLabel0010 rrCols0010).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0010 rrDet0010
+
+def rrLabel0011 : RRLabel := (![0,0,0,0], ![0,1,0,2])
+def rrCols0011 : Fin (rrRowCount (rrN rrLabel0011)) → Fin (rrColumnCount (rrN rrLabel0011)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 30 at hj; change j.val < 36; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0011 : rrPivotMatches rrLabel0011 rrCols0011 rrA0011 = true := by decide
+theorem rrLinkedDet0011 : (rrSamplePivot rrLabel0011 rrCols0011).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0011 rrDet0011
+
+def rrLabel0012 : RRLabel := (![0,0,0,0], ![0,1,1,0])
+def rrCols0012 : Fin (rrRowCount (rrN rrLabel0012)) → Fin (rrColumnCount (rrN rrLabel0012)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 24 at hj; change j.val < 30; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0012 : rrPivotMatches rrLabel0012 rrCols0012 rrA0012 = true := by decide
+theorem rrLinkedDet0012 : (rrSamplePivot rrLabel0012 rrCols0012).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0012 rrDet0012
+
+def rrLabel0013 : RRLabel := (![0,0,0,0], ![0,1,1,1])
+def rrCols0013 : Fin (rrRowCount (rrN rrLabel0013)) → Fin (rrColumnCount (rrN rrLabel0013)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 30 at hj; change j.val < 36; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0013 : rrPivotMatches rrLabel0013 rrCols0013 rrA0013 = true := by decide
+theorem rrLinkedDet0013 : (rrSamplePivot rrLabel0013 rrCols0013).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0013 rrDet0013
+
+def rrLabel0014 : RRLabel := (![0,0,0,0], ![0,1,1,2])
+def rrCols0014 : Fin (rrRowCount (rrN rrLabel0014)) → Fin (rrColumnCount (rrN rrLabel0014)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 33 at hj; change j.val < 39; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0014 : rrPivotMatches rrLabel0014 rrCols0014 rrA0014 = true := by decide
+theorem rrLinkedDet0014 : (rrSamplePivot rrLabel0014 rrCols0014).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0014 rrDet0014
+
+def rrLabel0015 : RRLabel := (![0,0,0,0], ![0,1,2,0])
+def rrCols0015 : Fin (rrRowCount (rrN rrLabel0015)) → Fin (rrColumnCount (rrN rrLabel0015)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 30 at hj; change j.val < 36; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0015 : rrPivotMatches rrLabel0015 rrCols0015 rrA0015 = true := by decide
+theorem rrLinkedDet0015 : (rrSamplePivot rrLabel0015 rrCols0015).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0015 rrDet0015
+
+def rrLabel0016 : RRLabel := (![0,0,0,0], ![0,1,2,1])
+def rrCols0016 : Fin (rrRowCount (rrN rrLabel0016)) → Fin (rrColumnCount (rrN rrLabel0016)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 33 at hj; change j.val < 39; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0016 : rrPivotMatches rrLabel0016 rrCols0016 rrA0016 = true := by decide
+theorem rrLinkedDet0016 : (rrSamplePivot rrLabel0016 rrCols0016).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0016 rrDet0016
+
+def rrLabel0017 : RRLabel := (![0,0,0,0], ![0,1,2,2])
+def rrCols0017 : Fin (rrRowCount (rrN rrLabel0017)) → Fin (rrColumnCount (rrN rrLabel0017)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 36 at hj; change j.val < 42; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0017 : rrPivotMatches rrLabel0017 rrCols0017 rrA0017 = true := by decide
+theorem rrLinkedDet0017 : (rrSamplePivot rrLabel0017 rrCols0017).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0017 rrDet0017
+
+def rrLabel0018 : RRLabel := (![0,0,0,0], ![0,2,0,0])
+def rrCols0018 : Fin (rrRowCount (rrN rrLabel0018)) → Fin (rrColumnCount (rrN rrLabel0018)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 24 at hj; change j.val < 30; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0018 : rrPivotMatches rrLabel0018 rrCols0018 rrA0018 = true := by decide
+theorem rrLinkedDet0018 : (rrSamplePivot rrLabel0018 rrCols0018).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0018 rrDet0018
+
+def rrLabel0019 : RRLabel := (![0,0,0,0], ![0,2,0,1])
+def rrCols0019 : Fin (rrRowCount (rrN rrLabel0019)) → Fin (rrColumnCount (rrN rrLabel0019)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 27 at hj; change j.val < 33; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0019 : rrPivotMatches rrLabel0019 rrCols0019 rrA0019 = true := by decide
+theorem rrLinkedDet0019 : (rrSamplePivot rrLabel0019 rrCols0019).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0019 rrDet0019
+
+def rrLabel0020 : RRLabel := (![0,0,0,0], ![0,2,0,2])
+def rrCols0020 : Fin (rrRowCount (rrN rrLabel0020)) → Fin (rrColumnCount (rrN rrLabel0020)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 30 at hj; change j.val < 36; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0020 : rrPivotMatches rrLabel0020 rrCols0020 rrA0020 = true := by decide
+theorem rrLinkedDet0020 : (rrSamplePivot rrLabel0020 rrCols0020).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0020 rrDet0020
+
+def rrLabel0021 : RRLabel := (![0,0,0,0], ![0,2,1,0])
+def rrCols0021 : Fin (rrRowCount (rrN rrLabel0021)) → Fin (rrColumnCount (rrN rrLabel0021)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 27 at hj; change j.val < 33; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0021 : rrPivotMatches rrLabel0021 rrCols0021 rrA0021 = true := by decide
+theorem rrLinkedDet0021 : (rrSamplePivot rrLabel0021 rrCols0021).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0021 rrDet0021
+
+def rrLabel0022 : RRLabel := (![0,0,0,0], ![0,2,1,1])
+def rrCols0022 : Fin (rrRowCount (rrN rrLabel0022)) → Fin (rrColumnCount (rrN rrLabel0022)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 30 at hj; change j.val < 36; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0022 : rrPivotMatches rrLabel0022 rrCols0022 rrA0022 = true := by decide
+theorem rrLinkedDet0022 : (rrSamplePivot rrLabel0022 rrCols0022).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0022 rrDet0022
+
+def rrLabel0023 : RRLabel := (![0,0,0,0], ![0,2,1,2])
+def rrCols0023 : Fin (rrRowCount (rrN rrLabel0023)) → Fin (rrColumnCount (rrN rrLabel0023)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; change j.val < 36 at hj; change j.val < 42; omega⟩
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrMatch0023 : rrPivotMatches rrLabel0023 rrCols0023 rrA0023 = true := by decide
+theorem rrLinkedDet0023 : (rrSamplePivot rrLabel0023 rrCols0023).det ≠ 0 :=
+  rrPivotMatches_det _ _ _ rrMatch0023 rrDet0023
 
 end Multicubes
