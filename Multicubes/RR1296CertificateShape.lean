@@ -814,7 +814,8 @@ theorem rrWeierstrassComputable_eq {K : Type*} [Field K] (u i : K)
   · have he := rrTwoPower_coeff (0 : K) (-(u^2*i/2)^2)
       (3*((a+b)/3)+b) ⟨h%2,Nat.mod_lt _ (by decide)⟩
     simp only [map_zero, zero_mul, add_zero, map_neg] at he
-    rw [sub_eq_add_neg, he]
+    simpa only [sub_eq_add_neg] using
+      (congrArg (fun z : K => 2^((a+b)/3)*z) he)
   · have he := rrTwoPower_coeff (u^2*i/2) ((u^2*i/2)^2)
       (3*((a+b)/3)+b) ⟨h%2,Nat.mod_lt _ (by decide)⟩
     exact congrArg (fun z : K => 2^((a+b)/3)*z) he
