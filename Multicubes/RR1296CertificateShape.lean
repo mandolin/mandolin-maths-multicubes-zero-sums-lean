@@ -572,4 +572,44 @@ theorem rrSixPow_exact {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : �
     rw [pow_succ, Polynomial.mul_modByMonic, ih, rrSixPoly_reduced,
       rrSixMul_exact, rrSixPow]
 
+
+/-- Computable representatives of the two factors in the variable Z numerator. -/
+def rrSixBottomVec {K : Type*} [Field K] (c d : K) : Fin 6 → K :=
+  ![(-d-1)/4,0,0,-c/4,0,0]
+
+def rrSixInverseVec {K : Type*} [Field K] (c d : K) : Fin 6 → K :=
+  ![0,-d⁻¹*c,0,0,-d⁻¹,0]
+
+open Polynomial in
+theorem rrSixBottom_identity {K : Type*} [Field K] (c d : K) :
+    (rrBottom : Polynomial K) - rrSixPoly (rrSixBottomVec c d) =
+      (X^6+C c*X^3+C d)*C (1/4 : K) := by
+  simp [rrBottom, rrSixPoly, rrSixBottomVec]
+  ring
+
+open Polynomial in
+theorem rrSixInverse_identity {K : Type*} [Field K] (c d : K) :
+    rrInverseXsq c d = rrSixPoly (rrSixInverseVec c d) := by
+  simp [rrInverseXsq, rrSixPoly, rrSixInverseVec]
+  ring
+
+open Polynomial in
+theorem rrSixBottom_exact {K : Type*} [Field K] (c d : K) :
+    (rrBottom : Polynomial K) %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixBottomVec c d) := by
+  have hm : (X^6+C c*X^3+C d : Polynomial K).Monic := by monicity <;> norm_num
+  rw [Polynomial.modByMonic_eq_of_dvd_sub hm
+    (show (X^6+C c*X^3+C d : Polynomial K) ∣
+      rrBottom - rrSixPoly (rrSixBottomVec c d) from
+        ⟨C (1/4 : K), rrSixBottom_identity c d⟩)]
+  exact rrSixPoly_reduced c d _
+
+def rrSixZVec {K : Type*} [Field K] (c d k : K) : Fin 6 → K :=
+  rrSixMul c d ![k,0,0,0,0,0]
+    (rrSixMul c d (rrSixBottomVec c d) (rrSixInverseVec c d))
+
+def rrSixVariableCoeff {K : Type*} [Field K] (c d k : K)
+    (h : Fin 6) (a b : ℕ) : K :=
+  rrSixIter c d (rrSixPow c d (rrSixZVec c d k) b) a h
+
 end Multicubes
