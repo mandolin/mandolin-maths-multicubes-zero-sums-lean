@@ -613,4 +613,32 @@ def rrSixVariableCoeff {K : Type*} [Field K] (c d k : K)
     (h : Fin 6) (a b : ℕ) : K :=
   rrSixIter c d (rrSixPow c d (rrSixZVec c d k) b) a h
 
+
+open Polynomial in
+theorem rrSixScalar_poly {K : Type*} [Field K] (k : K) :
+    rrSixPoly (![k,0,0,0,0,0] : Fin 6 → K) = C k := by
+  simp [rrSixPoly]
+
+open Polynomial in
+theorem rrSixZ_exact {K : Type*} [Field K] (c d k : K) :
+    (C k * rrBottom * rrInverseXsq c d) %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixZVec c d k) := by
+  have he : (C k * rrBottom * rrInverseXsq c d : Polynomial K) =
+      C k * (rrBottom * rrInverseXsq c d) := by ring
+  rw [he, Polynomial.mul_modByMonic, Polynomial.mul_modByMonic rrBottom,
+    rrSixBottom_exact, rrSixInverse_identity, rrSixPoly_reduced,
+    rrSixMul_exact, ← rrSixScalar_poly k, rrSixPoly_reduced, rrSixMul_exact]
+  rfl
+
+open Polynomial in
+theorem rrSixVariableCoeff_exact {K : Type*} [Field K] (c d k : K)
+    (h : Fin 6) (a b : ℕ) :
+    ((X^a * ((C k * rrBottom * rrInverseXsq c d) %ₘ
+      (X^6+C c*X^3+C d))^b) %ₘ (X^6+C c*X^3+C d)).coeff h.val =
+      rrSixVariableCoeff c d k h a b := by
+  rw [rrSixZ_exact, Polynomial.mul_modByMonic, rrSixPow_exact]
+  rw [← rrSixPoly_reduced c d (rrSixPow c d (rrSixZVec c d k) b),
+    ← Polynomial.mul_modByMonic, rrSixIter_coeff]
+  rfl
+
 end Multicubes
