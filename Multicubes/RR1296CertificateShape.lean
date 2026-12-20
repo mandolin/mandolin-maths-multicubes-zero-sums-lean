@@ -504,7 +504,7 @@ theorem rrSixMul_one {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) :
 open Polynomial in
 theorem rrSixPoly_sum {K : Type*} [Field K] (v : Fin 6 → K) :
     rrSixPoly v = ∑ j : Fin 6, C (v j)*X^j.val := by
-  simp [rrSixPoly, Fin.sum_univ_succ]
+  simp [rrSixPoly, Fin.sum_univ_succ, add_assoc]
 
 open Polynomial in
 theorem rrSixPoly_linear {K : Type*} [Field K] (w : Fin 6 → K)
@@ -525,7 +525,7 @@ theorem rrSixMul_dvd {K : Type*} [Field K] (c d : K) (v w : Fin 6 → K) :
       rrSixPoly v * rrSixPoly w - rrSixPoly (rrSixMul c d v w) := by
   unfold rrSixMul
   rw [rrSixPoly_linear]
-  conv_lhs => rw [rrSixPoly_sum w, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  rw [rrSixPoly_sum w, Finset.mul_sum, ← Finset.sum_sub_distrib]
   apply Finset.dvd_sum
   intro j hj
   have h := rrSixIter_dvd c d v j.val
