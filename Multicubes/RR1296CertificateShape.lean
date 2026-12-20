@@ -752,4 +752,65 @@ theorem rrTwoIter_mod {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) (n : ℕ
   · monicity <;> norm_num
   · exact rrTwoIter_dvd p q v n
 
+
+open Polynomial in
+theorem rrTwoPoly_degree {K : Type*} [Field K] (v : Fin 2 → K) :
+    (rrTwoPoly v).degree ≤ 1 := by
+  unfold rrTwoPoly
+  apply le_trans (Polynomial.degree_add_le _ _) (max_le _ _)
+  · exact le_trans Polynomial.degree_C_le (by decide)
+  · simpa only [pow_one] using (Polynomial.degree_C_mul_X_pow_le 1 (v 1))
+
+open Polynomial in
+theorem rrTwoIter_exact {K : Type*} [Field K] (p q : K) (v : Fin 2 → K) (n : ℕ) :
+    (X^n * rrTwoPoly v) %ₘ (X^2+C p*X+C q) =
+      rrTwoPoly (rrTwoIter p q v n) := by
+  rw [rrTwoIter_mod]
+  have hm : (X^2+C p*X+C q : Polynomial K).Monic := by monicity <;> norm_num
+  apply (Polynomial.modByMonic_eq_self_iff hm).2
+  have hp : (C p*X : Polynomial K).degree ≤ 1 := by
+    simpa only [pow_one] using (Polynomial.degree_C_mul_X_pow_le 1 p)
+  have hx : (X^2 : Polynomial K).degree = 2 := by simp
+  have hd : (X^2+C p*X : Polynomial K).degree = 2 := by
+    rw [Polynomial.degree_add_eq_left_of_degree_lt]
+    · exact hx
+    · rw [hx]; exact lt_of_le_of_lt hp (by decide)
+  rw [Polynomial.degree_add_eq_left_of_degree_lt]
+  · rw [hd]; exact lt_of_le_of_lt (rrTwoPoly_degree _) (by decide)
+  · rw [hd]; exact lt_of_le_of_lt Polynomial.degree_C_le (by decide)
+
+open Polynomial in
+theorem rrTwoPoly_coeff {K : Type*} [Field K] (v : Fin 2 → K) (h : Fin 2) :
+    (rrTwoPoly v).coeff h.val = v h := by
+  fin_cases h <;> simp only [rrTwoPoly, Polynomial.coeff_add,
+    Polynomial.C_mul_X_eq_monomial, Polynomial.coeff_monomial,
+    Polynomial.coeff_C] <;> norm_num <;> congr 1 <;> apply Fin.ext <;> decide
+
+open Polynomial in
+theorem rrTwoPower_coeff {K : Type*} [Field K] (p q : K) (n : ℕ) (h : Fin 2) :
+    ((X^n : Polynomial K) %ₘ (X^2+C p*X+C q)).coeff h.val =
+      rrTwoIter p q ![1,0] n h := by
+  have he : rrTwoPoly (![1,0] : Fin 2 → K) = 1 := by simp [rrTwoPoly]
+  have ht := rrTwoIter_exact p q (![1,0] : Fin 2 → K) n
+  rw [he, mul_one] at ht
+  rw [ht, rrTwoPoly_coeff]
+
+def rrWeierstrassComputable {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) : K :=
+  let c := u^2*i/2
+  let p := if g = 2 then 0 else c
+  let q := if g = 2 then -(c^2) else c^2
+  let e := (a+b)/3
+  if h/2 = (a+b)%3 then
+    2^e * rrTwoIter p q ![1,0] (3*e+b) ⟨h%2,Nat.mod_lt _ (by decide)⟩
+  else 0
+
+open Polynomial in
+theorem rrWeierstrassComputable_eq {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) :
+    rrWeierstrassJet u i g h a b = rrWeierstrassComputable u i g h a b := by
+  unfold rrWeierstrassJet rrWeierstrassComputable
+  split_ifs <;> simp only [map_zero, zero_mul, add_zero, map_neg, sub_eq_add_neg] <;>
+    rw [rrTwoPower_coeff]
+
 end Multicubes
