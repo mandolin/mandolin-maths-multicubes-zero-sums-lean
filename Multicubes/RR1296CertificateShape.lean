@@ -429,4 +429,50 @@ theorem rrSixIter_mod {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : ℕ
   · monicity <;> norm_num
   · exact rrSixIter_dvd c d v n
 
+
+open Polynomial in
+theorem rrSixPoly_degree {K : Type*} [Field K] (v : Fin 6 → K) :
+    (rrSixPoly v).degree ≤ 5 := by
+  unfold rrSixPoly
+  have h0 : (C (v 0)).degree ≤ (5 : WithBot ℕ) :=
+    le_trans Polynomial.degree_C_le (by decide)
+  have h1 : (C (v 1)*X).degree ≤ (5 : WithBot ℕ) := by
+    simpa only [pow_one] using
+      (le_trans (Polynomial.degree_C_mul_X_pow_le (v 1) 1) (show (1 : WithBot ℕ) ≤ 5 by decide))
+  have h2 : (C (v 2)*X^2).degree ≤ (5 : WithBot ℕ) :=
+    le_trans (Polynomial.degree_C_mul_X_pow_le _ _) (by decide)
+  have h3 : (C (v 3)*X^3).degree ≤ (5 : WithBot ℕ) :=
+    le_trans (Polynomial.degree_C_mul_X_pow_le _ _) (by decide)
+  have h4 : (C (v 4)*X^4).degree ≤ (5 : WithBot ℕ) :=
+    le_trans (Polynomial.degree_C_mul_X_pow_le _ _) (by decide)
+  have h5 : (C (v 5)*X^5).degree ≤ (5 : WithBot ℕ) :=
+    Polynomial.degree_C_mul_X_pow_le _ _
+  repeat' apply le_trans (Polynomial.degree_add_le _ _) (max_le _ _)
+  all_goals assumption
+
+open Polynomial in
+theorem rrSixDivisor_degree {K : Type*} [Field K] (c d : K) :
+    (X^6+C c*X^3+C d : Polynomial K).degree = 6 := by
+  have hc : (C c*X^3 : Polynomial K).degree ≤ (3 : WithBot ℕ) :=
+    Polynomial.degree_C_mul_X_pow_le _ _
+  have hd : (C d : Polynomial K).degree ≤ 0 := Polynomial.degree_C_le
+  have hx : (X^6 : Polynomial K).degree = 6 := by simp
+  have h : (X^6+C c*X^3 : Polynomial K).degree = 6 := by
+    rw [Polynomial.degree_add_eq_left_of_degree_lt]
+    · exact hx
+    · rw [hx]; exact lt_of_le_of_lt hc (by decide)
+  rw [Polynomial.degree_add_eq_left_of_degree_lt]
+  · exact h
+  · rw [h]; exact lt_of_le_of_lt hd (by decide)
+
+open Polynomial in
+theorem rrSixIter_exact {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) (n : ℕ) :
+    (X^n * rrSixPoly v) %ₘ (X^6+C c*X^3+C d) =
+      rrSixPoly (rrSixIter c d v n) := by
+  rw [rrSixIter_mod]
+  have hm : (X^6+C c*X^3+C d : Polynomial K).Monic := by monicity <;> norm_num
+  apply (Polynomial.modByMonic_eq_self_iff hm).2
+  rw [rrSixDivisor_degree]
+  exact lt_of_le_of_lt (rrSixPoly_degree _) (by decide)
+
 end Multicubes
