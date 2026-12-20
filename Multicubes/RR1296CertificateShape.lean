@@ -438,7 +438,7 @@ theorem rrSixPoly_degree {K : Type*} [Field K] (v : Fin 6 → K) :
     le_trans Polynomial.degree_C_le (by decide)
   have h1 : (C (v 1)*X).degree ≤ (5 : WithBot ℕ) := by
     simpa only [pow_one] using
-      (le_trans (Polynomial.degree_C_mul_X_pow_le (v 1) 1) (show (1 : WithBot ℕ) ≤ 5 by decide))
+      (le_trans (Polynomial.degree_C_mul_X_pow_le 1 (v 1)) (show (1 : WithBot ℕ) ≤ 5 by decide))
   have h2 : (C (v 2)*X^2).degree ≤ (5 : WithBot ℕ) :=
     le_trans (Polynomial.degree_C_mul_X_pow_le _ _) (by decide)
   have h3 : (C (v 3)*X^3).degree ≤ (5 : WithBot ℕ) :=
