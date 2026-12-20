@@ -378,7 +378,7 @@ def rrSixStep {K : Type*} [Field K] (c d : K) (v : Fin 6 → K) : Fin 6 → K :=
   ![-d*v 5, v 0, v 1, v 2-c*v 5, v 3, v 4]
 
 open Polynomial in
-def rrSixPoly {K : Type*} [Field K] (v : Fin 6 → K) : Polynomial K :=
+noncomputable def rrSixPoly {K : Type*} [Field K] (v : Fin 6 → K) : Polynomial K :=
   C (v 0) + C (v 1)*X + C (v 2)*X^2 + C (v 3)*X^3 +
     C (v 4)*X^4 + C (v 5)*X^5
 
