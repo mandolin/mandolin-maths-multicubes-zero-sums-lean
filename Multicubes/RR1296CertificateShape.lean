@@ -1451,4 +1451,43 @@ theorem rrAllLabels_of_indexed (P : RRLabel → Prop)
   rw [← hk]
   exact h k
 
+
+def rrHasSamplePivot (b : RRLabel) : Prop :=
+  ∃ cols : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)),
+    (rrSamplePivot b cols).det ≠ 0
+
+theorem rrHasSamplePivot_zero : rrHasSamplePivot rrZeroLabel := by
+  refine ⟨fun j => ⟨j.val, by have hj := j.isLt; unfold rrRowCount at hj; unfold rrColumnCount; omega⟩, ?_⟩
+  exact rrZeroChartPivot_det
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+theorem rrFirst24Indexed (k : Fin 24) :
+    rrHasSamplePivot (rrIndexedLabel ⟨k.val, by have h := k.isLt; omega⟩) := by
+  fin_cases k
+  · exact rrHasSamplePivot_zero
+  · exact ⟨rrCols0001, rrLinkedDet0001⟩
+  · exact ⟨rrCols0002, rrLinkedDet0002⟩
+  · exact ⟨rrCols0003, rrLinkedDet0003⟩
+  · exact ⟨rrCols0004, rrLinkedDet0004⟩
+  · exact ⟨rrCols0005, rrLinkedDet0005⟩
+  · exact ⟨rrCols0006, rrLinkedDet0006⟩
+  · exact ⟨rrCols0007, rrLinkedDet0007⟩
+  · exact ⟨rrCols0008, rrLinkedDet0008⟩
+  · exact ⟨rrCols0009, rrLinkedDet0009⟩
+  · exact ⟨rrCols0010, rrLinkedDet0010⟩
+  · exact ⟨rrCols0011, rrLinkedDet0011⟩
+  · exact ⟨rrCols0012, rrLinkedDet0012⟩
+  · exact ⟨rrCols0013, rrLinkedDet0013⟩
+  · exact ⟨rrCols0014, rrLinkedDet0014⟩
+  · exact ⟨rrCols0015, rrLinkedDet0015⟩
+  · exact ⟨rrCols0016, rrLinkedDet0016⟩
+  · exact ⟨rrCols0017, rrLinkedDet0017⟩
+  · exact ⟨rrCols0018, rrLinkedDet0018⟩
+  · exact ⟨rrCols0019, rrLinkedDet0019⟩
+  · exact ⟨rrCols0020, rrLinkedDet0020⟩
+  · exact ⟨rrCols0021, rrLinkedDet0021⟩
+  · exact ⟨rrCols0022, rrLinkedDet0022⟩
+  · exact ⟨rrCols0023, rrLinkedDet0023⟩
+
 end Multicubes
