@@ -1407,4 +1407,48 @@ theorem rrMatch0023 : rrPivotMatches rrLabel0023 rrCols0023 rrA0023 = true := by
 theorem rrLinkedDet0023 : (rrSamplePivot rrLabel0023 rrCols0023).det ≠ 0 :=
   rrPivotMatches_det _ _ _ rrMatch0023 rrDet0023
 
+
+/-- Mixed radix enumeration of the 1296 chart labels. -/
+def rrIndexedLabel (k : Fin 1296) : RRLabel :=
+  (![⟨k.val/81/8%2, Nat.mod_lt _ (by decide)⟩,
+     ⟨k.val/81/4%2, Nat.mod_lt _ (by decide)⟩,
+     ⟨k.val/81/2%2, Nat.mod_lt _ (by decide)⟩,
+     ⟨k.val/81%2, Nat.mod_lt _ (by decide)⟩],
+   ![⟨k.val/27%3, Nat.mod_lt _ (by decide)⟩,
+     ⟨k.val/9%3, Nat.mod_lt _ (by decide)⟩,
+     ⟨k.val/3%3, Nat.mod_lt _ (by decide)⟩,
+     ⟨k.val%3, Nat.mod_lt _ (by decide)⟩])
+
+def rrLabelIndex (b : RRLabel) : ℕ :=
+  81*(8*(b.1 0).val+4*(b.1 1).val+2*(b.1 2).val+(b.1 3).val) +
+  27*(b.2 0).val+9*(b.2 1).val+3*(b.2 2).val+(b.2 3).val
+
+theorem rrLabelIndex_lt (b : RRLabel) : rrLabelIndex b < 1296 := by
+  have h0 := (b.1 0).isLt
+  have h1 := (b.1 1).isLt
+  have h2 := (b.1 2).isLt
+  have h3 := (b.1 3).isLt
+  have h4 := (b.2 0).isLt
+  have h5 := (b.2 1).isLt
+  have h6 := (b.2 2).isLt
+  have h7 := (b.2 3).isLt
+  unfold rrLabelIndex
+  omega
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+theorem rrIndexedLabel_roundtrip :
+    ∀ b : RRLabel, rrIndexedLabel ⟨rrLabelIndex b,rrLabelIndex_lt b⟩ = b := by decide
+
+theorem rrIndexedLabel_surjective : Function.Surjective rrIndexedLabel := by
+  intro b
+  exact ⟨⟨rrLabelIndex b,rrLabelIndex_lt b⟩,rrIndexedLabel_roundtrip b⟩
+
+theorem rrAllLabels_of_indexed (P : RRLabel → Prop)
+    (h : ∀ k : Fin 1296, P (rrIndexedLabel k)) : ∀ b, P b := by
+  intro b
+  obtain ⟨k,hk⟩ := rrIndexedLabel_surjective b
+  rw [← hk]
+  exact h k
+
 end Multicubes
