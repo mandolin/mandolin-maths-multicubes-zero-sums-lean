@@ -1,0 +1,30 @@
+name: RR1296 aggregate pilot
+on:
+  push:
+    paths:
+      - '.github/workflows/rr1296-aggregate.yml'
+      - 'scripts/generate_rr1296_aggregate.py'
+  workflow_dispatch:
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - name: Generate persistent aggregate module pilot
+        run: python3 scripts/generate_rr1296_aggregate.py --group 1
+      - name: Verify aggregate group
+        run: nice -n 10 lake build Multicubes.RR1296AggregateGroup01
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr1296-aggregate-pilot
+          path: Multicubes/RR1296AggregateGroup01.lean
