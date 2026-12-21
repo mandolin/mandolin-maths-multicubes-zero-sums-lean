@@ -1,4 +1,4 @@
-name: RR1296 aggregate pilot
+name: RR1296 aggregate
 on:
   push:
     paths:
@@ -6,9 +6,45 @@ on:
       - 'scripts/generate_rr1296_aggregate.py'
   workflow_dispatch:
 jobs:
-  pilot:
+  groups:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '1'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - name: Generate aggregate group
+        env:
+          GROUP_ID: ${{ matrix.group }}
+        run: python3 scripts/generate_rr1296_aggregate.py --group "$GROUP_ID"
+      - name: Verify aggregate group
+        env:
+          GROUP_ID: ${{ matrix.group }}
+        run: |
+          printf -v suffix '%02d' "$GROUP_ID"
+          nice -n 10 lake build "Multicubes.RR1296AggregateGroup$suffix"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate-group-${{ matrix.group }}
+          path: |
+            .lake/build/lib/lean/Multicubes/
+            Multicubes/RR1296AggregateGroup*.lean
+          include-hidden-files: true
+  universal:
+    needs: groups
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -19,12 +55,26 @@ jobs:
           test: false
           lint: false
           use-github-cache: false
-      - name: Generate persistent aggregate module pilot
-        run: python3 scripts/generate_rr1296_aggregate.py --group 1
-      - name: Verify aggregate group
-        run: nice -n 10 lake build Multicubes.RR1296AggregateGroup01
+      - name: Generate complete source tree
+        run: python3 scripts/generate_rr1296_aggregate.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: aggregate-group-*
+          path: aggregate-artifacts
+      - name: Restore compiled dependencies
+        run: |
+          mkdir -p .lake/build/lib/lean/Multicubes
+          for dir in aggregate-artifacts/aggregate-group-*; do
+            cp -a "$dir/.lake/build/lib/lean/Multicubes/." .lake/build/lib/lean/Multicubes/
+          done
+      - name: Verify universal theorem and audit axioms
+        run: |
+          nice -n 10 lake env lean Multicubes/RR1296AggregateAll.lean | tee universal.log
+          if grep -q 'sorryAx' universal.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rr1296-aggregate-pilot
-          path: Multicubes/RR1296AggregateGroup01.lean
+          name: rr1296-universal
+          path: |
+            Multicubes/RR1296Aggregate*.lean
+            universal.log
