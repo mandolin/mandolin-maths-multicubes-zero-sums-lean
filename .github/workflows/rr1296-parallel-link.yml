@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        batch: [315]
+        batch: [214,215,314,418,419,212,213,410,411,196,197,320,321,206,207,416,417,304,305,412,413,420,421,422,423,430,431,428,429]
     steps:
       - uses: actions/checkout@v4
       - uses: leanprover/lean-action@v1
