@@ -1774,4 +1774,67 @@ theorem rrEntryLift_inv {z : ℂ} {w : RRField}
 #print axioms rrEntryLift_inv
 #print axioms rrEntryLift_pow
 
+
+theorem rrTwoStep_lift {p q : ℂ} {P Q : RRField}
+    {v : Fin 2 → ℂ} {w : Fin 2 → RRField}
+    (hp : rrEntryLift p P) (hq : rrEntryLift q Q)
+    (hv : ∀ j, rrEntryLift (v j) (w j)) (j : Fin 2) :
+    rrEntryLift (rrTwoStep p q v j) (rrTwoStep P Q w j) := by
+  fin_cases j
+  · exact rrEntryLift_mul (rrEntryLift_neg hq) (hv 1)
+  · exact rrEntryLift_sub (hv 0) (rrEntryLift_mul hp (hv 1))
+
+theorem rrTwoIter_lift {p q : ℂ} {P Q : RRField}
+    {v : Fin 2 → ℂ} {w : Fin 2 → RRField}
+    (hp : rrEntryLift p P) (hq : rrEntryLift q Q)
+    (hv : ∀ j, rrEntryLift (v j) (w j)) (n : ℕ) :
+    ∀ j, rrEntryLift (rrTwoIter p q v n j) (rrTwoIter P Q w n j) := by
+  induction n with
+  | zero => exact hv
+  | succ n ih => exact rrTwoStep_lift hp hq ih
+
+theorem rrFourStep_lift {d v : Fin 4 → ℂ} {D w : Fin 4 → RRField}
+    (hd : ∀ j, rrEntryLift (d j) (D j))
+    (hv : ∀ j, rrEntryLift (v j) (w j)) (j : Fin 4) :
+    rrEntryLift (rrFourStep d v j) (rrFourStep D w j) := by
+  fin_cases j
+  · exact rrEntryLift_mul (rrEntryLift_neg (hd 0)) (hv 3)
+  · exact rrEntryLift_sub (hv 0) (rrEntryLift_mul (hd 1) (hv 3))
+  · exact rrEntryLift_sub (hv 1) (rrEntryLift_mul (hd 2) (hv 3))
+  · exact rrEntryLift_sub (hv 2) (rrEntryLift_mul (hd 3) (hv 3))
+
+theorem rrFourIter_lift {d v : Fin 4 → ℂ} {D w : Fin 4 → RRField}
+    (hd : ∀ j, rrEntryLift (d j) (D j))
+    (hv : ∀ j, rrEntryLift (v j) (w j)) (n : ℕ) :
+    ∀ j, rrEntryLift (rrFourIter d v n j) (rrFourIter D w n j) := by
+  induction n with
+  | zero => exact hv
+  | succ n ih => exact rrFourStep_lift hd ih
+
+theorem rrSixStep_lift {c d : ℂ} {C D : RRField}
+    {v : Fin 6 → ℂ} {w : Fin 6 → RRField}
+    (hc : rrEntryLift c C) (hd : rrEntryLift d D)
+    (hv : ∀ j, rrEntryLift (v j) (w j)) (j : Fin 6) :
+    rrEntryLift (rrSixStep c d v j) (rrSixStep C D w j) := by
+  fin_cases j
+  · exact rrEntryLift_mul (rrEntryLift_neg hd) (hv 5)
+  · exact hv 0
+  · exact hv 1
+  · exact rrEntryLift_sub (hv 2) (rrEntryLift_mul hc (hv 5))
+  · exact hv 3
+  · exact hv 4
+
+theorem rrSixIter_lift {c d : ℂ} {C D : RRField}
+    {v : Fin 6 → ℂ} {w : Fin 6 → RRField}
+    (hc : rrEntryLift c C) (hd : rrEntryLift d D)
+    (hv : ∀ j, rrEntryLift (v j) (w j)) (n : ℕ) :
+    ∀ j, rrEntryLift (rrSixIter c d v n j) (rrSixIter C D w n j) := by
+  induction n with
+  | zero => exact hv
+  | succ n ih => exact rrSixStep_lift hc hd ih
+
+#print axioms rrTwoIter_lift
+#print axioms rrFourIter_lift
+#print axioms rrSixIter_lift
+
 end Multicubes
