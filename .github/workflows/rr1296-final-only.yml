@@ -22,6 +22,18 @@ jobs:
           test: false
           lint: false
           use-github-cache: false
+          use-mathlib-cache: false
+      - name: Fetch Mathlib cache with bounded retries
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4; do
+            if lake exe cache get; then
+              exit 0
+            fi
+            echo "Mathlib cache attempt $attempt failed"
+            sleep $((attempt * 10))
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
