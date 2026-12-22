@@ -2263,6 +2263,9 @@ theorem rrEntryLift_det {n : ℕ}
   rw [Matrix.det_apply, Matrix.det_apply]
   apply rrEntryLift_sum
   intro σ _
+  change rrEntryLift ((Equiv.Perm.sign σ : ℤ) • (∏ j, A (σ j) j))
+    ((Equiv.Perm.sign σ : ℤ) • (∏ j, B (σ j) j))
+  rw [zsmul_eq_mul, zsmul_eq_mul]
   apply rrEntryLift_mul
   · simpa using rrEntryLift_integral
       ((↑(Equiv.Perm.sign σ) : ℤ) : RRIntegralRing)
@@ -2278,8 +2281,8 @@ theorem rrActualLeading_det_of_lifts
     (ha : rrActiveUnits x y)
     (hA : rrActiveUnits (fun j => (rrPoints j).1) (fun j => (rrPoints j).2))
     (b : RRLabel) :
-    (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j) :
-      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ).det ≠ 0 := by
+    Matrix.det (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 := by
   intro hz
   have hh := rrEntryLift_det
     (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j))
@@ -2289,5 +2292,18 @@ theorem rrActualLeading_det_of_lifts
 
 #print axioms rrEntryLift_det
 #print axioms rrActualLeading_det_of_lifts
+
+
+theorem rrSampleActiveUnits :
+    rrActiveUnits (fun j => (rrPoints j).1) (fun j => (rrPoints j).2) := by
+  decide
+
+theorem rrEntryLift_nonzero_of_sample {z : ℂ} {w : RRField}
+    (h : rrEntryLift z w) (hw : w ≠ 0) : z ≠ 0 := by
+  intro hz
+  exact hw (rrEntryLift_zero_left h hz)
+
+#print axioms rrSampleActiveUnits
+#print axioms rrEntryLift_nonzero_of_sample
 
 end Multicubes
