@@ -3136,26 +3136,43 @@ not divide any of the other three radicands. -/
 def rrQuadraticPrime (j : Fin 4) : ℕ := ![41, 496471, 107, 227]
 
 theorem rrQuadraticPrime_prime (j : Fin 4) : Nat.Prime (rrQuadraticPrime j) := by
-  fin_cases j <;> norm_num [rrQuadraticPrime]
+  fin_cases j <;> norm_num [rrQuadraticPrime, Matrix.cons_val_zero, Matrix.cons_val_succ]
 
 theorem rrQuadraticPrime_dvd (j : Fin 4) :
     rrQuadraticPrime j ∣ rrLiftRadicand j := by
-  fin_cases j <;> decide
+  fin_cases j <;> norm_num [rrQuadraticPrime, rrLiftRadicand, rrLiftXNat, Nat.dvd_iff_mod_eq_zero]
 
 theorem rrQuadraticPrime_sq_not_dvd (j : Fin 4) :
     ¬ rrQuadraticPrime j ^ 2 ∣ rrLiftRadicand j := by
-  fin_cases j <;> decide
+  fin_cases j <;> norm_num [rrQuadraticPrime, rrLiftRadicand, rrLiftXNat, Nat.dvd_iff_mod_eq_zero]
 
 theorem rrQuadraticPrime_other (j k : Fin 4) (h : j ≠ k) :
     ¬ rrQuadraticPrime j ∣ rrLiftRadicand k := by
-  fin_cases j <;> fin_cases k <;> first | contradiction | decide
+  fin_cases j <;> fin_cases k <;> norm_num [rrQuadraticPrime, rrLiftRadicand, rrLiftXNat, Nat.dvd_iff_mod_eq_zero] at *
 
 theorem rrQuadraticPrime_base (j : Fin 4) :
     ¬ rrQuadraticPrime j ∣ 2 ∧ ¬ rrQuadraticPrime j ∣ 3 := by
-  fin_cases j <;> decide
+  fin_cases j <;> norm_num [rrQuadraticPrime, rrLiftRadicand, rrLiftXNat, Nat.dvd_iff_mod_eq_zero]
 
 #print axioms rrQuadraticPrime_prime
 #print axioms rrQuadraticPrime_other
 #print axioms rrQuadraticPrime_sq_not_dvd
+
+
+theorem rrQuadraticPrime_not_dvd_prod (j : Fin 4) (s : Finset (Fin 4))
+    (hj : j ∉ s) : ¬ rrQuadraticPrime j ∣ ∏ k ∈ s, rrLiftRadicand k := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simpa using (rrQuadraticPrime_prime j).not_dvd_one
+  | @insert k s hk ih =>
+    rw [Finset.prod_insert hk]
+    intro hd
+    have hjk : j ≠ k := fun e => hj (e ▸ Finset.mem_insert_self k s)
+    rcases (rrQuadraticPrime_prime j).dvd_mul.mp hd with h | h
+    · exact rrQuadraticPrime_other j k hjk h
+    · exact ih (fun hm => hj (Finset.mem_insert_of_mem hm)) h
+
+#print axioms rrQuadraticPrime_not_dvd_prod
 
 end Multicubes
