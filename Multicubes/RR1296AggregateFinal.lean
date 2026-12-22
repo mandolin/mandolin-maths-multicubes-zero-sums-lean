@@ -1653,4 +1653,30 @@ theorem rrAllLeadingPivots : ∀ b : RRLabel, rrLeadingPivotNonzero b :=
   rrAllLabels_of_indexed _ rrAllIndexedLeading
 #print axioms rrAllLeadingPivots
 
+
+theorem rrLeadingTransfer {R K : Type*} [CommRing R] [CommRing K]
+    (f : R →+* RRField) (g : R →+* K) (hg : Function.Injective g)
+    (b : RRLabel)
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) R)
+    (T : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) K)
+    (d : K)
+    (hs : f.mapMatrix A = rrSamplePivot b (rrLeadingCols b))
+    (hc : g.mapMatrix A = d • T) : T.det ≠ 0 := by
+  have hm := rrAllLeadingPivots b
+  unfold rrLeadingPivotNonzero at hm
+  have ha : A.det ≠ 0 := by
+    intro hz
+    apply hm
+    rw [← hs, ← f.map_det, hz, map_zero]
+  have hn : g A.det ≠ 0 := by
+    intro hz
+    apply ha
+    apply hg
+    simpa using hz
+  intro hz
+  apply hn
+  rw [g.map_det, hc, Matrix.det_smul, hz, mul_zero]
+
+#print axioms rrLeadingTransfer
+
 end Multicubes
