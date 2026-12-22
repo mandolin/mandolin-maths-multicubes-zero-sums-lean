@@ -1911,4 +1911,58 @@ theorem rrSixPow_lift {c d : ℂ} {C D : RRField}
 #print axioms rrFourPow_lift
 #print axioms rrSixPow_lift
 
+
+theorem rrEntryLift_nat (n : ℕ) : rrEntryLift (n : ℂ) (n : RRField) := by
+  simpa using rrEntryLift_integral (n : RRIntegralRing)
+
+theorem rrEntryLift_two : rrEntryLift (2 : ℂ) (2 : RRField) := by
+  simpa using rrEntryLift_nat 2
+
+theorem rrEntryLift_half : rrEntryLift (2 : ℂ)⁻¹ (2 : RRField)⁻¹ :=
+  rrEntryLift_inv rrEntryLift_two (by norm_num) (by decide)
+
+theorem rrEntryLift_divTwo {z : ℂ} {w : RRField} (h : rrEntryLift z w) :
+    rrEntryLift (z/2) (w/2) := by
+  simpa only [div_eq_mul_inv] using rrEntryLift_mul h rrEntryLift_half
+
+theorem rrFourJetD_lift {u m : ℂ} {U M : RRField}
+    (hu : rrEntryLift u U) (hm : rrEntryLift m M) (j : Fin 4) :
+    rrEntryLift (rrFourJetD u m j) (rrFourJetD U M j) := by
+  have h2 := rrEntryLift_pow hu 2
+  have hh := rrEntryLift_divTwo h2
+  fin_cases j
+  · exact hh
+  · exact rrEntryLift_mul hm (rrEntryLift_add (rrEntryLift_add rrEntryLift_one hu) hh)
+  · exact rrEntryLift_mul (rrEntryLift_pow hm 2)
+      (rrEntryLift_add (rrEntryLift_add rrEntryLift_two hu) hh)
+  · exact rrEntryLift_mul (rrEntryLift_pow hm 3) (rrEntryLift_add hu h2)
+
+theorem rrFourJetZ_lift {u m : ℂ} {U M : RRField}
+    (hu : rrEntryLift u U) (hm : rrEntryLift m M) (j : Fin 4) :
+    rrEntryLift (rrFourJetZ u m j) (rrFourJetZ U M j) := by
+  have h2 := rrEntryLift_pow hu 2
+  have hh := rrEntryLift_divTwo h2
+  have h3 : rrEntryLift (3 : ℂ) (3 : RRField) := by simpa using rrEntryLift_nat 3
+  have ht := rrEntryLift_divTwo (rrEntryLift_mul h3 hu)
+  fin_cases j
+  · exact rrEntryLift_sub (rrEntryLift_sub (rrEntryLift_neg rrEntryLift_one)
+      (rrEntryLift_divTwo hu)) hh
+  · exact rrEntryLift_mul hm (rrEntryLift_sub
+      (rrEntryLift_sub (rrEntryLift_neg rrEntryLift_two) ht) h2)
+  · exact rrEntryLift_mul (rrEntryLift_pow hm 2) (rrEntryLift_sub
+      (rrEntryLift_sub (rrEntryLift_neg rrEntryLift_one) ht) h2)
+  · exact rrEntryLift_mul (rrEntryLift_pow hm 3)
+      (rrEntryLift_sub (rrEntryLift_neg rrEntryLift_one) hh)
+
+theorem rrFourMonomialCoeff_lift {d z : Fin 4 → ℂ} {D Z : Fin 4 → RRField}
+    (hd : ∀ j, rrEntryLift (d j) (D j))
+    (hz : ∀ j, rrEntryLift (z j) (Z j)) (a b : ℕ) (h : Fin 4) :
+    rrEntryLift (rrFourMonomialCoeff d z a b h)
+      (rrFourMonomialCoeff D Z a b h) :=
+  rrFourIter_lift hd (rrFourPow_lift hd hz b) a h
+
+#print axioms rrFourJetD_lift
+#print axioms rrFourJetZ_lift
+#print axioms rrFourMonomialCoeff_lift
+
 end Multicubes
