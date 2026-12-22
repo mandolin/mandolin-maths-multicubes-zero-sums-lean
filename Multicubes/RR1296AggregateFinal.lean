@@ -3129,4 +3129,33 @@ theorem rrEllipticWitness_of_quadratic_model {R : Type*} [CommRing R]
 #print axioms rrLiftRadicand_sample
 #print axioms rrEllipticWitness_of_quadratic_model
 
+
+/-- Private prime witnesses for the four independent quadratic classes.
+Each selected prime occurs exactly once in its own radicand and does
+not divide any of the other three radicands. -/
+def rrQuadraticPrime (j : Fin 4) : ℕ := ![41, 496471, 107, 227]
+
+theorem rrQuadraticPrime_prime (j : Fin 4) : Nat.Prime (rrQuadraticPrime j) := by
+  fin_cases j <;> norm_num [rrQuadraticPrime]
+
+theorem rrQuadraticPrime_dvd (j : Fin 4) :
+    rrQuadraticPrime j ∣ rrLiftRadicand j := by
+  fin_cases j <;> decide
+
+theorem rrQuadraticPrime_sq_not_dvd (j : Fin 4) :
+    ¬ rrQuadraticPrime j ^ 2 ∣ rrLiftRadicand j := by
+  fin_cases j <;> decide
+
+theorem rrQuadraticPrime_other (j k : Fin 4) (h : j ≠ k) :
+    ¬ rrQuadraticPrime j ∣ rrLiftRadicand k := by
+  fin_cases j <;> fin_cases k <;> first | contradiction | decide
+
+theorem rrQuadraticPrime_base (j : Fin 4) :
+    ¬ rrQuadraticPrime j ∣ 2 ∧ ¬ rrQuadraticPrime j ∣ 3 := by
+  fin_cases j <;> decide
+
+#print axioms rrQuadraticPrime_prime
+#print axioms rrQuadraticPrime_other
+#print axioms rrQuadraticPrime_sq_not_dvd
+
 end Multicubes
