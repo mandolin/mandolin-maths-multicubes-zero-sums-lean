@@ -121,4 +121,1536 @@ theorem rrAllIndexedPivots (k : Fin 1296) : rrHasSamplePivot (rrIndexedLabel k) 
 theorem rrAllSamplePivots : ∀ b : RRLabel, rrHasSamplePivot b :=
   rrAllLabels_of_indexed _ rrAllIndexedPivots
 #print axioms rrAllSamplePivots
+
+/-- The actual leading columns, in the original formula order. -/
+def rrLeadingCols (b : RRLabel) : Fin (rrRowCount (rrN b)) → Fin (rrColumnCount (rrN b)) :=
+  fun j => ⟨j.val, by have hj := j.isLt; unfold rrRowCount at hj; unfold rrColumnCount; omega⟩
+def rrLeadingPivotNonzero (b : RRLabel) : Prop :=
+  (rrSamplePivot b (rrLeadingCols b)).det ≠ 0
+theorem rrLeadingBlock00 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨0+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrZeroChartPivot_det
+  · exact rrLinkedDet0001
+  · exact rrLinkedDet0002
+  · exact rrLinkedDet0003
+  · exact rrLinkedDet0004
+  · exact rrLinkedDet0005
+  · exact rrLinkedDet0006
+  · exact rrLinkedDet0007
+  · exact rrLinkedDet0008
+  · exact rrLinkedDet0009
+  · exact rrLinkedDet0010
+  · exact rrLinkedDet0011
+  · exact rrLinkedDet0012
+  · exact rrLinkedDet0013
+  · exact rrLinkedDet0014
+  · exact rrLinkedDet0015
+  · exact rrLinkedDet0016
+  · exact rrLinkedDet0017
+  · exact rrLinkedDet0018
+  · exact rrLinkedDet0019
+  · exact rrLinkedDet0020
+  · exact rrLinkedDet0021
+  · exact rrLinkedDet0022
+  · exact rrLinkedDet0023
+theorem rrLeadingBlock01 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨24+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0024
+  · exact rrAggDet0025
+  · exact rrAggDet0026
+  · exact rrAggDet0027
+  · exact rrAggDet0028
+  · exact rrAggDet0029
+  · exact rrAggDet0030
+  · exact rrAggDet0031
+  · exact rrAggDet0032
+  · exact rrAggDet0033
+  · exact rrAggDet0034
+  · exact rrAggDet0035
+  · exact rrAggDet0036
+  · exact rrAggDet0037
+  · exact rrAggDet0038
+  · exact rrAggDet0039
+  · exact rrAggDet0040
+  · exact rrAggDet0041
+  · exact rrAggDet0042
+  · exact rrAggDet0043
+  · exact rrAggDet0044
+  · exact rrAggDet0045
+  · exact rrAggDet0046
+  · exact rrAggDet0047
+theorem rrLeadingBlock02 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨48+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0048
+  · exact rrAggDet0049
+  · exact rrAggDet0050
+  · exact rrAggDet0051
+  · exact rrAggDet0052
+  · exact rrAggDet0053
+  · exact rrAggDet0054
+  · exact rrAggDet0055
+  · exact rrAggDet0056
+  · exact rrAggDet0057
+  · exact rrAggDet0058
+  · exact rrAggDet0059
+  · exact rrAggDet0060
+  · exact rrAggDet0061
+  · exact rrAggDet0062
+  · exact rrAggDet0063
+  · exact rrAggDet0064
+  · exact rrAggDet0065
+  · exact rrAggDet0066
+  · exact rrAggDet0067
+  · exact rrAggDet0068
+  · exact rrAggDet0069
+  · exact rrAggDet0070
+  · exact rrAggDet0071
+theorem rrLeadingBlock03 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨72+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0072
+  · exact rrAggDet0073
+  · exact rrAggDet0074
+  · exact rrAggDet0075
+  · exact rrAggDet0076
+  · exact rrAggDet0077
+  · exact rrAggDet0078
+  · exact rrAggDet0079
+  · exact rrAggDet0080
+  · exact rrAggDet0081
+  · exact rrAggDet0082
+  · exact rrAggDet0083
+  · exact rrAggDet0084
+  · exact rrAggDet0085
+  · exact rrAggDet0086
+  · exact rrAggDet0087
+  · exact rrAggDet0088
+  · exact rrAggDet0089
+  · exact rrAggDet0090
+  · exact rrAggDet0091
+  · exact rrAggDet0092
+  · exact rrAggDet0093
+  · exact rrAggDet0094
+  · exact rrAggDet0095
+theorem rrLeadingBlock04 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨96+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0096
+  · exact rrAggDet0097
+  · exact rrAggDet0098
+  · exact rrAggDet0099
+  · exact rrAggDet0100
+  · exact rrAggDet0101
+  · exact rrAggDet0102
+  · exact rrAggDet0103
+  · exact rrAggDet0104
+  · exact rrAggDet0105
+  · exact rrAggDet0106
+  · exact rrAggDet0107
+  · exact rrAggDet0108
+  · exact rrAggDet0109
+  · exact rrAggDet0110
+  · exact rrAggDet0111
+  · exact rrAggDet0112
+  · exact rrAggDet0113
+  · exact rrAggDet0114
+  · exact rrAggDet0115
+  · exact rrAggDet0116
+  · exact rrAggDet0117
+  · exact rrAggDet0118
+  · exact rrAggDet0119
+theorem rrLeadingBlock05 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨120+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0120
+  · exact rrAggDet0121
+  · exact rrAggDet0122
+  · exact rrAggDet0123
+  · exact rrAggDet0124
+  · exact rrAggDet0125
+  · exact rrAggDet0126
+  · exact rrAggDet0127
+  · exact rrAggDet0128
+  · exact rrAggDet0129
+  · exact rrAggDet0130
+  · exact rrAggDet0131
+  · exact rrAggDet0132
+  · exact rrAggDet0133
+  · exact rrAggDet0134
+  · exact rrAggDet0135
+  · exact rrAggDet0136
+  · exact rrAggDet0137
+  · exact rrAggDet0138
+  · exact rrAggDet0139
+  · exact rrAggDet0140
+  · exact rrAggDet0141
+  · exact rrAggDet0142
+  · exact rrAggDet0143
+theorem rrLeadingBlock06 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨144+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0144
+  · exact rrAggDet0145
+  · exact rrAggDet0146
+  · exact rrAggDet0147
+  · exact rrAggDet0148
+  · exact rrAggDet0149
+  · exact rrAggDet0150
+  · exact rrAggDet0151
+  · exact rrAggDet0152
+  · exact rrAggDet0153
+  · exact rrAggDet0154
+  · exact rrAggDet0155
+  · exact rrAggDet0156
+  · exact rrAggDet0157
+  · exact rrAggDet0158
+  · exact rrAggDet0159
+  · exact rrAggDet0160
+  · exact rrAggDet0161
+  · exact rrAggDet0162
+  · exact rrAggDet0163
+  · exact rrAggDet0164
+  · exact rrAggDet0165
+  · exact rrAggDet0166
+  · exact rrAggDet0167
+theorem rrLeadingBlock07 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨168+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0168
+  · exact rrAggDet0169
+  · exact rrAggDet0170
+  · exact rrAggDet0171
+  · exact rrAggDet0172
+  · exact rrAggDet0173
+  · exact rrAggDet0174
+  · exact rrAggDet0175
+  · exact rrAggDet0176
+  · exact rrAggDet0177
+  · exact rrAggDet0178
+  · exact rrAggDet0179
+  · exact rrAggDet0180
+  · exact rrAggDet0181
+  · exact rrAggDet0182
+  · exact rrAggDet0183
+  · exact rrAggDet0184
+  · exact rrAggDet0185
+  · exact rrAggDet0186
+  · exact rrAggDet0187
+  · exact rrAggDet0188
+  · exact rrAggDet0189
+  · exact rrAggDet0190
+  · exact rrAggDet0191
+theorem rrLeadingBlock08 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨192+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0192
+  · exact rrAggDet0193
+  · exact rrAggDet0194
+  · exact rrAggDet0195
+  · exact rrAggDet0196
+  · exact rrAggDet0197
+  · exact rrAggDet0198
+  · exact rrAggDet0199
+  · exact rrAggDet0200
+  · exact rrAggDet0201
+  · exact rrAggDet0202
+  · exact rrAggDet0203
+  · exact rrAggDet0204
+  · exact rrAggDet0205
+  · exact rrAggDet0206
+  · exact rrAggDet0207
+  · exact rrAggDet0208
+  · exact rrAggDet0209
+  · exact rrAggDet0210
+  · exact rrAggDet0211
+  · exact rrAggDet0212
+  · exact rrAggDet0213
+  · exact rrAggDet0214
+  · exact rrAggDet0215
+theorem rrLeadingBlock09 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨216+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0216
+  · exact rrAggDet0217
+  · exact rrAggDet0218
+  · exact rrAggDet0219
+  · exact rrAggDet0220
+  · exact rrAggDet0221
+  · exact rrAggDet0222
+  · exact rrAggDet0223
+  · exact rrAggDet0224
+  · exact rrAggDet0225
+  · exact rrAggDet0226
+  · exact rrAggDet0227
+  · exact rrAggDet0228
+  · exact rrAggDet0229
+  · exact rrAggDet0230
+  · exact rrAggDet0231
+  · exact rrAggDet0232
+  · exact rrAggDet0233
+  · exact rrAggDet0234
+  · exact rrAggDet0235
+  · exact rrAggDet0236
+  · exact rrAggDet0237
+  · exact rrAggDet0238
+  · exact rrAggDet0239
+theorem rrLeadingBlock10 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨240+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0240
+  · exact rrAggDet0241
+  · exact rrAggDet0242
+  · exact rrAggDet0243
+  · exact rrAggDet0244
+  · exact rrAggDet0245
+  · exact rrAggDet0246
+  · exact rrAggDet0247
+  · exact rrAggDet0248
+  · exact rrAggDet0249
+  · exact rrAggDet0250
+  · exact rrAggDet0251
+  · exact rrAggDet0252
+  · exact rrAggDet0253
+  · exact rrAggDet0254
+  · exact rrAggDet0255
+  · exact rrAggDet0256
+  · exact rrAggDet0257
+  · exact rrAggDet0258
+  · exact rrAggDet0259
+  · exact rrAggDet0260
+  · exact rrAggDet0261
+  · exact rrAggDet0262
+  · exact rrAggDet0263
+theorem rrLeadingBlock11 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨264+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0264
+  · exact rrAggDet0265
+  · exact rrAggDet0266
+  · exact rrAggDet0267
+  · exact rrAggDet0268
+  · exact rrAggDet0269
+  · exact rrAggDet0270
+  · exact rrAggDet0271
+  · exact rrAggDet0272
+  · exact rrAggDet0273
+  · exact rrAggDet0274
+  · exact rrAggDet0275
+  · exact rrAggDet0276
+  · exact rrAggDet0277
+  · exact rrAggDet0278
+  · exact rrAggDet0279
+  · exact rrAggDet0280
+  · exact rrAggDet0281
+  · exact rrAggDet0282
+  · exact rrAggDet0283
+  · exact rrAggDet0284
+  · exact rrAggDet0285
+  · exact rrAggDet0286
+  · exact rrAggDet0287
+theorem rrLeadingBlock12 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨288+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0288
+  · exact rrAggDet0289
+  · exact rrAggDet0290
+  · exact rrAggDet0291
+  · exact rrAggDet0292
+  · exact rrAggDet0293
+  · exact rrAggDet0294
+  · exact rrAggDet0295
+  · exact rrAggDet0296
+  · exact rrAggDet0297
+  · exact rrAggDet0298
+  · exact rrAggDet0299
+  · exact rrAggDet0300
+  · exact rrAggDet0301
+  · exact rrAggDet0302
+  · exact rrAggDet0303
+  · exact rrAggDet0304
+  · exact rrAggDet0305
+  · exact rrAggDet0306
+  · exact rrAggDet0307
+  · exact rrAggDet0308
+  · exact rrAggDet0309
+  · exact rrAggDet0310
+  · exact rrAggDet0311
+theorem rrLeadingBlock13 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨312+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0312
+  · exact rrAggDet0313
+  · exact rrAggDet0314
+  · exact rrAggDet0315
+  · exact rrAggDet0316
+  · exact rrAggDet0317
+  · exact rrAggDet0318
+  · exact rrAggDet0319
+  · exact rrAggDet0320
+  · exact rrAggDet0321
+  · exact rrAggDet0322
+  · exact rrAggDet0323
+  · exact rrAggDet0324
+  · exact rrAggDet0325
+  · exact rrAggDet0326
+  · exact rrAggDet0327
+  · exact rrAggDet0328
+  · exact rrAggDet0329
+  · exact rrAggDet0330
+  · exact rrAggDet0331
+  · exact rrAggDet0332
+  · exact rrAggDet0333
+  · exact rrAggDet0334
+  · exact rrAggDet0335
+theorem rrLeadingBlock14 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨336+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0336
+  · exact rrAggDet0337
+  · exact rrAggDet0338
+  · exact rrAggDet0339
+  · exact rrAggDet0340
+  · exact rrAggDet0341
+  · exact rrAggDet0342
+  · exact rrAggDet0343
+  · exact rrAggDet0344
+  · exact rrAggDet0345
+  · exact rrAggDet0346
+  · exact rrAggDet0347
+  · exact rrAggDet0348
+  · exact rrAggDet0349
+  · exact rrAggDet0350
+  · exact rrAggDet0351
+  · exact rrAggDet0352
+  · exact rrAggDet0353
+  · exact rrAggDet0354
+  · exact rrAggDet0355
+  · exact rrAggDet0356
+  · exact rrAggDet0357
+  · exact rrAggDet0358
+  · exact rrAggDet0359
+theorem rrLeadingBlock15 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨360+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0360
+  · exact rrAggDet0361
+  · exact rrAggDet0362
+  · exact rrAggDet0363
+  · exact rrAggDet0364
+  · exact rrAggDet0365
+  · exact rrAggDet0366
+  · exact rrAggDet0367
+  · exact rrAggDet0368
+  · exact rrAggDet0369
+  · exact rrAggDet0370
+  · exact rrAggDet0371
+  · exact rrAggDet0372
+  · exact rrAggDet0373
+  · exact rrAggDet0374
+  · exact rrAggDet0375
+  · exact rrAggDet0376
+  · exact rrAggDet0377
+  · exact rrAggDet0378
+  · exact rrAggDet0379
+  · exact rrAggDet0380
+  · exact rrAggDet0381
+  · exact rrAggDet0382
+  · exact rrAggDet0383
+theorem rrLeadingBlock16 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨384+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0384
+  · exact rrAggDet0385
+  · exact rrAggDet0386
+  · exact rrAggDet0387
+  · exact rrAggDet0388
+  · exact rrAggDet0389
+  · exact rrAggDet0390
+  · exact rrAggDet0391
+  · exact rrAggDet0392
+  · exact rrAggDet0393
+  · exact rrAggDet0394
+  · exact rrAggDet0395
+  · exact rrAggDet0396
+  · exact rrAggDet0397
+  · exact rrAggDet0398
+  · exact rrAggDet0399
+  · exact rrAggDet0400
+  · exact rrAggDet0401
+  · exact rrAggDet0402
+  · exact rrAggDet0403
+  · exact rrAggDet0404
+  · exact rrAggDet0405
+  · exact rrAggDet0406
+  · exact rrAggDet0407
+theorem rrLeadingBlock17 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨408+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0408
+  · exact rrAggDet0409
+  · exact rrAggDet0410
+  · exact rrAggDet0411
+  · exact rrAggDet0412
+  · exact rrAggDet0413
+  · exact rrAggDet0414
+  · exact rrAggDet0415
+  · exact rrAggDet0416
+  · exact rrAggDet0417
+  · exact rrAggDet0418
+  · exact rrAggDet0419
+  · exact rrAggDet0420
+  · exact rrAggDet0421
+  · exact rrAggDet0422
+  · exact rrAggDet0423
+  · exact rrAggDet0424
+  · exact rrAggDet0425
+  · exact rrAggDet0426
+  · exact rrAggDet0427
+  · exact rrAggDet0428
+  · exact rrAggDet0429
+  · exact rrAggDet0430
+  · exact rrAggDet0431
+theorem rrLeadingBlock18 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨432+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0432
+  · exact rrAggDet0433
+  · exact rrAggDet0434
+  · exact rrAggDet0435
+  · exact rrAggDet0436
+  · exact rrAggDet0437
+  · exact rrAggDet0438
+  · exact rrAggDet0439
+  · exact rrAggDet0440
+  · exact rrAggDet0441
+  · exact rrAggDet0442
+  · exact rrAggDet0443
+  · exact rrAggDet0444
+  · exact rrAggDet0445
+  · exact rrAggDet0446
+  · exact rrAggDet0447
+  · exact rrAggDet0448
+  · exact rrAggDet0449
+  · exact rrAggDet0450
+  · exact rrAggDet0451
+  · exact rrAggDet0452
+  · exact rrAggDet0453
+  · exact rrAggDet0454
+  · exact rrAggDet0455
+theorem rrLeadingBlock19 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨456+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0456
+  · exact rrAggDet0457
+  · exact rrAggDet0458
+  · exact rrAggDet0459
+  · exact rrAggDet0460
+  · exact rrAggDet0461
+  · exact rrAggDet0462
+  · exact rrAggDet0463
+  · exact rrAggDet0464
+  · exact rrAggDet0465
+  · exact rrAggDet0466
+  · exact rrAggDet0467
+  · exact rrAggDet0468
+  · exact rrAggDet0469
+  · exact rrAggDet0470
+  · exact rrAggDet0471
+  · exact rrAggDet0472
+  · exact rrAggDet0473
+  · exact rrAggDet0474
+  · exact rrAggDet0475
+  · exact rrAggDet0476
+  · exact rrAggDet0477
+  · exact rrAggDet0478
+  · exact rrAggDet0479
+theorem rrLeadingBlock20 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨480+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0480
+  · exact rrAggDet0481
+  · exact rrAggDet0482
+  · exact rrAggDet0483
+  · exact rrAggDet0484
+  · exact rrAggDet0485
+  · exact rrAggDet0486
+  · exact rrAggDet0487
+  · exact rrAggDet0488
+  · exact rrAggDet0489
+  · exact rrAggDet0490
+  · exact rrAggDet0491
+  · exact rrAggDet0492
+  · exact rrAggDet0493
+  · exact rrAggDet0494
+  · exact rrAggDet0495
+  · exact rrAggDet0496
+  · exact rrAggDet0497
+  · exact rrAggDet0498
+  · exact rrAggDet0499
+  · exact rrAggDet0500
+  · exact rrAggDet0501
+  · exact rrAggDet0502
+  · exact rrAggDet0503
+theorem rrLeadingBlock21 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨504+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0504
+  · exact rrAggDet0505
+  · exact rrAggDet0506
+  · exact rrAggDet0507
+  · exact rrAggDet0508
+  · exact rrAggDet0509
+  · exact rrAggDet0510
+  · exact rrAggDet0511
+  · exact rrAggDet0512
+  · exact rrAggDet0513
+  · exact rrAggDet0514
+  · exact rrAggDet0515
+  · exact rrAggDet0516
+  · exact rrAggDet0517
+  · exact rrAggDet0518
+  · exact rrAggDet0519
+  · exact rrAggDet0520
+  · exact rrAggDet0521
+  · exact rrAggDet0522
+  · exact rrAggDet0523
+  · exact rrAggDet0524
+  · exact rrAggDet0525
+  · exact rrAggDet0526
+  · exact rrAggDet0527
+theorem rrLeadingBlock22 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨528+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0528
+  · exact rrAggDet0529
+  · exact rrAggDet0530
+  · exact rrAggDet0531
+  · exact rrAggDet0532
+  · exact rrAggDet0533
+  · exact rrAggDet0534
+  · exact rrAggDet0535
+  · exact rrAggDet0536
+  · exact rrAggDet0537
+  · exact rrAggDet0538
+  · exact rrAggDet0539
+  · exact rrAggDet0540
+  · exact rrAggDet0541
+  · exact rrAggDet0542
+  · exact rrAggDet0543
+  · exact rrAggDet0544
+  · exact rrAggDet0545
+  · exact rrAggDet0546
+  · exact rrAggDet0547
+  · exact rrAggDet0548
+  · exact rrAggDet0549
+  · exact rrAggDet0550
+  · exact rrAggDet0551
+theorem rrLeadingBlock23 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨552+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0552
+  · exact rrAggDet0553
+  · exact rrAggDet0554
+  · exact rrAggDet0555
+  · exact rrAggDet0556
+  · exact rrAggDet0557
+  · exact rrAggDet0558
+  · exact rrAggDet0559
+  · exact rrAggDet0560
+  · exact rrAggDet0561
+  · exact rrAggDet0562
+  · exact rrAggDet0563
+  · exact rrAggDet0564
+  · exact rrAggDet0565
+  · exact rrAggDet0566
+  · exact rrAggDet0567
+  · exact rrAggDet0568
+  · exact rrAggDet0569
+  · exact rrAggDet0570
+  · exact rrAggDet0571
+  · exact rrAggDet0572
+  · exact rrAggDet0573
+  · exact rrAggDet0574
+  · exact rrAggDet0575
+theorem rrLeadingBlock24 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨576+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0576
+  · exact rrAggDet0577
+  · exact rrAggDet0578
+  · exact rrAggDet0579
+  · exact rrAggDet0580
+  · exact rrAggDet0581
+  · exact rrAggDet0582
+  · exact rrAggDet0583
+  · exact rrAggDet0584
+  · exact rrAggDet0585
+  · exact rrAggDet0586
+  · exact rrAggDet0587
+  · exact rrAggDet0588
+  · exact rrAggDet0589
+  · exact rrAggDet0590
+  · exact rrAggDet0591
+  · exact rrAggDet0592
+  · exact rrAggDet0593
+  · exact rrAggDet0594
+  · exact rrAggDet0595
+  · exact rrAggDet0596
+  · exact rrAggDet0597
+  · exact rrAggDet0598
+  · exact rrAggDet0599
+theorem rrLeadingBlock25 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨600+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0600
+  · exact rrAggDet0601
+  · exact rrAggDet0602
+  · exact rrAggDet0603
+  · exact rrAggDet0604
+  · exact rrAggDet0605
+  · exact rrAggDet0606
+  · exact rrAggDet0607
+  · exact rrAggDet0608
+  · exact rrAggDet0609
+  · exact rrAggDet0610
+  · exact rrAggDet0611
+  · exact rrAggDet0612
+  · exact rrAggDet0613
+  · exact rrAggDet0614
+  · exact rrAggDet0615
+  · exact rrAggDet0616
+  · exact rrAggDet0617
+  · exact rrAggDet0618
+  · exact rrAggDet0619
+  · exact rrAggDet0620
+  · exact rrAggDet0621
+  · exact rrAggDet0622
+  · exact rrAggDet0623
+theorem rrLeadingBlock26 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨624+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0624
+  · exact rrAggDet0625
+  · exact rrAggDet0626
+  · exact rrAggDet0627
+  · exact rrAggDet0628
+  · exact rrAggDet0629
+  · exact rrAggDet0630
+  · exact rrAggDet0631
+  · exact rrAggDet0632
+  · exact rrAggDet0633
+  · exact rrAggDet0634
+  · exact rrAggDet0635
+  · exact rrAggDet0636
+  · exact rrAggDet0637
+  · exact rrAggDet0638
+  · exact rrAggDet0639
+  · exact rrAggDet0640
+  · exact rrAggDet0641
+  · exact rrAggDet0642
+  · exact rrAggDet0643
+  · exact rrAggDet0644
+  · exact rrAggDet0645
+  · exact rrAggDet0646
+  · exact rrAggDet0647
+theorem rrLeadingBlock27 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨648+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0648
+  · exact rrAggDet0649
+  · exact rrAggDet0650
+  · exact rrAggDet0651
+  · exact rrAggDet0652
+  · exact rrAggDet0653
+  · exact rrAggDet0654
+  · exact rrAggDet0655
+  · exact rrAggDet0656
+  · exact rrAggDet0657
+  · exact rrAggDet0658
+  · exact rrAggDet0659
+  · exact rrAggDet0660
+  · exact rrAggDet0661
+  · exact rrAggDet0662
+  · exact rrAggDet0663
+  · exact rrAggDet0664
+  · exact rrAggDet0665
+  · exact rrAggDet0666
+  · exact rrAggDet0667
+  · exact rrAggDet0668
+  · exact rrAggDet0669
+  · exact rrAggDet0670
+  · exact rrAggDet0671
+theorem rrLeadingBlock28 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨672+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0672
+  · exact rrAggDet0673
+  · exact rrAggDet0674
+  · exact rrAggDet0675
+  · exact rrAggDet0676
+  · exact rrAggDet0677
+  · exact rrAggDet0678
+  · exact rrAggDet0679
+  · exact rrAggDet0680
+  · exact rrAggDet0681
+  · exact rrAggDet0682
+  · exact rrAggDet0683
+  · exact rrAggDet0684
+  · exact rrAggDet0685
+  · exact rrAggDet0686
+  · exact rrAggDet0687
+  · exact rrAggDet0688
+  · exact rrAggDet0689
+  · exact rrAggDet0690
+  · exact rrAggDet0691
+  · exact rrAggDet0692
+  · exact rrAggDet0693
+  · exact rrAggDet0694
+  · exact rrAggDet0695
+theorem rrLeadingBlock29 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨696+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0696
+  · exact rrAggDet0697
+  · exact rrAggDet0698
+  · exact rrAggDet0699
+  · exact rrAggDet0700
+  · exact rrAggDet0701
+  · exact rrAggDet0702
+  · exact rrAggDet0703
+  · exact rrAggDet0704
+  · exact rrAggDet0705
+  · exact rrAggDet0706
+  · exact rrAggDet0707
+  · exact rrAggDet0708
+  · exact rrAggDet0709
+  · exact rrAggDet0710
+  · exact rrAggDet0711
+  · exact rrAggDet0712
+  · exact rrAggDet0713
+  · exact rrAggDet0714
+  · exact rrAggDet0715
+  · exact rrAggDet0716
+  · exact rrAggDet0717
+  · exact rrAggDet0718
+  · exact rrAggDet0719
+theorem rrLeadingBlock30 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨720+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0720
+  · exact rrAggDet0721
+  · exact rrAggDet0722
+  · exact rrAggDet0723
+  · exact rrAggDet0724
+  · exact rrAggDet0725
+  · exact rrAggDet0726
+  · exact rrAggDet0727
+  · exact rrAggDet0728
+  · exact rrAggDet0729
+  · exact rrAggDet0730
+  · exact rrAggDet0731
+  · exact rrAggDet0732
+  · exact rrAggDet0733
+  · exact rrAggDet0734
+  · exact rrAggDet0735
+  · exact rrAggDet0736
+  · exact rrAggDet0737
+  · exact rrAggDet0738
+  · exact rrAggDet0739
+  · exact rrAggDet0740
+  · exact rrAggDet0741
+  · exact rrAggDet0742
+  · exact rrAggDet0743
+theorem rrLeadingBlock31 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨744+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0744
+  · exact rrAggDet0745
+  · exact rrAggDet0746
+  · exact rrAggDet0747
+  · exact rrAggDet0748
+  · exact rrAggDet0749
+  · exact rrAggDet0750
+  · exact rrAggDet0751
+  · exact rrAggDet0752
+  · exact rrAggDet0753
+  · exact rrAggDet0754
+  · exact rrAggDet0755
+  · exact rrAggDet0756
+  · exact rrAggDet0757
+  · exact rrAggDet0758
+  · exact rrAggDet0759
+  · exact rrAggDet0760
+  · exact rrAggDet0761
+  · exact rrAggDet0762
+  · exact rrAggDet0763
+  · exact rrAggDet0764
+  · exact rrAggDet0765
+  · exact rrAggDet0766
+  · exact rrAggDet0767
+theorem rrLeadingBlock32 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨768+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0768
+  · exact rrAggDet0769
+  · exact rrAggDet0770
+  · exact rrAggDet0771
+  · exact rrAggDet0772
+  · exact rrAggDet0773
+  · exact rrAggDet0774
+  · exact rrAggDet0775
+  · exact rrAggDet0776
+  · exact rrAggDet0777
+  · exact rrAggDet0778
+  · exact rrAggDet0779
+  · exact rrAggDet0780
+  · exact rrAggDet0781
+  · exact rrAggDet0782
+  · exact rrAggDet0783
+  · exact rrAggDet0784
+  · exact rrAggDet0785
+  · exact rrAggDet0786
+  · exact rrAggDet0787
+  · exact rrAggDet0788
+  · exact rrAggDet0789
+  · exact rrAggDet0790
+  · exact rrAggDet0791
+theorem rrLeadingBlock33 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨792+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0792
+  · exact rrAggDet0793
+  · exact rrAggDet0794
+  · exact rrAggDet0795
+  · exact rrAggDet0796
+  · exact rrAggDet0797
+  · exact rrAggDet0798
+  · exact rrAggDet0799
+  · exact rrAggDet0800
+  · exact rrAggDet0801
+  · exact rrAggDet0802
+  · exact rrAggDet0803
+  · exact rrAggDet0804
+  · exact rrAggDet0805
+  · exact rrAggDet0806
+  · exact rrAggDet0807
+  · exact rrAggDet0808
+  · exact rrAggDet0809
+  · exact rrAggDet0810
+  · exact rrAggDet0811
+  · exact rrAggDet0812
+  · exact rrAggDet0813
+  · exact rrAggDet0814
+  · exact rrAggDet0815
+theorem rrLeadingBlock34 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨816+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0816
+  · exact rrAggDet0817
+  · exact rrAggDet0818
+  · exact rrAggDet0819
+  · exact rrAggDet0820
+  · exact rrAggDet0821
+  · exact rrAggDet0822
+  · exact rrAggDet0823
+  · exact rrAggDet0824
+  · exact rrAggDet0825
+  · exact rrAggDet0826
+  · exact rrAggDet0827
+  · exact rrAggDet0828
+  · exact rrAggDet0829
+  · exact rrAggDet0830
+  · exact rrAggDet0831
+  · exact rrAggDet0832
+  · exact rrAggDet0833
+  · exact rrAggDet0834
+  · exact rrAggDet0835
+  · exact rrAggDet0836
+  · exact rrAggDet0837
+  · exact rrAggDet0838
+  · exact rrAggDet0839
+theorem rrLeadingBlock35 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨840+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0840
+  · exact rrAggDet0841
+  · exact rrAggDet0842
+  · exact rrAggDet0843
+  · exact rrAggDet0844
+  · exact rrAggDet0845
+  · exact rrAggDet0846
+  · exact rrAggDet0847
+  · exact rrAggDet0848
+  · exact rrAggDet0849
+  · exact rrAggDet0850
+  · exact rrAggDet0851
+  · exact rrAggDet0852
+  · exact rrAggDet0853
+  · exact rrAggDet0854
+  · exact rrAggDet0855
+  · exact rrAggDet0856
+  · exact rrAggDet0857
+  · exact rrAggDet0858
+  · exact rrAggDet0859
+  · exact rrAggDet0860
+  · exact rrAggDet0861
+  · exact rrAggDet0862
+  · exact rrAggDet0863
+theorem rrLeadingBlock36 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨864+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0864
+  · exact rrAggDet0865
+  · exact rrAggDet0866
+  · exact rrAggDet0867
+  · exact rrAggDet0868
+  · exact rrAggDet0869
+  · exact rrAggDet0870
+  · exact rrAggDet0871
+  · exact rrAggDet0872
+  · exact rrAggDet0873
+  · exact rrAggDet0874
+  · exact rrAggDet0875
+  · exact rrAggDet0876
+  · exact rrAggDet0877
+  · exact rrAggDet0878
+  · exact rrAggDet0879
+  · exact rrAggDet0880
+  · exact rrAggDet0881
+  · exact rrAggDet0882
+  · exact rrAggDet0883
+  · exact rrAggDet0884
+  · exact rrAggDet0885
+  · exact rrAggDet0886
+  · exact rrAggDet0887
+theorem rrLeadingBlock37 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨888+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0888
+  · exact rrAggDet0889
+  · exact rrAggDet0890
+  · exact rrAggDet0891
+  · exact rrAggDet0892
+  · exact rrAggDet0893
+  · exact rrAggDet0894
+  · exact rrAggDet0895
+  · exact rrAggDet0896
+  · exact rrAggDet0897
+  · exact rrAggDet0898
+  · exact rrAggDet0899
+  · exact rrAggDet0900
+  · exact rrAggDet0901
+  · exact rrAggDet0902
+  · exact rrAggDet0903
+  · exact rrAggDet0904
+  · exact rrAggDet0905
+  · exact rrAggDet0906
+  · exact rrAggDet0907
+  · exact rrAggDet0908
+  · exact rrAggDet0909
+  · exact rrAggDet0910
+  · exact rrAggDet0911
+theorem rrLeadingBlock38 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨912+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0912
+  · exact rrAggDet0913
+  · exact rrAggDet0914
+  · exact rrAggDet0915
+  · exact rrAggDet0916
+  · exact rrAggDet0917
+  · exact rrAggDet0918
+  · exact rrAggDet0919
+  · exact rrAggDet0920
+  · exact rrAggDet0921
+  · exact rrAggDet0922
+  · exact rrAggDet0923
+  · exact rrAggDet0924
+  · exact rrAggDet0925
+  · exact rrAggDet0926
+  · exact rrAggDet0927
+  · exact rrAggDet0928
+  · exact rrAggDet0929
+  · exact rrAggDet0930
+  · exact rrAggDet0931
+  · exact rrAggDet0932
+  · exact rrAggDet0933
+  · exact rrAggDet0934
+  · exact rrAggDet0935
+theorem rrLeadingBlock39 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨936+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0936
+  · exact rrAggDet0937
+  · exact rrAggDet0938
+  · exact rrAggDet0939
+  · exact rrAggDet0940
+  · exact rrAggDet0941
+  · exact rrAggDet0942
+  · exact rrAggDet0943
+  · exact rrAggDet0944
+  · exact rrAggDet0945
+  · exact rrAggDet0946
+  · exact rrAggDet0947
+  · exact rrAggDet0948
+  · exact rrAggDet0949
+  · exact rrAggDet0950
+  · exact rrAggDet0951
+  · exact rrAggDet0952
+  · exact rrAggDet0953
+  · exact rrAggDet0954
+  · exact rrAggDet0955
+  · exact rrAggDet0956
+  · exact rrAggDet0957
+  · exact rrAggDet0958
+  · exact rrAggDet0959
+theorem rrLeadingBlock40 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨960+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0960
+  · exact rrAggDet0961
+  · exact rrAggDet0962
+  · exact rrAggDet0963
+  · exact rrAggDet0964
+  · exact rrAggDet0965
+  · exact rrAggDet0966
+  · exact rrAggDet0967
+  · exact rrAggDet0968
+  · exact rrAggDet0969
+  · exact rrAggDet0970
+  · exact rrAggDet0971
+  · exact rrAggDet0972
+  · exact rrAggDet0973
+  · exact rrAggDet0974
+  · exact rrAggDet0975
+  · exact rrAggDet0976
+  · exact rrAggDet0977
+  · exact rrAggDet0978
+  · exact rrAggDet0979
+  · exact rrAggDet0980
+  · exact rrAggDet0981
+  · exact rrAggDet0982
+  · exact rrAggDet0983
+theorem rrLeadingBlock41 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨984+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet0984
+  · exact rrAggDet0985
+  · exact rrAggDet0986
+  · exact rrAggDet0987
+  · exact rrAggDet0988
+  · exact rrAggDet0989
+  · exact rrAggDet0990
+  · exact rrAggDet0991
+  · exact rrAggDet0992
+  · exact rrAggDet0993
+  · exact rrAggDet0994
+  · exact rrAggDet0995
+  · exact rrAggDet0996
+  · exact rrAggDet0997
+  · exact rrAggDet0998
+  · exact rrAggDet0999
+  · exact rrAggDet1000
+  · exact rrAggDet1001
+  · exact rrAggDet1002
+  · exact rrAggDet1003
+  · exact rrAggDet1004
+  · exact rrAggDet1005
+  · exact rrAggDet1006
+  · exact rrAggDet1007
+theorem rrLeadingBlock42 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1008+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1008
+  · exact rrAggDet1009
+  · exact rrAggDet1010
+  · exact rrAggDet1011
+  · exact rrAggDet1012
+  · exact rrAggDet1013
+  · exact rrAggDet1014
+  · exact rrAggDet1015
+  · exact rrAggDet1016
+  · exact rrAggDet1017
+  · exact rrAggDet1018
+  · exact rrAggDet1019
+  · exact rrAggDet1020
+  · exact rrAggDet1021
+  · exact rrAggDet1022
+  · exact rrAggDet1023
+  · exact rrAggDet1024
+  · exact rrAggDet1025
+  · exact rrAggDet1026
+  · exact rrAggDet1027
+  · exact rrAggDet1028
+  · exact rrAggDet1029
+  · exact rrAggDet1030
+  · exact rrAggDet1031
+theorem rrLeadingBlock43 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1032+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1032
+  · exact rrAggDet1033
+  · exact rrAggDet1034
+  · exact rrAggDet1035
+  · exact rrAggDet1036
+  · exact rrAggDet1037
+  · exact rrAggDet1038
+  · exact rrAggDet1039
+  · exact rrAggDet1040
+  · exact rrAggDet1041
+  · exact rrAggDet1042
+  · exact rrAggDet1043
+  · exact rrAggDet1044
+  · exact rrAggDet1045
+  · exact rrAggDet1046
+  · exact rrAggDet1047
+  · exact rrAggDet1048
+  · exact rrAggDet1049
+  · exact rrAggDet1050
+  · exact rrAggDet1051
+  · exact rrAggDet1052
+  · exact rrAggDet1053
+  · exact rrAggDet1054
+  · exact rrAggDet1055
+theorem rrLeadingBlock44 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1056+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1056
+  · exact rrAggDet1057
+  · exact rrAggDet1058
+  · exact rrAggDet1059
+  · exact rrAggDet1060
+  · exact rrAggDet1061
+  · exact rrAggDet1062
+  · exact rrAggDet1063
+  · exact rrAggDet1064
+  · exact rrAggDet1065
+  · exact rrAggDet1066
+  · exact rrAggDet1067
+  · exact rrAggDet1068
+  · exact rrAggDet1069
+  · exact rrAggDet1070
+  · exact rrAggDet1071
+  · exact rrAggDet1072
+  · exact rrAggDet1073
+  · exact rrAggDet1074
+  · exact rrAggDet1075
+  · exact rrAggDet1076
+  · exact rrAggDet1077
+  · exact rrAggDet1078
+  · exact rrAggDet1079
+theorem rrLeadingBlock45 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1080+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1080
+  · exact rrAggDet1081
+  · exact rrAggDet1082
+  · exact rrAggDet1083
+  · exact rrAggDet1084
+  · exact rrAggDet1085
+  · exact rrAggDet1086
+  · exact rrAggDet1087
+  · exact rrAggDet1088
+  · exact rrAggDet1089
+  · exact rrAggDet1090
+  · exact rrAggDet1091
+  · exact rrAggDet1092
+  · exact rrAggDet1093
+  · exact rrAggDet1094
+  · exact rrAggDet1095
+  · exact rrAggDet1096
+  · exact rrAggDet1097
+  · exact rrAggDet1098
+  · exact rrAggDet1099
+  · exact rrAggDet1100
+  · exact rrAggDet1101
+  · exact rrAggDet1102
+  · exact rrAggDet1103
+theorem rrLeadingBlock46 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1104+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1104
+  · exact rrAggDet1105
+  · exact rrAggDet1106
+  · exact rrAggDet1107
+  · exact rrAggDet1108
+  · exact rrAggDet1109
+  · exact rrAggDet1110
+  · exact rrAggDet1111
+  · exact rrAggDet1112
+  · exact rrAggDet1113
+  · exact rrAggDet1114
+  · exact rrAggDet1115
+  · exact rrAggDet1116
+  · exact rrAggDet1117
+  · exact rrAggDet1118
+  · exact rrAggDet1119
+  · exact rrAggDet1120
+  · exact rrAggDet1121
+  · exact rrAggDet1122
+  · exact rrAggDet1123
+  · exact rrAggDet1124
+  · exact rrAggDet1125
+  · exact rrAggDet1126
+  · exact rrAggDet1127
+theorem rrLeadingBlock47 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1128+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1128
+  · exact rrAggDet1129
+  · exact rrAggDet1130
+  · exact rrAggDet1131
+  · exact rrAggDet1132
+  · exact rrAggDet1133
+  · exact rrAggDet1134
+  · exact rrAggDet1135
+  · exact rrAggDet1136
+  · exact rrAggDet1137
+  · exact rrAggDet1138
+  · exact rrAggDet1139
+  · exact rrAggDet1140
+  · exact rrAggDet1141
+  · exact rrAggDet1142
+  · exact rrAggDet1143
+  · exact rrAggDet1144
+  · exact rrAggDet1145
+  · exact rrAggDet1146
+  · exact rrAggDet1147
+  · exact rrAggDet1148
+  · exact rrAggDet1149
+  · exact rrAggDet1150
+  · exact rrAggDet1151
+theorem rrLeadingBlock48 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1152+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1152
+  · exact rrAggDet1153
+  · exact rrAggDet1154
+  · exact rrAggDet1155
+  · exact rrAggDet1156
+  · exact rrAggDet1157
+  · exact rrAggDet1158
+  · exact rrAggDet1159
+  · exact rrAggDet1160
+  · exact rrAggDet1161
+  · exact rrAggDet1162
+  · exact rrAggDet1163
+  · exact rrAggDet1164
+  · exact rrAggDet1165
+  · exact rrAggDet1166
+  · exact rrAggDet1167
+  · exact rrAggDet1168
+  · exact rrAggDet1169
+  · exact rrAggDet1170
+  · exact rrAggDet1171
+  · exact rrAggDet1172
+  · exact rrAggDet1173
+  · exact rrAggDet1174
+  · exact rrAggDet1175
+theorem rrLeadingBlock49 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1176+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1176
+  · exact rrAggDet1177
+  · exact rrAggDet1178
+  · exact rrAggDet1179
+  · exact rrAggDet1180
+  · exact rrAggDet1181
+  · exact rrAggDet1182
+  · exact rrAggDet1183
+  · exact rrAggDet1184
+  · exact rrAggDet1185
+  · exact rrAggDet1186
+  · exact rrAggDet1187
+  · exact rrAggDet1188
+  · exact rrAggDet1189
+  · exact rrAggDet1190
+  · exact rrAggDet1191
+  · exact rrAggDet1192
+  · exact rrAggDet1193
+  · exact rrAggDet1194
+  · exact rrAggDet1195
+  · exact rrAggDet1196
+  · exact rrAggDet1197
+  · exact rrAggDet1198
+  · exact rrAggDet1199
+theorem rrLeadingBlock50 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1200+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1200
+  · exact rrAggDet1201
+  · exact rrAggDet1202
+  · exact rrAggDet1203
+  · exact rrAggDet1204
+  · exact rrAggDet1205
+  · exact rrAggDet1206
+  · exact rrAggDet1207
+  · exact rrAggDet1208
+  · exact rrAggDet1209
+  · exact rrAggDet1210
+  · exact rrAggDet1211
+  · exact rrAggDet1212
+  · exact rrAggDet1213
+  · exact rrAggDet1214
+  · exact rrAggDet1215
+  · exact rrAggDet1216
+  · exact rrAggDet1217
+  · exact rrAggDet1218
+  · exact rrAggDet1219
+  · exact rrAggDet1220
+  · exact rrAggDet1221
+  · exact rrAggDet1222
+  · exact rrAggDet1223
+theorem rrLeadingBlock51 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1224+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1224
+  · exact rrAggDet1225
+  · exact rrAggDet1226
+  · exact rrAggDet1227
+  · exact rrAggDet1228
+  · exact rrAggDet1229
+  · exact rrAggDet1230
+  · exact rrAggDet1231
+  · exact rrAggDet1232
+  · exact rrAggDet1233
+  · exact rrAggDet1234
+  · exact rrAggDet1235
+  · exact rrAggDet1236
+  · exact rrAggDet1237
+  · exact rrAggDet1238
+  · exact rrAggDet1239
+  · exact rrAggDet1240
+  · exact rrAggDet1241
+  · exact rrAggDet1242
+  · exact rrAggDet1243
+  · exact rrAggDet1244
+  · exact rrAggDet1245
+  · exact rrAggDet1246
+  · exact rrAggDet1247
+theorem rrLeadingBlock52 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1248+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1248
+  · exact rrAggDet1249
+  · exact rrAggDet1250
+  · exact rrAggDet1251
+  · exact rrAggDet1252
+  · exact rrAggDet1253
+  · exact rrAggDet1254
+  · exact rrAggDet1255
+  · exact rrAggDet1256
+  · exact rrAggDet1257
+  · exact rrAggDet1258
+  · exact rrAggDet1259
+  · exact rrAggDet1260
+  · exact rrAggDet1261
+  · exact rrAggDet1262
+  · exact rrAggDet1263
+  · exact rrAggDet1264
+  · exact rrAggDet1265
+  · exact rrAggDet1266
+  · exact rrAggDet1267
+  · exact rrAggDet1268
+  · exact rrAggDet1269
+  · exact rrAggDet1270
+  · exact rrAggDet1271
+theorem rrLeadingBlock53 (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨1272+r.val, by have h := r.isLt; omega⟩) := by
+  fin_cases r
+  · exact rrAggDet1272
+  · exact rrAggDet1273
+  · exact rrAggDet1274
+  · exact rrAggDet1275
+  · exact rrAggDet1276
+  · exact rrAggDet1277
+  · exact rrAggDet1278
+  · exact rrAggDet1279
+  · exact rrAggDet1280
+  · exact rrAggDet1281
+  · exact rrAggDet1282
+  · exact rrAggDet1283
+  · exact rrAggDet1284
+  · exact rrAggDet1285
+  · exact rrAggDet1286
+  · exact rrAggDet1287
+  · exact rrAggDet1288
+  · exact rrAggDet1289
+  · exact rrAggDet1290
+  · exact rrAggDet1291
+  · exact rrAggDet1292
+  · exact rrAggDet1293
+  · exact rrAggDet1294
+  · exact rrAggDet1295
+theorem rrAllLeadingBlocks (q : Fin 54) (r : Fin 24) :
+    rrLeadingPivotNonzero (rrIndexedLabel ⟨q.val * 24 + r.val, by have hq := q.isLt; have hr := r.isLt; omega⟩) := by
+  fin_cases q
+  · exact rrLeadingBlock00 r
+  · exact rrLeadingBlock01 r
+  · exact rrLeadingBlock02 r
+  · exact rrLeadingBlock03 r
+  · exact rrLeadingBlock04 r
+  · exact rrLeadingBlock05 r
+  · exact rrLeadingBlock06 r
+  · exact rrLeadingBlock07 r
+  · exact rrLeadingBlock08 r
+  · exact rrLeadingBlock09 r
+  · exact rrLeadingBlock10 r
+  · exact rrLeadingBlock11 r
+  · exact rrLeadingBlock12 r
+  · exact rrLeadingBlock13 r
+  · exact rrLeadingBlock14 r
+  · exact rrLeadingBlock15 r
+  · exact rrLeadingBlock16 r
+  · exact rrLeadingBlock17 r
+  · exact rrLeadingBlock18 r
+  · exact rrLeadingBlock19 r
+  · exact rrLeadingBlock20 r
+  · exact rrLeadingBlock21 r
+  · exact rrLeadingBlock22 r
+  · exact rrLeadingBlock23 r
+  · exact rrLeadingBlock24 r
+  · exact rrLeadingBlock25 r
+  · exact rrLeadingBlock26 r
+  · exact rrLeadingBlock27 r
+  · exact rrLeadingBlock28 r
+  · exact rrLeadingBlock29 r
+  · exact rrLeadingBlock30 r
+  · exact rrLeadingBlock31 r
+  · exact rrLeadingBlock32 r
+  · exact rrLeadingBlock33 r
+  · exact rrLeadingBlock34 r
+  · exact rrLeadingBlock35 r
+  · exact rrLeadingBlock36 r
+  · exact rrLeadingBlock37 r
+  · exact rrLeadingBlock38 r
+  · exact rrLeadingBlock39 r
+  · exact rrLeadingBlock40 r
+  · exact rrLeadingBlock41 r
+  · exact rrLeadingBlock42 r
+  · exact rrLeadingBlock43 r
+  · exact rrLeadingBlock44 r
+  · exact rrLeadingBlock45 r
+  · exact rrLeadingBlock46 r
+  · exact rrLeadingBlock47 r
+  · exact rrLeadingBlock48 r
+  · exact rrLeadingBlock49 r
+  · exact rrLeadingBlock50 r
+  · exact rrLeadingBlock51 r
+  · exact rrLeadingBlock52 r
+  · exact rrLeadingBlock53 r
+theorem rrAllIndexedLeading (k : Fin 1296) : rrLeadingPivotNonzero (rrIndexedLabel k) := by
+  let q : Fin 54 := ⟨k.val / 24, by have h := k.isLt; omega⟩
+  let r : Fin 24 := ⟨k.val % 24, Nat.mod_lt _ (by decide)⟩
+  have hk : k = ⟨q.val * 24 + r.val, by have hq := q.isLt; have hr := r.isLt; omega⟩ := by
+    apply Fin.ext; dsimp [q, r]; omega
+  rw [hk]
+  exact rrAllLeadingBlocks q r
+theorem rrAllLeadingPivots : ∀ b : RRLabel, rrLeadingPivotNonzero b :=
+  rrAllLabels_of_indexed _ rrAllIndexedLeading
+#print axioms rrAllLeadingPivots
+
 end Multicubes
