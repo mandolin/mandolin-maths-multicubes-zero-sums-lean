@@ -2394,4 +2394,637 @@ theorem rrSampleEllipticLocus :
 #print axioms rrAmbient_allLeading
 #print axioms rrSampleEllipticLocus
 
+
+/-- Extension-ring version of the verified matrix transfer. -/
+def rrExtendedLift {R : Type*} [CommRing R] (f : R →+* ℂ) (g : R →+* RRField)
+    (z : ℂ) (w : RRField) : Prop :=
+  ∃ a d : R, f d ≠ 0 ∧ g d ≠ 0 ∧ f a = f d * z ∧ g a = g d * w
+
+section ExtendedLift
+variable {R : Type*} [CommRing R] {f : R →+* ℂ} {g : R →+* RRField}
+local notation "rrRel" => rrExtendedLift f g
+
+theorem rrEntryLift_integral_ext (a : R) :
+    rrRel (f a) (g a) := by
+  refine ⟨a, 1, ?_, ?_, ?_, ?_⟩ <;> simp
+
+theorem rrEntryLift_add_ext {z t : ℂ} {w v : RRField}
+    (h : rrRel z w) (k : rrRel t v) :
+    rrRel (z+t) (w+v) := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  obtain ⟨b,e,he,he',hb,hb'⟩ := k
+  refine ⟨a*e+b*d,d*e,?_,?_,?_,?_⟩
+  · simpa only [map_mul] using mul_ne_zero hd he
+  · simpa only [map_mul] using mul_ne_zero hd' he'
+  · simp only [map_add, map_mul, ha, hb]
+    ring
+  · simp only [map_add, map_mul, ha', hb']
+    ring
+
+theorem rrEntryLift_mul_ext {z t : ℂ} {w v : RRField}
+    (h : rrRel z w) (k : rrRel t v) :
+    rrRel (z*t) (w*v) := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  obtain ⟨b,e,he,he',hb,hb'⟩ := k
+  refine ⟨a*b,d*e,?_,?_,?_,?_⟩
+  · simpa only [map_mul] using mul_ne_zero hd he
+  · simpa only [map_mul] using mul_ne_zero hd' he'
+  · simp only [map_mul, ha, hb]
+    ring
+  · simp only [map_mul, ha', hb']
+    ring
+
+
+
+
+
+theorem rrEntryLift_neg_ext {z : ℂ} {w : RRField} (h : rrRel z w) :
+    rrRel (-z) (-w) := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  refine ⟨-a,d,hd,hd',?_,?_⟩
+  · simp only [map_neg, ha, mul_neg]
+  · simp only [map_neg, ha', mul_neg]
+
+theorem rrEntryLift_sub_ext {z t : ℂ} {w v : RRField}
+    (h : rrRel z w) (k : rrRel t v) :
+    rrRel (z-t) (w-v) := by
+  simpa only [sub_eq_add_neg] using rrEntryLift_add_ext h (rrEntryLift_neg_ext k)
+
+theorem rrEntryLift_pow_ext {z : ℂ} {w : RRField} (h : rrRel z w)
+    (n : ℕ) : rrRel (z^n) (w^n) := by
+  induction n with
+  | zero =>
+    simpa using rrEntryLift_integral_ext (1 : R)
+  | succ n ih =>
+    simpa only [pow_succ] using rrEntryLift_mul_ext ih h
+
+theorem rrEntryLift_inv_ext {z : ℂ} {w : RRField}
+    (h : rrRel z w) (hz : z ≠ 0) (hw : w ≠ 0) :
+    rrRel z⁻¹ w⁻¹ := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  refine ⟨d,a,?_,?_,?_,?_⟩
+  · rw [ha]
+    exact mul_ne_zero hd hz
+  · rw [ha']
+    exact mul_ne_zero hd' hw
+  · rw [ha, mul_assoc, mul_inv_cancel₀ hz, mul_one]
+  · rw [ha', mul_assoc, mul_inv_cancel₀ hw, mul_one]
+
+
+
+
+
+theorem rrTwoStep_lift_ext {p q : ℂ} {P Q : RRField}
+    {v : Fin 2 → ℂ} {w : Fin 2 → RRField}
+    (hp : rrRel p P) (hq : rrRel q Q)
+    (hv : ∀ j, rrRel (v j) (w j)) (j : Fin 2) :
+    rrRel (rrTwoStep p q v j) (rrTwoStep P Q w j) := by
+  fin_cases j
+  · exact rrEntryLift_mul_ext (rrEntryLift_neg_ext hq) (hv 1)
+  · exact rrEntryLift_sub_ext (hv 0) (rrEntryLift_mul_ext hp (hv 1))
+
+theorem rrTwoIter_lift_ext {p q : ℂ} {P Q : RRField}
+    {v : Fin 2 → ℂ} {w : Fin 2 → RRField}
+    (hp : rrRel p P) (hq : rrRel q Q)
+    (hv : ∀ j, rrRel (v j) (w j)) (n : ℕ) :
+    ∀ j, rrRel (rrTwoIter p q v n j) (rrTwoIter P Q w n j) := by
+  induction n with
+  | zero => exact hv
+  | succ n ih => exact rrTwoStep_lift_ext hp hq ih
+
+theorem rrFourStep_lift_ext {d v : Fin 4 → ℂ} {D w : Fin 4 → RRField}
+    (hd : ∀ j, rrRel (d j) (D j))
+    (hv : ∀ j, rrRel (v j) (w j)) (j : Fin 4) :
+    rrRel (rrFourStep d v j) (rrFourStep D w j) := by
+  fin_cases j
+  · exact rrEntryLift_mul_ext (rrEntryLift_neg_ext (hd 0)) (hv 3)
+  · exact rrEntryLift_sub_ext (hv 0) (rrEntryLift_mul_ext (hd 1) (hv 3))
+  · exact rrEntryLift_sub_ext (hv 1) (rrEntryLift_mul_ext (hd 2) (hv 3))
+  · exact rrEntryLift_sub_ext (hv 2) (rrEntryLift_mul_ext (hd 3) (hv 3))
+
+theorem rrFourIter_lift_ext {d v : Fin 4 → ℂ} {D w : Fin 4 → RRField}
+    (hd : ∀ j, rrRel (d j) (D j))
+    (hv : ∀ j, rrRel (v j) (w j)) (n : ℕ) :
+    ∀ j, rrRel (rrFourIter d v n j) (rrFourIter D w n j) := by
+  induction n with
+  | zero => exact hv
+  | succ n ih => exact rrFourStep_lift_ext hd ih
+
+theorem rrSixStep_lift_ext {c d : ℂ} {C D : RRField}
+    {v : Fin 6 → ℂ} {w : Fin 6 → RRField}
+    (hc : rrRel c C) (hd : rrRel d D)
+    (hv : ∀ j, rrRel (v j) (w j)) (j : Fin 6) :
+    rrRel (rrSixStep c d v j) (rrSixStep C D w j) := by
+  fin_cases j
+  · exact rrEntryLift_mul_ext (rrEntryLift_neg_ext hd) (hv 5)
+  · exact hv 0
+  · exact hv 1
+  · exact rrEntryLift_sub_ext (hv 2) (rrEntryLift_mul_ext hc (hv 5))
+  · exact hv 3
+  · exact hv 4
+
+theorem rrSixIter_lift_ext {c d : ℂ} {C D : RRField}
+    {v : Fin 6 → ℂ} {w : Fin 6 → RRField}
+    (hc : rrRel c C) (hd : rrRel d D)
+    (hv : ∀ j, rrRel (v j) (w j)) (n : ℕ) :
+    ∀ j, rrRel (rrSixIter c d v n j) (rrSixIter C D w n j) := by
+  induction n with
+  | zero => exact hv
+  | succ n ih => exact rrSixStep_lift_ext hc hd ih
+
+
+
+
+
+
+theorem rrEntryLift_zero_ext : rrRel 0 0 := by
+  simpa using rrEntryLift_integral_ext (0 : R)
+
+theorem rrEntryLift_one_ext : rrRel 1 1 := by
+  simpa using rrEntryLift_integral_ext (1 : R)
+
+theorem rrEntryLift_sum_ext {I : Type*} (s : Finset I)
+    (z : I → ℂ) (w : I → RRField)
+    (h : ∀ j ∈ s, rrRel (z j) (w j)) :
+    rrRel (∑ j ∈ s, z j) (∑ j ∈ s, w j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using rrEntryLift_zero_ext
+  | @insert j s hj ih =>
+    rw [Finset.sum_insert hj, Finset.sum_insert hj]
+    exact rrEntryLift_add_ext (h j (Finset.mem_insert_self _ _))
+      (ih (fun k hk => h k (Finset.mem_insert_of_mem hk)))
+
+theorem rrFourMul_lift_ext {d v t : Fin 4 → ℂ} {D w T : Fin 4 → RRField}
+    (hd : ∀ j, rrRel (d j) (D j))
+    (hv : ∀ j, rrRel (v j) (w j))
+    (ht : ∀ j, rrRel (t j) (T j)) (h : Fin 4) :
+    rrRel (rrFourMul d v t h) (rrFourMul D w T h) := by
+  unfold rrFourMul
+  apply rrEntryLift_sum_ext
+  intro j _
+  exact rrEntryLift_mul_ext (ht j) (rrFourIter_lift_ext hd hv j.val h)
+
+theorem rrFourPow_lift_ext {d v : Fin 4 → ℂ} {D w : Fin 4 → RRField}
+    (hd : ∀ j, rrRel (d j) (D j))
+    (hv : ∀ j, rrRel (v j) (w j)) (n : ℕ) :
+    ∀ j, rrRel (rrFourPow d v n j) (rrFourPow D w n j) := by
+  induction n with
+  | zero =>
+    intro j
+    fin_cases j
+    · exact rrEntryLift_one_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+  | succ n ih => exact rrFourMul_lift_ext hd ih hv
+
+theorem rrSixMul_lift_ext {c d : ℂ} {C D : RRField}
+    {v t : Fin 6 → ℂ} {w T : Fin 6 → RRField}
+    (hc : rrRel c C) (hd : rrRel d D)
+    (hv : ∀ j, rrRel (v j) (w j))
+    (ht : ∀ j, rrRel (t j) (T j)) (h : Fin 6) :
+    rrRel (rrSixMul c d v t h) (rrSixMul C D w T h) := by
+  unfold rrSixMul
+  apply rrEntryLift_sum_ext
+  intro j _
+  exact rrEntryLift_mul_ext (ht j) (rrSixIter_lift_ext hc hd hv j.val h)
+
+theorem rrSixPow_lift_ext {c d : ℂ} {C D : RRField}
+    {v : Fin 6 → ℂ} {w : Fin 6 → RRField}
+    (hc : rrRel c C) (hd : rrRel d D)
+    (hv : ∀ j, rrRel (v j) (w j)) (n : ℕ) :
+    ∀ j, rrRel (rrSixPow c d v n j) (rrSixPow C D w n j) := by
+  induction n with
+  | zero =>
+    intro j
+    fin_cases j
+    · exact rrEntryLift_one_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+  | succ n ih => exact rrSixMul_lift_ext hc hd ih hv
+
+
+
+
+
+theorem rrEntryLift_nat_ext (n : ℕ) : rrRel (n : ℂ) (n : RRField) := by
+  simpa using rrEntryLift_integral_ext (n : R)
+
+theorem rrEntryLift_two_ext : rrRel (2 : ℂ) (2 : RRField) := by
+  simpa using rrEntryLift_nat_ext 2
+
+theorem rrEntryLift_half_ext : rrRel (2 : ℂ)⁻¹ (2 : RRField)⁻¹ :=
+  rrEntryLift_inv_ext rrEntryLift_two_ext (by norm_num) (by decide)
+
+theorem rrEntryLift_divTwo_ext {z : ℂ} {w : RRField} (h : rrRel z w) :
+    rrRel (z/2) (w/2) := by
+  simpa only [div_eq_mul_inv] using rrEntryLift_mul_ext h rrEntryLift_half_ext
+
+theorem rrFourJetD_lift_ext {u m : ℂ} {U M : RRField}
+    (hu : rrRel u U) (hm : rrRel m M) (j : Fin 4) :
+    rrRel (rrFourJetD u m j) (rrFourJetD U M j) := by
+  have h2 := rrEntryLift_pow_ext hu 2
+  have hh := rrEntryLift_divTwo_ext h2
+  fin_cases j
+  · exact hh
+  · exact rrEntryLift_mul_ext hm (rrEntryLift_add_ext (rrEntryLift_add_ext rrEntryLift_one_ext hu) hh)
+  · exact rrEntryLift_mul_ext (rrEntryLift_pow_ext hm 2)
+      (rrEntryLift_add_ext (rrEntryLift_add_ext rrEntryLift_two_ext hu) hh)
+  · exact rrEntryLift_mul_ext (rrEntryLift_pow_ext hm 3) (rrEntryLift_add_ext hu h2)
+
+theorem rrFourJetZ_lift_ext {u m : ℂ} {U M : RRField}
+    (hu : rrRel u U) (hm : rrRel m M) (j : Fin 4) :
+    rrRel (rrFourJetZ u m j) (rrFourJetZ U M j) := by
+  have h2 := rrEntryLift_pow_ext hu 2
+  have hh := rrEntryLift_divTwo_ext h2
+  have h3 : rrRel (3 : ℂ) (3 : RRField) := by simpa using rrEntryLift_nat_ext 3
+  have ht := rrEntryLift_divTwo_ext (rrEntryLift_mul_ext h3 hu)
+  fin_cases j
+  · exact rrEntryLift_sub_ext (rrEntryLift_sub_ext (rrEntryLift_neg_ext rrEntryLift_one_ext)
+      (rrEntryLift_divTwo_ext hu)) hh
+  · exact rrEntryLift_mul_ext hm (rrEntryLift_sub_ext
+      (rrEntryLift_sub_ext (rrEntryLift_neg_ext rrEntryLift_two_ext) ht) h2)
+  · exact rrEntryLift_mul_ext (rrEntryLift_pow_ext hm 2) (rrEntryLift_sub_ext
+      (rrEntryLift_sub_ext (rrEntryLift_neg_ext rrEntryLift_one_ext) ht) h2)
+  · exact rrEntryLift_mul_ext (rrEntryLift_pow_ext hm 3)
+      (rrEntryLift_sub_ext (rrEntryLift_neg_ext rrEntryLift_one_ext) hh)
+
+theorem rrFourMonomialCoeff_lift_ext {d z : Fin 4 → ℂ} {D Z : Fin 4 → RRField}
+    (hd : ∀ j, rrRel (d j) (D j))
+    (hz : ∀ j, rrRel (z j) (Z j)) (a b : ℕ) (h : Fin 4) :
+    rrRel (rrFourMonomialCoeff d z a b h)
+      (rrFourMonomialCoeff D Z a b h) :=
+  rrFourIter_lift_ext hd (rrFourPow_lift_ext hd hz b) a h
+
+
+
+
+
+
+set_option maxHeartbeats 400000
+set_option maxRecDepth 2048
+
+theorem rrQuarticComputable_lift_ext {u : ℂ} {U : RRField}
+    (hu : rrRel u U) (g h a b : ℕ) :
+    rrRel (rrQuarticComputable u g h a b)
+      (rrQuarticComputable U g h a b) := by
+  let m : ℂ := if g = 6 then 1 else -1
+  let M : RRField := if g = 6 then 1 else -1
+  have hm : rrRel m M := by
+    dsimp [m, M]
+    split_ifs
+    · exact rrEntryLift_one_ext
+    · exact rrEntryLift_neg_ext rrEntryLift_one_ext
+  have hd := rrFourJetD_lift_ext hu hm
+  have hz := rrFourJetZ_lift_ext hu hm
+  by_cases h4 : h < 4
+  · simp only [rrQuarticComputable, dif_pos h4]
+    exact rrFourMonomialCoeff_lift_ext hd hz a b _
+  · by_cases hr : h-4 < 4
+    · simp only [rrQuarticComputable, dif_neg h4, dif_pos hr]
+      exact rrEntryLift_add_ext
+        (rrEntryLift_mul_ext (rrEntryLift_mul_ext rrEntryLift_two_ext (rrEntryLift_nat_ext a))
+          (rrFourMonomialCoeff_lift_ext hd hz (a-1) (b+2) _))
+        (rrEntryLift_mul_ext (rrEntryLift_nat_ext b)
+          (rrFourMonomialCoeff_lift_ext hd hz (a+5) (b-1) _))
+    · simp only [rrQuarticComputable, dif_neg h4, dif_neg hr]
+      exact rrEntryLift_zero_ext
+
+
+
+
+theorem rrWeierstrassComputable_lift_ext {u i : ℂ} {U I : RRField}
+    (hu : rrRel u U) (hi : rrRel i I) (g h a b : ℕ) :
+    rrRel (rrWeierstrassComputable u i g h a b)
+      (rrWeierstrassComputable U I g h a b) := by
+  have hc := rrEntryLift_divTwo_ext (rrEntryLift_mul_ext (rrEntryLift_pow_ext hu 2) hi)
+  have hp : rrRel (if g = 2 then 0 else u^2*i/2)
+      (if g = 2 then 0 else U^2*I/2) := by
+    split_ifs
+    · exact rrEntryLift_zero_ext
+    · exact hc
+  have hq : rrRel (if g = 2 then -((u^2*i/2)^2) else (u^2*i/2)^2)
+      (if g = 2 then -((U^2*I/2)^2) else (U^2*I/2)^2) := by
+    split_ifs
+    · exact rrEntryLift_neg_ext (rrEntryLift_pow_ext hc 2)
+    · exact rrEntryLift_pow_ext hc 2
+  have hv : ∀ j : Fin 2, rrRel ((![1,0] : Fin 2 → ℂ) j)
+      ((![1,0] : Fin 2 → RRField) j) := by
+    intro j
+    fin_cases j
+    · exact rrEntryLift_one_ext
+    · exact rrEntryLift_zero_ext
+  by_cases he : h/2 = (a+b)%3
+  · simp only [rrWeierstrassComputable, if_pos he]
+    exact rrEntryLift_mul_ext (rrEntryLift_pow_ext rrEntryLift_two_ext ((a+b)/3))
+      (rrTwoIter_lift_ext hp hq hv (3*((a+b)/3)+b) _)
+  · simp only [rrWeierstrassComputable, if_neg he]
+    exact rrEntryLift_zero_ext
+
+
+
+
+theorem rrSimpleJet_lift_ext {u : ℂ} {U : RRField}
+    (hu : rrRel u U) (g h a b : ℕ) :
+    rrRel (rrSimpleJet u g h a b) (rrSimpleJet U g h a b) := by
+  by_cases hg0 : g = 0
+  · by_cases ha : a = h
+    · simpa only [rrSimpleJet, if_pos hg0, if_pos ha] using
+        rrEntryLift_pow_ext (rrEntryLift_divTwo_ext (rrEntryLift_neg_ext hu)) b
+    · simp only [rrSimpleJet, if_pos hg0, if_neg ha]
+      exact rrEntryLift_zero_ext
+  · by_cases hg1 : g = 1
+    · by_cases ha : 23-a-2*b = h
+      · simpa only [rrSimpleJet, if_neg hg0, if_pos hg1, if_pos ha] using
+          rrEntryLift_pow_ext (rrEntryLift_divTwo_ext hu) b
+      · simp only [rrSimpleJet, if_neg hg0, if_pos hg1, if_neg ha]
+        exact rrEntryLift_zero_ext
+    · by_cases hg4 : g = 4
+      · by_cases hb : b = h
+        · simpa only [rrSimpleJet, if_neg hg0, if_neg hg1, if_pos hg4, if_pos hb] using
+            rrEntryLift_pow_ext (rrEntryLift_neg_ext rrEntryLift_one_ext) a
+        · simp only [rrSimpleJet, if_neg hg0, if_neg hg1, if_pos hg4, if_neg hb]
+          exact rrEntryLift_zero_ext
+      · by_cases hg5 : g = 5
+        · simp only [rrSimpleJet, if_neg hg0, if_neg hg1, if_neg hg4, if_pos hg5]
+          split_ifs <;> first | exact rrEntryLift_zero_ext | exact rrEntryLift_one_ext | exact rrEntryLift_neg_ext rrEntryLift_one_ext
+        · simp only [rrSimpleJet, if_neg hg0, if_neg hg1, if_neg hg4, if_neg hg5]
+          split_ifs <;> first | exact rrEntryLift_zero_ext | exact rrEntryLift_one_ext
+
+theorem rrFixedComputable_lift_ext {u i : ℂ} {U I : RRField}
+    (hu : rrRel u U) (hi : rrRel i I) (g h a b : ℕ) :
+    rrRel (rrFixedComputable u i g h a b)
+      (rrFixedComputable U I g h a b) := by
+  by_cases hg : g = 2 ∨ g = 3
+  · simpa only [rrFixedComputable, if_pos hg] using
+      rrWeierstrassComputable_lift_ext hu hi g h a b
+  · by_cases hq : g = 6 ∨ g = 7
+    · simpa only [rrFixedComputable, if_neg hg, if_pos hq] using
+        rrQuarticComputable_lift_ext hu g h a b
+    · simpa only [rrFixedComputable, if_neg hg, if_neg hq] using
+        rrSimpleJet_lift_ext hu g h a b
+
+theorem rrFixedJet_lift_ext {u i : ℂ} {U I : RRField}
+    (hu : rrRel u U) (hi : rrRel i I) (g h a b : ℕ)
+    (hh : h < 8) :
+    rrRel (rrFixedJet u i g h a b) (rrFixedJet U I g h a b) := by
+  rw [rrFixedComputable_eq u i g h a b hh, rrFixedComputable_eq U I g h a b hh]
+  exact rrFixedComputable_lift_ext hu hi g h a b
+
+
+
+
+
+
+theorem rrEntryLift_div_ext {z t : ℂ} {w v : RRField}
+    (h : rrRel z w) (k : rrRel t v) (ht : t ≠ 0) (hv : v ≠ 0) :
+    rrRel (z/t) (w/v) := by
+  simpa only [div_eq_mul_inv] using rrEntryLift_mul_ext h (rrEntryLift_inv_ext k ht hv)
+
+theorem rrVariableFirstCoeff_lift_ext {x y : ℂ} {X Y : RRField}
+    (hx : rrRel x X) (hy : rrRel y Y) (h a b : ℕ) :
+    rrRel (rrVariableFirstCoeff x y h a b)
+      (rrVariableFirstCoeff X Y h a b) := by
+  by_cases hh : a % 3 = h
+  · simpa only [rrVariableFirstCoeff, if_pos hh] using
+      rrEntryLift_mul_ext (rrEntryLift_pow_ext (rrEntryLift_neg_ext hy) (a/3)) (rrEntryLift_pow_ext hx b)
+  · simp only [rrVariableFirstCoeff, if_neg hh]
+    exact rrEntryLift_zero_ext
+
+theorem rrVariableSecondCoeff_lift_ext {x y : ℂ} {X Y : RRField}
+    (hx : rrRel x X) (hy : rrRel y Y)
+    (hy0 : y ≠ 0) (hY0 : Y ≠ 0) (h a b : ℕ) :
+    rrRel (rrVariableSecondCoeff x y h a b)
+      (rrVariableSecondCoeff X Y h a b) :=
+  rrVariableFirstCoeff_lift_ext (rrEntryLift_neg_ext hx) (rrEntryLift_inv_ext hy hy0 hY0) h (a+2*b) b
+
+theorem rrSixBottomVec_lift_ext {c d : ℂ} {C D : RRField}
+    (hc : rrRel c C) (hd : rrRel d D) (j : Fin 6) :
+    rrRel (rrSixBottomVec c d j) (rrSixBottomVec C D j) := by
+  have h4 : rrRel (4 : ℂ) (4 : RRField) := by simpa using rrEntryLift_nat_ext 4
+  have hdiv : ∀ {z : ℂ} {w : RRField}, rrRel z w → rrRel (z/4) (w/4) :=
+    fun h => rrEntryLift_div_ext h h4 (by norm_num) (by decide)
+  fin_cases j
+  · exact hdiv (rrEntryLift_sub_ext (rrEntryLift_neg_ext hd) rrEntryLift_one_ext)
+  · exact rrEntryLift_zero_ext
+  · exact rrEntryLift_zero_ext
+  · exact hdiv (rrEntryLift_neg_ext hc)
+  · exact rrEntryLift_zero_ext
+  · exact rrEntryLift_zero_ext
+
+theorem rrSixInverseVec_lift_ext {c d : ℂ} {C D : RRField}
+    (hc : rrRel c C) (hd : rrRel d D)
+    (hd0 : d ≠ 0) (hD0 : D ≠ 0) (j : Fin 6) :
+    rrRel (rrSixInverseVec c d j) (rrSixInverseVec C D j) := by
+  have hi := rrEntryLift_neg_ext (rrEntryLift_inv_ext hd hd0 hD0)
+  fin_cases j
+  · exact rrEntryLift_zero_ext
+  · exact rrEntryLift_mul_ext hi hc
+  · exact rrEntryLift_zero_ext
+  · exact rrEntryLift_zero_ext
+  · exact hi
+  · exact rrEntryLift_zero_ext
+
+theorem rrSixZVec_lift_ext {c d k : ℂ} {C D K : RRField}
+    (hc : rrRel c C) (hd : rrRel d D) (hk : rrRel k K)
+    (hd0 : d ≠ 0) (hD0 : D ≠ 0) (j : Fin 6) :
+    rrRel (rrSixZVec c d k j) (rrSixZVec C D K j) := by
+  have hs : ∀ i : Fin 6, rrRel ((![k,0,0,0,0,0] : Fin 6 → ℂ) i)
+      ((![K,0,0,0,0,0] : Fin 6 → RRField) i) := by
+    intro i
+    fin_cases i
+    · exact hk
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+    · exact rrEntryLift_zero_ext
+  exact rrSixMul_lift_ext hc hd hs
+    (rrSixMul_lift_ext hc hd (rrSixBottomVec_lift_ext hc hd)
+      (rrSixInverseVec_lift_ext hc hd hd0 hD0)) j
+
+theorem rrSixVariableCoeff_lift_ext {c d k : ℂ} {C D K : RRField}
+    (hc : rrRel c C) (hd : rrRel d D) (hk : rrRel k K)
+    (hd0 : d ≠ 0) (hD0 : D ≠ 0) (h : Fin 6) (a b : ℕ) :
+    rrRel (rrSixVariableCoeff c d k h a b)
+      (rrSixVariableCoeff C D K h a b) :=
+  rrSixIter_lift_ext hc hd (rrSixPow_lift_ext hc hd (rrSixZVec_lift_ext hc hd hk hd0 hD0) b) a h
+
+
+
+
+
+
+/-- The actual active chart denominators, on both realizations. -/
+theorem rrVariableCoeffComputable_lift_ext
+    {x y : Fin 4 → ℂ} {X Y : Fin 4 → RRField}
+    (hx : ∀ j, rrRel (x j) (X j))
+    (hy : ∀ j, rrRel (y j) (Y j))
+    (hu : rrActiveUnits x y) (hU : rrActiveUnits X Y)
+    (g : Fin 4) (h a b : ℕ) :
+    rrRel (rrVariableCoeffComputable x y g h a b)
+      (rrVariableCoeffComputable X Y g h a b) := by
+  obtain ⟨hy1,hx2,hyp,hym⟩ := hu
+  obtain ⟨hY1,hX2,hYp,hYm⟩ := hU
+  by_cases hg0 : g.val = 0
+  · simpa only [rrVariableCoeffComputable, if_pos hg0] using
+      rrVariableFirstCoeff_lift_ext (hx 0) (hy 0) h a b
+  · by_cases hg1 : g.val = 1
+    · simpa only [rrVariableCoeffComputable, if_neg hg0, if_pos hg1] using
+        rrVariableSecondCoeff_lift_ext (hx 1) (hy 1) hy1 hY1 h a b
+    · by_cases hh : h < 6
+      · by_cases hg2 : g.val = 2
+        · simp only [rrVariableCoeffComputable, if_neg hg0, if_neg hg1, dif_pos hh, if_pos hg2]
+          exact rrSixVariableCoeff_lift_ext (rrEntryLift_mul_ext rrEntryLift_two_ext (hy 2))
+            rrEntryLift_one_ext (rrEntryLift_inv_ext (hx 2) hx2 hX2)
+            one_ne_zero one_ne_zero ⟨h,hh⟩ a b
+        · simp only [rrVariableCoeffComputable, if_neg hg0, if_neg hg1, dif_pos hh, if_neg hg2]
+          exact rrSixVariableCoeff_lift_ext rrEntryLift_zero_ext
+            (rrEntryLift_div_ext (rrEntryLift_sub_ext rrEntryLift_two_ext (hy 3))
+              (rrEntryLift_add_ext rrEntryLift_two_ext (hy 3)) hyp hYp)
+            (hx 3) (div_ne_zero hym hyp) (div_ne_zero hYm hYp) ⟨h,hh⟩ a b
+      · simp only [rrVariableCoeffComputable, if_neg hg0, if_neg hg1, dif_neg hh]
+        exact rrEntryLift_zero_ext
+
+theorem rrChartEntryComputable_lift_ext {u i : ℂ} {U I : RRField}
+    {x y : Fin 4 → ℂ} {X Y : Fin 4 → RRField}
+    (hu : rrRel u U) (hi : rrRel i I)
+    (hx : ∀ j, rrRel (x j) (X j))
+    (hy : ∀ j, rrRel (y j) (Y j))
+    (ha : rrActiveUnits x y) (hA : rrActiveUnits X Y)
+    (n : ℕ) (r m : ℕ × ℕ) :
+    rrRel (rrChartEntryComputable u i x y n r m)
+      (rrChartEntryComputable U I X Y n r m) := by
+  by_cases hf : r.1 < 9
+  · simp only [rrChartEntryComputable, if_pos hf]
+    exact rrFixedComputable_lift_ext hu hi r.1 r.2 _ m.2
+  · by_cases hv : r.1-9 < 4
+    · simp only [rrChartEntryComputable, if_neg hf, dif_pos hv]
+      exact rrVariableCoeffComputable_lift_ext hx hy ha hA ⟨r.1-9,hv⟩ r.2 m.1 m.2
+    · simp only [rrChartEntryComputable, if_neg hf, dif_neg hv]
+      exact rrEntryLift_zero_ext
+
+theorem rrChartMatrixComputable_lift_ext {u i : ℂ} {U I : RRField}
+    {x y : Fin 4 → ℂ} {X Y : Fin 4 → RRField}
+    (hu : rrRel u U) (hi : rrRel i I)
+    (hx : ∀ j, rrRel (x j) (X j))
+    (hy : ∀ j, rrRel (y j) (Y j))
+    (ha : rrActiveUnits x y) (hA : rrActiveUnits X Y)
+    (b : RRLabel) (r : Fin (rrRowCount (rrN b)))
+    (j : Fin (rrColumnCount (rrN b))) :
+    rrRel (rrChartMatrixComputable u i x y b r j)
+      (rrChartMatrixComputable U I X Y b r j) :=
+  rrChartEntryComputable_lift_ext hu hi hx hy ha hA (rrN b)
+    ((rrChartRows b).getD r.val (0,0)) ((rrMonomials (rrN b)).getD j.val (0,0))
+
+
+
+
+
+/-- A zero complex lift necessarily reduces to zero in the sample field. -/
+theorem rrEntryLift_zero_left_ext (hf : Function.Injective f) {z : ℂ} {w : RRField}
+    (h : rrRel z w) (hz : z = 0) : w = 0 := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  have ha0 : f a = 0 := by rw [ha,hz,mul_zero]
+  have ha1 : a = 0 := hf (by simpa using ha0)
+  have hh : g d * w = 0 := by
+    rw [← ha',ha1,map_zero]
+  exact (mul_eq_zero.mp hh).resolve_left hd'
+
+/-- Finite products preserve common fraction lifts. -/
+theorem rrEntryLift_prod_ext {J : Type*} (s : Finset J)
+    (z : J → ℂ) (w : J → RRField)
+    (h : ∀ j ∈ s, rrRel (z j) (w j)) :
+    rrRel (∏ j ∈ s, z j) (∏ j ∈ s, w j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using rrEntryLift_one_ext
+  | @insert j s hj ih =>
+    rw [Finset.prod_insert hj, Finset.prod_insert hj]
+    exact rrEntryLift_mul_ext (h j (Finset.mem_insert_self _ _))
+      (ih (fun k hk => h k (Finset.mem_insert_of_mem hk)))
+
+/-- Determinants preserve the common fraction relation directly,
+without choosing a global clearing denominator. -/
+theorem rrEntryLift_det_ext {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℂ)
+    (B : Matrix (Fin n) (Fin n) RRField)
+    (h : ∀ r j, rrRel (A r j) (B r j)) :
+    rrRel A.det B.det := by
+  classical
+  rw [Matrix.det_apply, Matrix.det_apply]
+  apply rrEntryLift_sum_ext
+  intro σ _
+  change rrRel ((Equiv.Perm.sign σ : ℤ) • (∏ j, A (σ j) j))
+    ((Equiv.Perm.sign σ : ℤ) • (∏ j, B (σ j) j))
+  rw [zsmul_eq_mul, zsmul_eq_mul]
+  apply rrEntryLift_mul_ext
+  · simpa using rrEntryLift_integral_ext
+      ((↑(Equiv.Perm.sign σ) : ℤ) : R)
+  · apply rrEntryLift_prod_ext
+    intro j _
+    exact h (σ j) j
+
+theorem rrActualLeading_det_of_lifts_ext (hf : Function.Injective f)
+    {u i : ℂ} {x y : Fin 4 → ℂ}
+    (hu : rrRel u 42704) (hi : rrRel i 17682)
+    (hx : ∀ j, rrRel (x j) (rrPoints j).1)
+    (hy : ∀ j, rrRel (y j) (rrPoints j).2)
+    (ha : rrActiveUnits x y)
+    (hA : rrActiveUnits (fun j => (rrPoints j).1) (fun j => (rrPoints j).2))
+    (b : RRLabel) :
+    Matrix.det (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 := by
+  intro hz
+  have hh := rrEntryLift_det_ext
+    (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j))
+    (rrSamplePivot b (rrLeadingCols b))
+    (fun r j => rrChartMatrixComputable_lift_ext hu hi hx hy ha hA b r (rrLeadingCols b j))
+  exact rrAllLeadingPivots b (rrEntryLift_zero_left_ext hf hh hz)
+
+
+
+
+
+theorem rrEntryLift_nonzero_of_sample_ext hf (hf : Function.Injective f) {z : ℂ} {w : RRField}
+    (h : rrRel z w) (hw : w ≠ 0) : z ≠ 0 := by
+  intro hz
+  exact hw (rrEntryLift_zero_left_ext hf h hz)
+
+
+
+
+
+theorem rrActiveUnits_of_sample_lifts_ext (hf : Function.Injective f) {x y : Fin 4 → ℂ}
+    (hx : ∀ j, rrRel (x j) (rrPoints j).1)
+    (hy : ∀ j, rrRel (y j) (rrPoints j).2) :
+    rrActiveUnits x y := by
+  obtain ⟨h1,h2,h3,h4⟩ := rrSampleActiveUnits
+  exact ⟨rrEntryLift_nonzero_of_sample_ext hf (hy 1) h1,
+    rrEntryLift_nonzero_of_sample_ext hf (hx 2) h2,
+    rrEntryLift_nonzero_of_sample_ext hf (rrEntryLift_add_ext rrEntryLift_two_ext (hy 3)) h3,
+    rrEntryLift_nonzero_of_sample_ext hf (rrEntryLift_sub_ext rrEntryLift_two_ext (hy 3)) h4⟩
+
+theorem rrActualLeading_det_of_coordinate_lifts_ext (hf : Function.Injective f)
+    {u i : ℂ} {x y : Fin 4 → ℂ}
+    (hu : rrRel u 42704) (hi : rrRel i 17682)
+    (hx : ∀ j, rrRel (x j) (rrPoints j).1)
+    (hy : ∀ j, rrRel (y j) (rrPoints j).2)
+    (b : RRLabel) :
+    Matrix.det (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 :=
+  rrActualLeading_det_of_lifts_ext hf hu hi hx hy (rrActiveUnits_of_sample_lifts_ext hf hx hy)
+    rrSampleActiveUnits b
+
+
+
+
+
+end ExtendedLift
+#print axioms rrActualLeading_det_of_coordinate_lifts_ext
+
 end Multicubes
