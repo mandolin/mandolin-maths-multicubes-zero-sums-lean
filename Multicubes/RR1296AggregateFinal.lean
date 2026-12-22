@@ -57,7 +57,7 @@ set_option maxHeartbeats 0
 theorem rrAllPivotBlocks (q : Fin 54) (r : Fin 24) :
     rrHasSamplePivot (rrIndexedLabel ⟨q.val * 24 + r.val, by have hq := q.isLt; have hr := r.isLt; omega⟩) := by
   fin_cases q
-  · exact rrFirst24Indexed r
+  · simpa only [Fin.val_mk, zero_mul, zero_add] using rrFirst24Indexed r
   · exact rrAggGroup01 r
   · exact rrAggGroup02 r
   · exact rrAggGroup03 r
