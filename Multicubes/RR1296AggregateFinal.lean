@@ -2331,4 +2331,30 @@ theorem rrActualLeading_det_of_coordinate_lifts
 
 #print axioms rrActualLeading_det_of_coordinate_lifts
 
+
+theorem rrRootLift : rrEntryLift (rrRealRoot : ℂ) 42704 := by
+  simpa [rrComplexEmbedding, rrU, rrTargetMap_mk, rrTargetEval,
+    rrQuotientEval_mk, rrIntegralEval] using rrEntryLift_integral rrU
+
+theorem rrImaginaryLift : rrEntryLift Complex.I 17682 := by
+  simpa [rrComplexEmbedding, rrI, rrTargetMap_mk, rrTargetEval,
+    rrQuotientEval_mk, rrIntegralEval] using rrEntryLift_integral rrI
+
+/-- The actual characteristic-zero matrix, with fixed constants discharged.
+The active points must still be supplied by a valid geometric lift. -/
+theorem rrActualLeading_det_of_active_lifts
+    {x y : Fin 4 → ℂ}
+    (hx : ∀ j, rrEntryLift (x j) (rrPoints j).1)
+    (hy : ∀ j, rrEntryLift (y j) (rrPoints j).2)
+    (b : RRLabel) :
+    Matrix.det (fun r j => rrChartMatrix (rrRealRoot : ℂ) Complex.I x y b r
+      (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 := by
+  rw [rrChartMatrixComputable_eq]
+  exact rrActualLeading_det_of_coordinate_lifts rrRootLift rrImaginaryLift hx hy b
+
+#print axioms rrRootLift
+#print axioms rrImaginaryLift
+#print axioms rrActualLeading_det_of_active_lifts
+
 end Multicubes
