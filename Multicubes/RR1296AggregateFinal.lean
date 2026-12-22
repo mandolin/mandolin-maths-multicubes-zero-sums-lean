@@ -3248,4 +3248,39 @@ theorem rrQuadraticSubset_negative_not_rat_square (s : Finset (Fin 4))
 #print axioms rrQuadraticSubset_not_rat_square
 #print axioms rrQuadraticSubset_negative_not_rat_square
 
+
+/-- A quadratic descent step: if a square in a quadratic extension is
+in the base field, its mixed coefficient vanishes. -/
+theorem rrQuadraticSquareDescent {K L : Type*} [Field K] [Field L]
+    (f : K →+* L) (r : L) (d a b c : K)
+    (hTwo : (2 : K) ≠ 0)
+    (hr : r^2 = f d) (hind : ∀ t : K, r ≠ f t)
+    (h : (f a + f b * r)^2 = f c) :
+    c = a^2 ∨ c = d*b^2 := by
+  have hm : f (2*a*b)*r = f (c-a^2-d*b^2) := by
+    simp only [map_sub, map_mul, map_pow, map_ofNat]
+    calc
+      2 * f a * f b * r =
+          (f a + f b*r)^2 - (f a)^2 - (f b)^2*r^2 := by ring
+      _ = f c - (f a)^2 - (f b)^2*f d := by rw [h,hr]
+      _ = f c - (f a)^2 - f d*(f b)^2 := by ring
+  have hab : 2*a*b = 0 := by
+    by_contra hn
+    have hn' : f (2*a*b) ≠ 0 := fun hz => hn (f.injective (by simpa using hz))
+    apply hind ((c-a^2-d*b^2)/(2*a*b))
+    rw [map_div₀]
+    exact (eq_div_iff hn').2 (by simpa [mul_comm] using hm)
+  rcases mul_eq_zero.mp hab with ha | hb
+  · have ha' : a = 0 := (mul_eq_zero.mp ha).resolve_left hTwo
+    right
+    apply f.injective
+    simp only [ha', map_zero, zero_add, map_mul, map_pow] at h ⊢
+    rw [mul_pow,hr] at h
+    simpa [mul_comm] using h.symm
+  · left
+    apply f.injective
+    simpa [hb] using h.symm
+
+#print axioms rrQuadraticSquareDescent
+
 end Multicubes
