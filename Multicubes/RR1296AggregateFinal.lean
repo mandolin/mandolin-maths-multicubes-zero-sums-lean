@@ -2080,4 +2080,83 @@ theorem rrFixedJet_lift {u i : ℂ} {U I : RRField}
 #print axioms rrFixedComputable_lift
 #print axioms rrFixedJet_lift
 
+
+theorem rrEntryLift_div {z t : ℂ} {w v : RRField}
+    (h : rrEntryLift z w) (k : rrEntryLift t v) (ht : t ≠ 0) (hv : v ≠ 0) :
+    rrEntryLift (z/t) (w/v) := by
+  simpa only [div_eq_mul_inv] using rrEntryLift_mul h (rrEntryLift_inv k ht hv)
+
+theorem rrVariableFirstCoeff_lift {x y : ℂ} {X Y : RRField}
+    (hx : rrEntryLift x X) (hy : rrEntryLift y Y) (h a b : ℕ) :
+    rrEntryLift (rrVariableFirstCoeff x y h a b)
+      (rrVariableFirstCoeff X Y h a b) := by
+  by_cases hh : a % 3 = h
+  · simpa only [rrVariableFirstCoeff, if_pos hh] using
+      rrEntryLift_mul (rrEntryLift_pow (rrEntryLift_neg hy) (a/3)) (rrEntryLift_pow hx b)
+  · simp only [rrVariableFirstCoeff, if_neg hh]
+    exact rrEntryLift_zero
+
+theorem rrVariableSecondCoeff_lift {x y : ℂ} {X Y : RRField}
+    (hx : rrEntryLift x X) (hy : rrEntryLift y Y)
+    (hy0 : y ≠ 0) (hY0 : Y ≠ 0) (h a b : ℕ) :
+    rrEntryLift (rrVariableSecondCoeff x y h a b)
+      (rrVariableSecondCoeff X Y h a b) :=
+  rrVariableFirstCoeff_lift (rrEntryLift_neg hx) (rrEntryLift_inv hy hy0 hY0) h (a+2*b) b
+
+theorem rrSixBottomVec_lift {c d : ℂ} {C D : RRField}
+    (hc : rrEntryLift c C) (hd : rrEntryLift d D) (j : Fin 6) :
+    rrEntryLift (rrSixBottomVec c d j) (rrSixBottomVec C D j) := by
+  have h4 : rrEntryLift (4 : ℂ) (4 : RRField) := by simpa using rrEntryLift_nat 4
+  have hdiv : ∀ {z : ℂ} {w : RRField}, rrEntryLift z w → rrEntryLift (z/4) (w/4) :=
+    fun h => rrEntryLift_div h h4 (by norm_num) (by decide)
+  fin_cases j
+  · exact hdiv (rrEntryLift_sub (rrEntryLift_neg hd) rrEntryLift_one)
+  · exact rrEntryLift_zero
+  · exact rrEntryLift_zero
+  · exact hdiv (rrEntryLift_neg hc)
+  · exact rrEntryLift_zero
+  · exact rrEntryLift_zero
+
+theorem rrSixInverseVec_lift {c d : ℂ} {C D : RRField}
+    (hc : rrEntryLift c C) (hd : rrEntryLift d D)
+    (hd0 : d ≠ 0) (hD0 : D ≠ 0) (j : Fin 6) :
+    rrEntryLift (rrSixInverseVec c d j) (rrSixInverseVec C D j) := by
+  have hi := rrEntryLift_neg (rrEntryLift_inv hd hd0 hD0)
+  fin_cases j
+  · exact rrEntryLift_zero
+  · exact rrEntryLift_mul hi hc
+  · exact rrEntryLift_zero
+  · exact rrEntryLift_zero
+  · exact hi
+  · exact rrEntryLift_zero
+
+theorem rrSixZVec_lift {c d k : ℂ} {C D K : RRField}
+    (hc : rrEntryLift c C) (hd : rrEntryLift d D) (hk : rrEntryLift k K)
+    (hd0 : d ≠ 0) (hD0 : D ≠ 0) (j : Fin 6) :
+    rrEntryLift (rrSixZVec c d k j) (rrSixZVec C D K j) := by
+  have hs : ∀ i : Fin 6, rrEntryLift ((![k,0,0,0,0,0] : Fin 6 → ℂ) i)
+      ((![K,0,0,0,0,0] : Fin 6 → RRField) i) := by
+    intro i
+    fin_cases i
+    · exact hk
+    · exact rrEntryLift_zero
+    · exact rrEntryLift_zero
+    · exact rrEntryLift_zero
+    · exact rrEntryLift_zero
+    · exact rrEntryLift_zero
+  exact rrSixMul_lift hc hd hs
+    (rrSixMul_lift hc hd (rrSixBottomVec_lift hc hd)
+      (rrSixInverseVec_lift hc hd hd0 hD0)) j
+
+theorem rrSixVariableCoeff_lift {c d k : ℂ} {C D K : RRField}
+    (hc : rrEntryLift c C) (hd : rrEntryLift d D) (hk : rrEntryLift k K)
+    (hd0 : d ≠ 0) (hD0 : D ≠ 0) (h : Fin 6) (a b : ℕ) :
+    rrEntryLift (rrSixVariableCoeff c d k h a b)
+      (rrSixVariableCoeff C D K h a b) :=
+  rrSixIter_lift hc hd (rrSixPow_lift hc hd (rrSixZVec_lift hc hd hk hd0 hD0) b) a h
+
+#print axioms rrVariableFirstCoeff_lift
+#print axioms rrVariableSecondCoeff_lift
+#print axioms rrSixVariableCoeff_lift
+
 end Multicubes
