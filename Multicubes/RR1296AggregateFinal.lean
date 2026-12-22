@@ -2990,7 +2990,7 @@ theorem rrActualLeading_det_of_lifts_ext (hf : Function.Injective f)
 
 
 
-theorem rrEntryLift_nonzero_of_sample_ext hf (hf : Function.Injective f) {z : ℂ} {w : RRField}
+theorem rrEntryLift_nonzero_of_sample_ext (hf : Function.Injective f) {z : ℂ} {w : RRField}
     (h : rrRel z w) (hw : w ≠ 0) : z ≠ 0 := by
   intro hz
   exact hw (rrEntryLift_zero_left_ext hf h hz)
