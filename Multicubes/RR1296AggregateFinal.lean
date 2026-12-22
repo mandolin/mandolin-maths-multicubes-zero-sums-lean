@@ -3215,4 +3215,37 @@ theorem rrQuadraticSubset_not_square (s : Finset (Fin 4)) (hs : s.Nonempty)
 
 #print axioms rrQuadraticSubset_not_square
 
+
+/-- A rational square equal to a natural number has a natural square root.
+Use the reduced numerator and denominator rather than a factorization search. -/
+theorem rrNatSquare_of_ratSquare (n : ℕ) (q : ℚ)
+    (h : (n : ℚ) = q^2) : ∃ m : ℕ, n = m^2 := by
+  have hd : (q^2).den = 1 := by rw [← h]; simp
+  have hd2 : q.den^2 = 1 := by simpa using hd
+  have hd1 : q.den = 1 := by nlinarith
+  have hq : (q.num : ℚ) = q := (Rat.den_eq_one_iff q).mp hd1
+  have hi : (n : ℤ) = q.num^2 := by
+    exact_mod_cast (show (n : ℚ) = (q.num : ℚ)^2 by rw [hq]; exact h)
+  refine ⟨q.num.natAbs, ?_⟩
+  simpa [Int.natAbs_pow] using congrArg Int.natAbs hi
+
+theorem rrQuadraticSubset_not_rat_square (s : Finset (Fin 4))
+    (hs : s.Nonempty) (q : ℚ) :
+    ((∏ k ∈ s, rrLiftRadicand k : ℕ) : ℚ) ≠ q^2 := by
+  intro h
+  obtain ⟨m,hm⟩ := rrNatSquare_of_ratSquare _ q h
+  exact rrQuadraticSubset_not_square s hs m hm
+
+/-- The imaginary generator adds an independent negative square class. -/
+theorem rrQuadraticSubset_negative_not_rat_square (s : Finset (Fin 4))
+    (q : ℚ) : -((∏ k ∈ s, rrLiftRadicand k : ℕ) : ℚ) ≠ q^2 := by
+  have hp : 0 < ∏ k ∈ s, rrLiftRadicand k :=
+    Finset.prod_pos (fun k _ => rrLiftRadicand_positive k)
+  have hp' : (0 : ℚ) < ((∏ k ∈ s, rrLiftRadicand k : ℕ) : ℚ) := by exact_mod_cast hp
+  intro h
+  nlinarith [sq_nonneg q]
+
+#print axioms rrQuadraticSubset_not_rat_square
+#print axioms rrQuadraticSubset_negative_not_rat_square
+
 end Multicubes
