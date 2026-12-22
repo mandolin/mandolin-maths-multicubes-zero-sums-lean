@@ -1,3 +1,4 @@
+import Multicubes.RR1296SixCover
 import Multicubes.RR1296AggregateGroup01
 import Multicubes.RR1296AggregateGroup02
 import Multicubes.RR1296AggregateGroup03
@@ -1678,5 +1679,18 @@ theorem rrLeadingTransfer {R K : Type*} [CommRing R] [CommRing K]
   rw [g.map_det, hc, Matrix.det_smul, hz, mul_zero]
 
 #print axioms rrLeadingTransfer
+
+
+/-- Concrete complex realization of the fixed leading minor, conditional
+on the integral lift of the actual chart. -/
+theorem rrComplexLeadingTransfer (b : RRLabel)
+    (A : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) RRIntegralRing)
+    (T : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ)
+    (d : ℂ)
+    (hs : rrQuotientEval.mapMatrix A = rrSamplePivot b (rrLeadingCols b))
+    (hc : rrComplexEmbedding.mapMatrix A = d • T) : T.det ≠ 0 :=
+  rrLeadingTransfer rrQuotientEval rrComplexEmbedding rrComplexEmbedding_injective b A T d hs hc
+
+#print axioms rrComplexLeadingTransfer
 
 end Multicubes
