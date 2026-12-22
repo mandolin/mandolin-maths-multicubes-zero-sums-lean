@@ -1,0 +1,55 @@
+name: RR1296 final only
+on:
+  push:
+    paths:
+      - '.github/workflows/rr1296-final-only.yml'
+      - 'Multicubes/RR1296AggregateFinal.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50771777527
+          pattern: aggregate-group-*
+          path: aggregate-artifacts
+      - name: Restore all 53 verified groups
+        shell: bash
+        run: |
+          mkdir -p .lake/build/lib/lean/Multicubes
+          for g in $(seq 1 53); do
+            dir="aggregate-artifacts/aggregate-group-$g"
+            printf -v suffix '%02d' "$g"
+            test -f "$dir/.lake/build/lib/lean/Multicubes/RR1296AggregateGroup$suffix.olean"
+            cp -a "$dir/.lake/build/lib/lean/Multicubes/." .lake/build/lib/lean/Multicubes/
+          done
+      - name: Verify final theorem
+        shell: bash
+        run: |
+          lake env lean -o .lake/build/lib/lean/Multicubes/RR1296AggregateFinal.olean Multicubes/RR1296AggregateFinal.lean | tee universal.log
+          grep -F 'rrAllSamplePivots' universal.log
+          if grep -q 'sorryAx' universal.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr1296-final-only
+          path: |
+            universal.log
+            Multicubes/RR1296AggregateFinal.lean
+            .lake/build/lib/lean/Multicubes/RR1296AggregateFinal.olean
+          include-hidden-files: true
