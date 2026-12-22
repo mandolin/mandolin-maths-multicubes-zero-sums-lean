@@ -38,6 +38,8 @@ jobs:
             test -f "$dir/.lake/build/lib/lean/Multicubes/RR1296AggregateGroup$suffix.olean"
             cp -a "$dir/.lake/build/lib/lean/Multicubes/." .lake/build/lib/lean/Multicubes/
           done
+      - name: Build concrete complex embedding dependency
+        run: lake build Multicubes.RR1296SixCover
       - name: Verify final theorem
         shell: bash
         run: |
