@@ -3071,4 +3071,62 @@ theorem rrEllipticWitness_of_model {R : Type*} [CommRing R]
 
 #print axioms rrEllipticWitness_of_model
 
+
+/-- Fix the x-coordinates at their integer representatives. The four
+remaining generators satisfy monic quadratic equations over the integers. -/
+def rrLiftXNat : Fin 4 → ℕ := ![17361,18572,16047,32783]
+def rrLiftRadicand (j : Fin 4) : ℕ :=
+  if j.val < 3 then 4*(rrLiftXNat j)^3+1 else (rrLiftXNat j)^3+4
+
+theorem rrLiftXNat_sample (j : Fin 4) :
+    (rrLiftXNat j : RRField) = (rrPoints j).1 := by
+  fin_cases j <;> decide
+
+theorem rrLiftRadicand_sample (j : Fin 4) :
+    ((rrPoints j).2)^2 = (rrLiftRadicand j : RRField) := by
+  fin_cases j <;> decide
+
+theorem rrLiftRadicand_positive (j : Fin 4) : 0 < rrLiftRadicand j := by
+  fin_cases j <;> decide
+
+theorem rrLiftRadicand_values :
+    rrLiftRadicand 0 = 20930721667525 ∧
+    rrLiftRadicand 1 = 25623356340993 ∧
+    rrLiftRadicand 2 = 16528808543293 ∧
+    rrLiftRadicand 3 = 35232712592691 := by decide
+
+/-- The reduced integral model needs only four square roots in addition
+to the two already fixed base generators. -/
+theorem rrEllipticWitness_of_quadratic_model {R : Type*} [CommRing R]
+    (f : R →+* ℂ) (g : R →+* RRField) (hf : Function.Injective f)
+    (u i : R) (y : Fin 4 → R)
+    (hu : f u = (rrRealRoot : ℂ)) (hi : f i = Complex.I)
+    (hU : g u = 42704) (hI : g i = 17682)
+    (hy : ∀ j, g (y j) = (rrPoints j).2)
+    (hs : ∀ j, (y j)^2 = (rrLiftRadicand j : R)) :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧
+      rrActiveUnits X Y ∧ ∀ b : RRLabel,
+      Matrix.det (fun r j => rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b r
+        (rrLeadingCols b j) :
+        Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 := by
+  apply rrEllipticWitness_of_model f g hf u i
+    (fun j => (rrLiftXNat j : R)) y hu hi hU hI
+  · intro j
+    simpa using rrLiftXNat_sample j
+  · exact hy
+  · intro j
+    have hj := hs j
+    by_cases h : j.val < 3
+    · simp only [rrLiftRadicand, if_pos h, Nat.cast_add, Nat.cast_mul,
+        Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one] at hj
+      simp only [if_pos h]
+      rw [mul_pow, hj]
+      ring
+    · simp only [rrLiftRadicand, if_neg h, Nat.cast_add, Nat.cast_pow,
+        Nat.cast_ofNat] at hj
+      simpa only [if_neg h, one_mul] using hj
+
+#print axioms rrLiftRadicand_sample
+#print axioms rrEllipticWitness_of_quadratic_model
+
 end Multicubes
