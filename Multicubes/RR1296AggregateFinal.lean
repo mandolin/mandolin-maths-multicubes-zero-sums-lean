@@ -2228,4 +2228,66 @@ theorem rrChartMatrixComputable_lift {u i : ℂ} {U I : RRField}
 #print axioms rrVariableCoeffComputable_lift
 #print axioms rrChartMatrixComputable_lift
 
+
+/-- A zero complex lift necessarily reduces to zero in the sample field. -/
+theorem rrEntryLift_zero_left {z : ℂ} {w : RRField}
+    (h : rrEntryLift z w) (hz : z = 0) : w = 0 := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  have ha0 : rrComplexEmbedding a = 0 := by rw [ha,hz,mul_zero]
+  have ha1 := (rrComplexEmbedding_eq_zero a).mp ha0
+  have hh : rrQuotientEval d * w = 0 := by
+    rw [← ha',ha1,map_zero]
+  exact (mul_eq_zero.mp hh).resolve_left hd'
+
+/-- Finite products preserve common fraction lifts. -/
+theorem rrEntryLift_prod {J : Type*} (s : Finset J)
+    (z : J → ℂ) (w : J → RRField)
+    (h : ∀ j ∈ s, rrEntryLift (z j) (w j)) :
+    rrEntryLift (∏ j ∈ s, z j) (∏ j ∈ s, w j) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using rrEntryLift_one
+  | @insert j s hj ih =>
+    rw [Finset.prod_insert hj, Finset.prod_insert hj]
+    exact rrEntryLift_mul (h j (Finset.mem_insert_self _ _))
+      (ih (fun k hk => h k (Finset.mem_insert_of_mem hk)))
+
+/-- Determinants preserve the common fraction relation directly,
+without choosing a global clearing denominator. -/
+theorem rrEntryLift_det {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℂ)
+    (B : Matrix (Fin n) (Fin n) RRField)
+    (h : ∀ r j, rrEntryLift (A r j) (B r j)) :
+    rrEntryLift A.det B.det := by
+  classical
+  rw [Matrix.det_apply, Matrix.det_apply]
+  apply rrEntryLift_sum
+  intro σ _
+  apply rrEntryLift_mul
+  · simpa using rrEntryLift_integral
+      ((↑(Equiv.Perm.sign σ) : ℤ) : RRIntegralRing)
+  · apply rrEntryLift_prod
+    intro j _
+    exact h (σ j) j
+
+theorem rrActualLeading_det_of_lifts
+    {u i : ℂ} {x y : Fin 4 → ℂ}
+    (hu : rrEntryLift u 42704) (hi : rrEntryLift i 17682)
+    (hx : ∀ j, rrEntryLift (x j) (rrPoints j).1)
+    (hy : ∀ j, rrEntryLift (y j) (rrPoints j).2)
+    (ha : rrActiveUnits x y)
+    (hA : rrActiveUnits (fun j => (rrPoints j).1) (fun j => (rrPoints j).2))
+    (b : RRLabel) :
+    (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ).det ≠ 0 := by
+  intro hz
+  have hh := rrEntryLift_det
+    (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j))
+    (rrSamplePivot b (rrLeadingCols b))
+    (fun r j => rrChartMatrixComputable_lift hu hi hx hy ha hA b r (rrLeadingCols b j))
+  exact rrAllLeadingPivots b (rrEntryLift_zero_left hh hz)
+
+#print axioms rrEntryLift_det
+#print axioms rrActualLeading_det_of_lifts
+
 end Multicubes
