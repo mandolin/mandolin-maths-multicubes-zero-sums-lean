@@ -2159,4 +2159,73 @@ theorem rrSixVariableCoeff_lift {c d k : ℂ} {C D K : RRField}
 #print axioms rrVariableSecondCoeff_lift
 #print axioms rrSixVariableCoeff_lift
 
+
+/-- The actual active chart denominators, on both realizations. -/
+def rrActiveUnits {K : Type*} [Field K] (x y : Fin 4 → K) : Prop :=
+  y 1 ≠ 0 ∧ x 2 ≠ 0 ∧ 2+y 3 ≠ 0 ∧ 2-y 3 ≠ 0
+
+theorem rrVariableCoeffComputable_lift
+    {x y : Fin 4 → ℂ} {X Y : Fin 4 → RRField}
+    (hx : ∀ j, rrEntryLift (x j) (X j))
+    (hy : ∀ j, rrEntryLift (y j) (Y j))
+    (hu : rrActiveUnits x y) (hU : rrActiveUnits X Y)
+    (g : Fin 4) (h a b : ℕ) :
+    rrEntryLift (rrVariableCoeffComputable x y g h a b)
+      (rrVariableCoeffComputable X Y g h a b) := by
+  obtain ⟨hy1,hx2,hyp,hym⟩ := hu
+  obtain ⟨hY1,hX2,hYp,hYm⟩ := hU
+  by_cases hg0 : g.val = 0
+  · simpa only [rrVariableCoeffComputable, if_pos hg0] using
+      rrVariableFirstCoeff_lift (hx 0) (hy 0) h a b
+  · by_cases hg1 : g.val = 1
+    · simpa only [rrVariableCoeffComputable, if_neg hg0, if_pos hg1] using
+        rrVariableSecondCoeff_lift (hx 1) (hy 1) hy1 hY1 h a b
+    · by_cases hh : h < 6
+      · by_cases hg2 : g.val = 2
+        · simp only [rrVariableCoeffComputable, if_neg hg0, if_neg hg1, dif_pos hh, if_pos hg2]
+          exact rrSixVariableCoeff_lift (rrEntryLift_mul rrEntryLift_two (hy 2))
+            rrEntryLift_one (rrEntryLift_inv (hx 2) hx2 hX2)
+            one_ne_zero one_ne_zero ⟨h,hh⟩ a b
+        · simp only [rrVariableCoeffComputable, if_neg hg0, if_neg hg1, dif_pos hh, if_neg hg2]
+          exact rrSixVariableCoeff_lift rrEntryLift_zero
+            (rrEntryLift_div (rrEntryLift_sub rrEntryLift_two (hy 3))
+              (rrEntryLift_add rrEntryLift_two (hy 3)) hyp hYp)
+            (hx 3) (div_ne_zero hym hyp) (div_ne_zero hYm hYp) ⟨h,hh⟩ a b
+      · simp only [rrVariableCoeffComputable, if_neg hg0, if_neg hg1, dif_neg hh]
+        exact rrEntryLift_zero
+
+theorem rrChartEntryComputable_lift {u i : ℂ} {U I : RRField}
+    {x y : Fin 4 → ℂ} {X Y : Fin 4 → RRField}
+    (hu : rrEntryLift u U) (hi : rrEntryLift i I)
+    (hx : ∀ j, rrEntryLift (x j) (X j))
+    (hy : ∀ j, rrEntryLift (y j) (Y j))
+    (ha : rrActiveUnits x y) (hA : rrActiveUnits X Y)
+    (n : ℕ) (r m : ℕ × ℕ) :
+    rrEntryLift (rrChartEntryComputable u i x y n r m)
+      (rrChartEntryComputable U I X Y n r m) := by
+  by_cases hf : r.1 < 9
+  · simp only [rrChartEntryComputable, if_pos hf]
+    exact rrFixedComputable_lift hu hi r.1 r.2 _ m.2
+  · by_cases hv : r.1-9 < 4
+    · simp only [rrChartEntryComputable, if_neg hf, dif_pos hv]
+      exact rrVariableCoeffComputable_lift hx hy ha hA ⟨r.1-9,hv⟩ r.2 m.1 m.2
+    · simp only [rrChartEntryComputable, if_neg hf, dif_neg hv]
+      exact rrEntryLift_zero
+
+theorem rrChartMatrixComputable_lift {u i : ℂ} {U I : RRField}
+    {x y : Fin 4 → ℂ} {X Y : Fin 4 → RRField}
+    (hu : rrEntryLift u U) (hi : rrEntryLift i I)
+    (hx : ∀ j, rrEntryLift (x j) (X j))
+    (hy : ∀ j, rrEntryLift (y j) (Y j))
+    (ha : rrActiveUnits x y) (hA : rrActiveUnits X Y)
+    (b : RRLabel) (r : Fin (rrRowCount (rrN b)))
+    (j : Fin (rrColumnCount (rrN b))) :
+    rrEntryLift (rrChartMatrixComputable u i x y b r j)
+      (rrChartMatrixComputable U I X Y b r j) :=
+  rrChartEntryComputable_lift hu hi hx hy ha hA (rrN b)
+    ((rrChartRows b).getD r.val (0,0)) ((rrMonomials (rrN b)).getD j.val (0,0))
+
+#print axioms rrVariableCoeffComputable_lift
+#print axioms rrChartMatrixComputable_lift
+
 end Multicubes
