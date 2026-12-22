@@ -2357,4 +2357,41 @@ theorem rrActualLeading_det_of_active_lifts
 #print axioms rrImaginaryLift
 #print axioms rrActualLeading_det_of_active_lifts
 
+
+/-- Integer representatives give a common nonzero pivot witness for the
+ambient affine coordinate space. This does not impose the elliptic equations. -/
+def rrAmbientX (j : Fin 4) : ℂ := ((rrPoints j).1.val : ℂ)
+def rrAmbientY (j : Fin 4) : ℂ := ((rrPoints j).2.val : ℂ)
+
+theorem rrAmbientX_lift (j : Fin 4) :
+    rrEntryLift (rrAmbientX j) (rrPoints j).1 := by
+  unfold rrAmbientX
+  simpa using rrEntryLift_nat (rrPoints j).1.val
+
+theorem rrAmbientY_lift (j : Fin 4) :
+    rrEntryLift (rrAmbientY j) (rrPoints j).2 := by
+  unfold rrAmbientY
+  simpa using rrEntryLift_nat (rrPoints j).2.val
+
+theorem rrAmbient_allLeading :
+    ∀ b : RRLabel,
+    Matrix.det (fun r j => rrChartMatrix (rrRealRoot : ℂ) Complex.I
+      rrAmbientX rrAmbientY b r (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 :=
+  rrActualLeading_det_of_active_lifts rrAmbientX_lift rrAmbientY_lift
+
+/-- A joint witness on the elliptic locus is strictly stronger than an
+ambient witness. Record the actual geometric equations for the next stage. -/
+def rrEllipticLocus {K : Type*} [Field K] (x y : Fin 4 → K) : Prop :=
+  ∀ j : Fin 4, let k : K := if j.val < 3 then 4 else 1
+    (k*y j)^2 = (k*x j)^3 + (if j.val < 3 then 16 else 4)
+
+theorem rrSampleEllipticLocus :
+    rrEllipticLocus (fun j => (rrPoints j).1) (fun j => (rrPoints j).2) := by
+  unfold rrEllipticLocus
+  decide
+
+#print axioms rrAmbient_allLeading
+#print axioms rrSampleEllipticLocus
+
 end Multicubes
