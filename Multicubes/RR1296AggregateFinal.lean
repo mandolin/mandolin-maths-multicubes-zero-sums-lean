@@ -1966,6 +1966,9 @@ theorem rrFourMonomialCoeff_lift {d z : Fin 4 → ℂ} {D Z : Fin 4 → RRField}
 #print axioms rrFourMonomialCoeff_lift
 
 
+set_option maxHeartbeats 400000
+set_option maxRecDepth 2048
+
 theorem rrQuarticComputable_lift {u : ℂ} {U : RRField}
     (hu : rrEntryLift u U) (g h a b : ℕ) :
     rrEntryLift (rrQuarticComputable u g h a b)
@@ -1979,15 +1982,21 @@ theorem rrQuarticComputable_lift {u : ℂ} {U : RRField}
     · exact rrEntryLift_neg rrEntryLift_one
   have hd := rrFourJetD_lift hu hm
   have hz := rrFourJetZ_lift hu hm
-  unfold rrQuarticComputable
-  split_ifs
-  · exact rrFourMonomialCoeff_lift hd hz a b _
-  · exact rrEntryLift_add
-      (rrEntryLift_mul (rrEntryLift_mul rrEntryLift_two (rrEntryLift_nat a))
-        (rrFourMonomialCoeff_lift hd hz (a-1) (b+2) _))
-      (rrEntryLift_mul (rrEntryLift_nat b)
-        (rrFourMonomialCoeff_lift hd hz (a+5) (b-1) _))
-  · exact rrEntryLift_zero
+  by_cases h4 : h < 4
+  · simp only [rrQuarticComputable, dif_pos h4]
+    exact rrFourMonomialCoeff_lift hd hz a b _
+  · by_cases hr : h-4 < 4
+    · simp only [rrQuarticComputable, dif_neg h4, dif_pos hr]
+      exact rrEntryLift_add
+        (rrEntryLift_mul (rrEntryLift_mul rrEntryLift_two (rrEntryLift_nat a))
+          (rrFourMonomialCoeff_lift hd hz (a-1) (b+2) _))
+        (rrEntryLift_mul (rrEntryLift_nat b)
+          (rrFourMonomialCoeff_lift hd hz (a+5) (b-1) _))
+    · simp only [rrQuarticComputable, dif_neg h4, dif_neg hr]
+      exact rrEntryLift_zero
+
+#print axioms rrQuarticComputable_lift
+
 
 theorem rrWeierstrassComputable_lift {u i : ℂ} {U I : RRField}
     (hu : rrEntryLift u U) (hi : rrEntryLift i I) (g h a b : ℕ) :
@@ -2010,13 +2019,13 @@ theorem rrWeierstrassComputable_lift {u i : ℂ} {U I : RRField}
     fin_cases j
     · exact rrEntryLift_one
     · exact rrEntryLift_zero
-  unfold rrWeierstrassComputable
-  split_ifs
-  · exact rrEntryLift_mul (rrEntryLift_pow rrEntryLift_two ((a+b)/3))
+  by_cases he : h/2 = (a+b)%3
+  · simp only [rrWeierstrassComputable, if_pos he]
+    exact rrEntryLift_mul (rrEntryLift_pow rrEntryLift_two ((a+b)/3))
       (rrTwoIter_lift hp hq hv (3*((a+b)/3)+b) _)
-  · exact rrEntryLift_zero
+  · simp only [rrWeierstrassComputable, if_neg he]
+    exact rrEntryLift_zero
 
-#print axioms rrQuarticComputable_lift
 #print axioms rrWeierstrassComputable_lift
 
 end Multicubes
