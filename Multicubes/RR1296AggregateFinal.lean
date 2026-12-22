@@ -2296,6 +2296,7 @@ theorem rrActualLeading_det_of_lifts
 
 theorem rrSampleActiveUnits :
     rrActiveUnits (fun j => (rrPoints j).1) (fun j => (rrPoints j).2) := by
+  unfold rrActiveUnits
   decide
 
 theorem rrEntryLift_nonzero_of_sample {z : ℂ} {w : RRField}
@@ -2305,5 +2306,29 @@ theorem rrEntryLift_nonzero_of_sample {z : ℂ} {w : RRField}
 
 #print axioms rrSampleActiveUnits
 #print axioms rrEntryLift_nonzero_of_sample
+
+
+theorem rrActiveUnits_of_sample_lifts {x y : Fin 4 → ℂ}
+    (hx : ∀ j, rrEntryLift (x j) (rrPoints j).1)
+    (hy : ∀ j, rrEntryLift (y j) (rrPoints j).2) :
+    rrActiveUnits x y := by
+  obtain ⟨h1,h2,h3,h4⟩ := rrSampleActiveUnits
+  exact ⟨rrEntryLift_nonzero_of_sample (hy 1) h1,
+    rrEntryLift_nonzero_of_sample (hx 2) h2,
+    rrEntryLift_nonzero_of_sample (rrEntryLift_add rrEntryLift_two (hy 3)) h3,
+    rrEntryLift_nonzero_of_sample (rrEntryLift_sub rrEntryLift_two (hy 3)) h4⟩
+
+theorem rrActualLeading_det_of_coordinate_lifts
+    {u i : ℂ} {x y : Fin 4 → ℂ}
+    (hu : rrEntryLift u 42704) (hi : rrEntryLift i 17682)
+    (hx : ∀ j, rrEntryLift (x j) (rrPoints j).1)
+    (hy : ∀ j, rrEntryLift (y j) (rrPoints j).2)
+    (b : RRLabel) :
+    Matrix.det (fun r j => rrChartMatrixComputable u i x y b r (rrLeadingCols b j) :
+      Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 :=
+  rrActualLeading_det_of_lifts hu hi hx hy (rrActiveUnits_of_sample_lifts hx hy)
+    rrSampleActiveUnits b
+
+#print axioms rrActualLeading_det_of_coordinate_lifts
 
 end Multicubes
