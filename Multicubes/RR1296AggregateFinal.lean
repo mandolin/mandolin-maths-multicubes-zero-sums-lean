@@ -2028,4 +2028,56 @@ theorem rrWeierstrassComputable_lift {u i : ℂ} {U I : RRField}
 
 #print axioms rrWeierstrassComputable_lift
 
+
+theorem rrSimpleJet_lift {u : ℂ} {U : RRField}
+    (hu : rrEntryLift u U) (g h a b : ℕ) :
+    rrEntryLift (rrSimpleJet u g h a b) (rrSimpleJet U g h a b) := by
+  by_cases hg0 : g = 0
+  · by_cases ha : a = h
+    · simpa only [rrSimpleJet, if_pos hg0, if_pos ha] using
+        rrEntryLift_pow (rrEntryLift_divTwo (rrEntryLift_neg hu)) b
+    · simp only [rrSimpleJet, if_pos hg0, if_neg ha]
+      exact rrEntryLift_zero
+  · by_cases hg1 : g = 1
+    · by_cases ha : 23-a-2*b = h
+      · simpa only [rrSimpleJet, if_neg hg0, if_pos hg1, if_pos ha] using
+          rrEntryLift_pow (rrEntryLift_divTwo hu) b
+      · simp only [rrSimpleJet, if_neg hg0, if_pos hg1, if_neg ha]
+        exact rrEntryLift_zero
+    · by_cases hg4 : g = 4
+      · by_cases hb : b = h
+        · simpa only [rrSimpleJet, if_neg hg0, if_neg hg1, if_pos hg4, if_pos hb] using
+            rrEntryLift_pow (rrEntryLift_neg rrEntryLift_one) a
+        · simp only [rrSimpleJet, if_neg hg0, if_neg hg1, if_pos hg4, if_neg hb]
+          exact rrEntryLift_zero
+      · by_cases hg5 : g = 5
+        · simp only [rrSimpleJet, if_neg hg0, if_neg hg1, if_neg hg4, if_pos hg5]
+          split_ifs <;> first | exact rrEntryLift_zero | exact rrEntryLift_one | exact rrEntryLift_neg rrEntryLift_one
+        · simp only [rrSimpleJet, if_neg hg0, if_neg hg1, if_neg hg4, if_neg hg5]
+          split_ifs <;> first | exact rrEntryLift_zero | exact rrEntryLift_one
+
+theorem rrFixedComputable_lift {u i : ℂ} {U I : RRField}
+    (hu : rrEntryLift u U) (hi : rrEntryLift i I) (g h a b : ℕ) :
+    rrEntryLift (rrFixedComputable u i g h a b)
+      (rrFixedComputable U I g h a b) := by
+  by_cases hg : g = 2 ∨ g = 3
+  · simpa only [rrFixedComputable, if_pos hg] using
+      rrWeierstrassComputable_lift hu hi g h a b
+  · by_cases hq : g = 6 ∨ g = 7
+    · simpa only [rrFixedComputable, if_neg hg, if_pos hq] using
+        rrQuarticComputable_lift hu g h a b
+    · simpa only [rrFixedComputable, if_neg hg, if_neg hq] using
+        rrSimpleJet_lift hu g h a b
+
+theorem rrFixedJet_lift {u i : ℂ} {U I : RRField}
+    (hu : rrEntryLift u U) (hi : rrEntryLift i I) (g h a b : ℕ)
+    (hh : h < 8) :
+    rrEntryLift (rrFixedJet u i g h a b) (rrFixedJet U I g h a b) := by
+  rw [rrFixedComputable_eq u i g h a b hh, rrFixedComputable_eq U I g h a b hh]
+  exact rrFixedComputable_lift hu hi g h a b
+
+#print axioms rrSimpleJet_lift
+#print axioms rrFixedComputable_lift
+#print axioms rrFixedJet_lift
+
 end Multicubes
