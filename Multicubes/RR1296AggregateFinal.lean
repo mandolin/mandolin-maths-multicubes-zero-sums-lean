@@ -1694,6 +1694,9 @@ theorem rrComplexLeadingTransfer (b : RRLabel)
 #print axioms rrComplexLeadingTransfer
 
 
+private theorem rrEntryPrime : Nat.Prime 100049 := by norm_num
+local instance : Fact (Nat.Prime 100049) := ⟨rrEntryPrime⟩
+
 /-- A common fraction of the integral ring realizes a complex entry and
 its finite-field reduction. The denominator must survive both maps. -/
 def rrEntryLift (z : ℂ) (w : RRField) : Prop :=
@@ -1734,5 +1737,41 @@ theorem rrEntryLift_mul {z t : ℂ} {w v : RRField}
 
 #print axioms rrEntryLift_add
 #print axioms rrEntryLift_mul
+
+
+theorem rrEntryLift_neg {z : ℂ} {w : RRField} (h : rrEntryLift z w) :
+    rrEntryLift (-z) (-w) := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  refine ⟨-a,d,hd,hd',?_,?_⟩
+  · simp only [map_neg, ha, mul_neg]
+  · simp only [map_neg, ha', mul_neg]
+
+theorem rrEntryLift_sub {z t : ℂ} {w v : RRField}
+    (h : rrEntryLift z w) (k : rrEntryLift t v) :
+    rrEntryLift (z-t) (w-v) := by
+  simpa only [sub_eq_add_neg] using rrEntryLift_add h (rrEntryLift_neg k)
+
+theorem rrEntryLift_pow {z : ℂ} {w : RRField} (h : rrEntryLift z w)
+    (n : ℕ) : rrEntryLift (z^n) (w^n) := by
+  induction n with
+  | zero =>
+    simpa using rrEntryLift_integral (1 : RRIntegralRing)
+  | succ n ih =>
+    simpa only [pow_succ] using rrEntryLift_mul ih h
+
+theorem rrEntryLift_inv {z : ℂ} {w : RRField}
+    (h : rrEntryLift z w) (hz : z ≠ 0) (hw : w ≠ 0) :
+    rrEntryLift z⁻¹ w⁻¹ := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  refine ⟨d,a,?_,?_,?_,?_⟩
+  · rw [ha]
+    exact mul_ne_zero hd hz
+  · rw [ha']
+    exact mul_ne_zero hd' hw
+  · rw [ha, mul_assoc, mul_inv_cancel₀ hz, mul_one]
+  · rw [ha', mul_assoc, mul_inv_cancel₀ hw, mul_one]
+
+#print axioms rrEntryLift_inv
+#print axioms rrEntryLift_pow
 
 end Multicubes
