@@ -1693,4 +1693,46 @@ theorem rrComplexLeadingTransfer (b : RRLabel)
 
 #print axioms rrComplexLeadingTransfer
 
+
+/-- A common fraction of the integral ring realizes a complex entry and
+its finite-field reduction. The denominator must survive both maps. -/
+def rrEntryLift (z : ℂ) (w : RRField) : Prop :=
+  ∃ a d : RRIntegralRing,
+    rrComplexEmbedding d ≠ 0 ∧ rrQuotientEval d ≠ 0 ∧
+    rrComplexEmbedding a = rrComplexEmbedding d * z ∧
+    rrQuotientEval a = rrQuotientEval d * w
+
+theorem rrEntryLift_integral (a : RRIntegralRing) :
+    rrEntryLift (rrComplexEmbedding a) (rrQuotientEval a) := by
+  refine ⟨a, 1, ?_, ?_, ?_, ?_⟩ <;> simp
+
+theorem rrEntryLift_add {z t : ℂ} {w v : RRField}
+    (h : rrEntryLift z w) (k : rrEntryLift t v) :
+    rrEntryLift (z+t) (w+v) := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  obtain ⟨b,e,he,he',hb,hb'⟩ := k
+  refine ⟨a*e+b*d,d*e,?_,?_,?_,?_⟩
+  · simpa only [map_mul] using mul_ne_zero hd he
+  · simpa only [map_mul] using mul_ne_zero hd' he'
+  · simp only [map_add, map_mul, ha, hb]
+    ring
+  · simp only [map_add, map_mul, ha', hb']
+    ring
+
+theorem rrEntryLift_mul {z t : ℂ} {w v : RRField}
+    (h : rrEntryLift z w) (k : rrEntryLift t v) :
+    rrEntryLift (z*t) (w*v) := by
+  obtain ⟨a,d,hd,hd',ha,ha'⟩ := h
+  obtain ⟨b,e,he,he',hb,hb'⟩ := k
+  refine ⟨a*b,d*e,?_,?_,?_,?_⟩
+  · simpa only [map_mul] using mul_ne_zero hd he
+  · simpa only [map_mul] using mul_ne_zero hd' he'
+  · simp only [map_mul, ha, hb]
+    ring
+  · simp only [map_mul, ha', hb']
+    ring
+
+#print axioms rrEntryLift_add
+#print axioms rrEntryLift_mul
+
 end Multicubes
