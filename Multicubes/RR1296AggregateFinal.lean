@@ -3027,4 +3027,48 @@ theorem rrActualLeading_det_of_coordinate_lifts_ext (hf : Function.Injective f)
 end ExtendedLift
 #print axioms rrActualLeading_det_of_coordinate_lifts_ext
 
+
+/-- A concrete integral model suffices: all generators are mapped by the
+same two ring homomorphisms, and the elliptic equations hold in the model. -/
+theorem rrEllipticWitness_of_model {R : Type*} [CommRing R]
+    (f : R →+* ℂ) (g : R →+* RRField) (hf : Function.Injective f)
+    (u i : R) (x y : Fin 4 → R)
+    (hu : f u = (rrRealRoot : ℂ)) (hi : f i = Complex.I)
+    (hU : g u = 42704) (hI : g i = 17682)
+    (hx : ∀ j, g (x j) = (rrPoints j).1)
+    (hy : ∀ j, g (y j) = (rrPoints j).2)
+    (he : ∀ j : Fin 4, let k : R := if j.val < 3 then 4 else 1
+      (k*y j)^2 = (k*x j)^3 + (if j.val < 3 then 16 else 4)) :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧
+      rrActiveUnits X Y ∧ ∀ b : RRLabel,
+      Matrix.det (fun r j => rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b r
+        (rrLeadingCols b j) :
+        Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 := by
+  have hux : rrExtendedLift f g (rrRealRoot : ℂ) 42704 := by
+    rw [← hu, ← hU]
+    exact rrEntryLift_integral_ext u
+  have hix : rrExtendedLift f g Complex.I 17682 := by
+    rw [← hi, ← hI]
+    exact rrEntryLift_integral_ext i
+  have hxx : ∀ j, rrExtendedLift f g (f (x j)) (rrPoints j).1 := by
+    intro j
+    rw [← hx j]
+    exact rrEntryLift_integral_ext (x j)
+  have hyy : ∀ j, rrExtendedLift f g (f (y j)) (rrPoints j).2 := by
+    intro j
+    rw [← hy j]
+    exact rrEntryLift_integral_ext (y j)
+  refine ⟨fun j => f (x j), fun j => f (y j), ?_, ?_, ?_⟩
+  · intro j
+    have hj := congrArg f (he j)
+    by_cases h : j.val < 3
+    · simpa only [if_pos h, map_add, map_mul, map_pow, map_ofNat] using hj
+    · simpa only [if_neg h, map_add, map_mul, map_pow, map_one, map_ofNat] using hj
+  · exact rrActiveUnits_of_sample_lifts_ext hf hxx hyy
+  · intro b
+    rw [rrChartMatrixComputable_eq]
+    exact rrActualLeading_det_of_coordinate_lifts_ext hf hux hix hxx hyy b
+
+#print axioms rrEllipticWitness_of_model
+
 end Multicubes
