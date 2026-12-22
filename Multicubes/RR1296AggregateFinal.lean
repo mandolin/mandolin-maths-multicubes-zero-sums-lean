@@ -3133,7 +3133,7 @@ theorem rrEllipticWitness_of_quadratic_model {R : Type*} [CommRing R]
 /-- Private prime witnesses for the four independent quadratic classes.
 Each selected prime occurs exactly once in its own radicand and does
 not divide any of the other three radicands. -/
-def rrQuadraticPrime (j : Fin 4) : ℕ := ![41, 496471, 107, 227]
+def rrQuadraticPrime : Fin 4 → ℕ := ![41, 496471, 107, 227]
 
 theorem rrQuadraticPrime_prime (j : Fin 4) : Nat.Prime (rrQuadraticPrime j) := by
   fin_cases j <;> norm_num [rrQuadraticPrime, Matrix.cons_val_zero, Matrix.cons_val_succ]
@@ -3174,5 +3174,45 @@ theorem rrQuadraticPrime_not_dvd_prod (j : Fin 4) (s : Finset (Fin 4))
     · exact ih (fun hm => hj (Finset.mem_insert_of_mem hm)) h
 
 #print axioms rrQuadraticPrime_not_dvd_prod
+
+
+theorem rrQuadraticSubset_not_square (s : Finset (Fin 4)) (hs : s.Nonempty)
+    (m : ℕ) : (∏ k ∈ s, rrLiftRadicand k) ≠ m^2 := by
+  classical
+  obtain ⟨j,hj⟩ := hs
+  have hp := rrQuadraticPrime_prime j
+  have he : (∏ k ∈ s, rrLiftRadicand k) =
+      rrLiftRadicand j * ∏ k ∈ s.erase j, rrLiftRadicand k := by
+    rw [← Finset.prod_insert (Finset.notMem_erase j s), Finset.insert_erase hj]
+  intro h
+  have hd : rrQuadraticPrime j ∣ m^2 := by
+    rw [← h, he]
+    exact dvd_mul_of_dvd_left (rrQuadraticPrime_dvd j) _
+  have hm : rrQuadraticPrime j ∣ m := by
+    rw [pow_two] at hd
+    exact (hp.dvd_mul.mp hd).elim id id
+  obtain ⟨a,ha⟩ := rrQuadraticPrime_dvd j
+  obtain ⟨b,hb⟩ := hm
+  have hp0 := hp.ne_zero
+  have hc : a * (∏ k ∈ s.erase j, rrLiftRadicand k) =
+      rrQuadraticPrime j * b^2 := by
+    apply Nat.eq_of_mul_eq_mul_left hp.pos
+    calc
+      rrQuadraticPrime j * (a * ∏ k ∈ s.erase j, rrLiftRadicand k) =
+          ∏ k ∈ s, rrLiftRadicand k := by rw [he,ha]; ring
+      _ = m^2 := h
+      _ = rrQuadraticPrime j * (rrQuadraticPrime j * b^2) := by rw [hb]; ring
+  have hd' : rrQuadraticPrime j ∣ a * ∏ k ∈ s.erase j, rrLiftRadicand k := by
+    rw [hc]
+    exact dvd_mul_right _ _
+  rcases hp.dvd_mul.mp hd' with h1 | h2
+  · obtain ⟨c,hc'⟩ := h1
+    apply rrQuadraticPrime_sq_not_dvd j
+    refine ⟨c, ?_⟩
+    rw [ha,hc']
+    ring
+  · exact rrQuadraticPrime_not_dvd_prod j (s.erase j) (Finset.notMem_erase j s) h2
+
+#print axioms rrQuadraticSubset_not_square
 
 end Multicubes
