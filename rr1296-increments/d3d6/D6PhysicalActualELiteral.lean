@@ -59,14 +59,27 @@ def EfinalTape (d : Fin 364→A) (q : A) (Df DD : Nat→PT)
 theorem physical_num9 (φ : A→+*K) (d : Fin 364→A) (hd : ∀i,φ (d i)≠0)
     (z : Fin 9→PT) (P : Fin 7→PT) :
     pol φ d (num9 d z P)=(pol φ d z)^3-pol φ d P := by
-  rw [num9,pol_add φ d hd,cube9,pol_mul φ d hd,pol_mul φ d hd,pol_neg]
+  unfold num9
+  rw [pol_add φ d hd (cube9 d z) (negT P), cube9,
+    pol_mul φ d hd z (mt d z z), pol_mul φ d hd z z, pol_neg φ d P]
   ring
 theorem physical_cubeErr (φ : A→+*K) (d : Fin 364→A) (hd : ∀i,φ (d i)≠0)
     (q : A) (z v : Fin 9→PT) :
     pol φ d (cubeErr9 d q z v)=
       GammaActualLowerTerminal.cubeErr (pol φ d z) (pol φ d v) (C (φ q)) := by
-  simp only [cubeErr9,cube9,pol_add φ d hd,pol_mul φ d hd,pol_sc,value_mul,value_const,
-    value_pow, map_ofNat,C_mul,C_ofNat, map_pow,GammaActualLowerTerminal.cubeErr]
+  let a := sc (pConst 3) (mt d z z)
+  let b := sc (pMul (pConst 3) (pConst q)) (mt d z v)
+  let c := sc (pMul (pConst q) (pConst q)) (mt d v v)
+  change pol φ d (mt d v (addT d (addT d a b) c)) = _
+  rw [pol_mul φ d hd v (addT d (addT d a b) c),
+    pol_add φ d hd (addT d a b) c, pol_add φ d hd a b]
+  dsimp only [a,b,c]
+  rw [pol_sc φ d (pConst 3) (mt d z z),
+    pol_sc φ d (pMul (pConst 3) (pConst q)) (mt d z v),
+    pol_sc φ d (pMul (pConst q) (pConst q)) (mt d v v),
+    pol_mul φ d hd z z, pol_mul φ d hd z v, pol_mul φ d hd v v]
+  simp only [value_mul,value_const,value_pow,map_ofNat,C_mul,C_ofNat,map_pow,
+    GammaActualLowerTerminal.cubeErr]
   ring
 theorem actual_Efinal_quotient_tape (φ : A→+*K) (d : Fin 364→A) (hd : ∀i,φ (d i)≠0)
     (q : A) (Df DD : Nat→PT) (Df' DD' : K[X])
