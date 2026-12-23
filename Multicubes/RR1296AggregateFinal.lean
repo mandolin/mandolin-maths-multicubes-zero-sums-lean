@@ -3352,10 +3352,51 @@ theorem rrQuadraticAdjoin_root_sq {R : Type*} [CommRing R] (d : R) :
     (AdjoinRoot.root (rrQuadraticPolynomial d))^2 =
       AdjoinRoot.of (rrQuadraticPolynomial d) d := by
   have h := AdjoinRoot.eval₂_root (rrQuadraticPolynomial d)
-  simpa [rrQuadraticPolynomial, sub_eq_zero] using h
+  apply sub_eq_zero.mp
+  simpa only [rrQuadraticPolynomial, Polynomial.eval₂_sub, Polynomial.eval₂_pow,
+    Polynomial.eval₂_X, Polynomial.eval₂_C] using h
 
 #print axioms rrQuadraticAdjoinMap_root
 #print axioms rrQuadraticAdjoinMap_of
 #print axioms rrQuadraticAdjoin_root_sq
+
+
+/-- A quadratic quotient map is injective once its two-term normal form
+and independence of the new root over the coefficient fraction field
+are established. -/
+theorem rrQuadraticAdjoinMap_injective_of_span {R K L : Type*}
+    [CommRing R] [Field K] [Field L]
+    (e : R →+* K) (f : K →+* L) (he : Function.Injective e)
+    (d : R) (r : L) (hr : r^2 = (f.comp e) d)
+    (hind : ∀ t : K, r ≠ f t)
+    (hspan : ∀ z : AdjoinRoot (rrQuadraticPolynomial d), ∃ a b : R,
+      z = AdjoinRoot.of (rrQuadraticPolynomial d) a +
+        AdjoinRoot.of (rrQuadraticPolynomial d) b * AdjoinRoot.root (rrQuadraticPolynomial d)) :
+    Function.Injective (rrQuadraticAdjoinMap (f.comp e) d r hr) := by
+  let g := rrQuadraticAdjoinMap (f.comp e) d r hr
+  have hz : ∀ z, g z = 0 → z = 0 := by
+    intro z h
+    obtain ⟨a,b,hab⟩ := hspan z
+    have hh : f (e a) + f (e b)*r = 0 := by
+      simpa only [g, hab, map_add, map_mul, rrQuadraticAdjoinMap_of,
+        rrQuadraticAdjoinMap_root, RingHom.comp_apply] using h
+    have hb : b = 0 := by
+      by_contra hn
+      have hbn : f (e b) ≠ 0 := fun h0 => hn (he (f.injective (by simpa using h0)))
+      apply hind (-(e a)/(e b))
+      rw [map_div₀, map_neg]
+      apply (eq_div_iff hbn).2
+      linear_combination hh
+    have ha : a = 0 := by
+      apply he
+      apply f.injective
+      simpa [hb] using hh
+    simp [hab,ha,hb]
+  intro x y h
+  apply sub_eq_zero.mp
+  apply hz
+  simpa only [map_sub, sub_eq_zero] using h
+
+#print axioms rrQuadraticAdjoinMap_injective_of_span
 
 end Multicubes
