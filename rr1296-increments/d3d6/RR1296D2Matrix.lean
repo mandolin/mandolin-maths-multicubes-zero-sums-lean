@@ -57,6 +57,7 @@ theorem invForward_exact [Ring K] (M : Matrix (Fin m) (Fin (m+6)) K)
   rw [mulRead] at hx
   have h := eq_neg_of_add_eq_zero_left hx
   have h' := congrArg (fun v : Fin m → K => B *ᵥ v) h
+  change B *ᵥ (lead M *ᵥ pivotRead x) = B *ᵥ (-(tail M *ᵥ freeRead x)) at h'
   rw [Matrix.mulVec_mulVec, hBA, Matrix.one_mulVec, Matrix.mulVec_neg] at h'
   unfold invForward
   rw [← h']
