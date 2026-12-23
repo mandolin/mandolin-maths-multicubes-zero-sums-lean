@@ -13,7 +13,11 @@ theorem exists_cube_with_residue {K : Type*} [Field K] (c : K)
   have hp1 : coeff 1 P = 3*c^2 := by
     rw [show P = C (3*c^2)*X + C (3*c)*X^2 + X^3 by
       simp only [P, map_mul, map_pow, map_ofNat]; ring]
-    simp [PowerSeries.coeff_one_mul]
+    have h2 : coeff 1 (X^2 : PowerSeries K) = 0 := by
+      rw [PowerSeries.coeff_X_pow]; norm_num
+    have h3' : coeff 1 (X^3 : PowerSeries K) = 0 := by
+      rw [PowerSeries.coeff_X_pow]; norm_num
+    simp [PowerSeries.coeff_one_mul, h2, h3']
   have hu : IsUnit (coeff 1 P) := by
     rw [hp1]; exact (mul_ne_zero h3 (pow_ne_zero _ hc)).isUnit
   let Q := P.substInvOfIsUnit hu
