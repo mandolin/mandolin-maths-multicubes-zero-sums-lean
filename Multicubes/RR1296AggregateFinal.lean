@@ -4382,4 +4382,44 @@ noncomputable def rrSplitKernelEquiv {K : Type*} [Field K] {m k : Type*}
 
 #print axioms rrSplitKernelEquiv
 
+
+/-- The six free columns, in their original increasing order. -/
+def rrFreeCols (b : RRLabel) : Fin 6 → Fin (rrColumnCount (rrN b)) :=
+  fun j => ⟨rrRowCount (rrN b) + j.val, by
+    have hj := j.isLt
+    unfold rrRowCount rrColumnCount
+    have hn : 6 ≤ rrN b := by unfold rrN; omega
+    omega⟩
+
+def rrChartLeading {K : Type*} (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K) :
+    Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) K :=
+  fun r j => M r (rrLeadingCols b j)
+
+def rrChartFree {K : Type*} (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K) :
+    Matrix (Fin (rrRowCount (rrN b))) (Fin 6) K :=
+  fun r j => M r (rrFreeCols b j)
+
+noncomputable def rrSampleSixEquiv (b : RRLabel) :
+    (Fin 6 → RRField) ≃
+      {p : (Fin (rrRowCount (rrN b)) → RRField) × (Fin 6 → RRField) //
+        (rrChartLeading b (rrSampleChart b)).mulVec p.1 +
+        (rrChartFree b (rrSampleChart b)).mulVec p.2 = 0} :=
+  rrSplitKernelEquiv _ _ (rrAllLeadingPivots b)
+
+/-- A single legal elliptic witness supports all 1296 six-parameter split kernels. -/
+theorem rrEllipticSixEquiv :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧ rrActiveUnits X Y ∧
+      ∀ b : RRLabel, Nonempty
+        ((Fin 6 → ℂ) ≃
+          {p : (Fin (rrRowCount (rrN b)) → ℂ) × (Fin 6 → ℂ) //
+            (rrChartLeading b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)).mulVec p.1 +
+            (rrChartFree b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)).mulVec p.2 = 0}) := by
+  obtain ⟨X,Y,hE,hU,hD⟩ := rrEllipticWitness
+  exact ⟨X,Y,hE,hU,fun b => ⟨rrSplitKernelEquiv _ _ (hD b)⟩⟩
+
+#print axioms rrSampleSixEquiv
+#print axioms rrEllipticSixEquiv
+
 end Multicubes
