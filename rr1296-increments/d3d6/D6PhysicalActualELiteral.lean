@@ -60,9 +60,12 @@ theorem physical_num9 (φ : A→+*K) (d : Fin 364→A) (hd : ∀i,φ (d i)≠0)
     (z : Fin 9→PT) (P : Fin 7→PT) :
     pol φ d (num9 d z P)=(pol φ d z)^3-pol φ d P := by
   unfold num9
-  rw [pol_add φ d hd (cube9 d z) (negT P), cube9,
-    pol_mul φ d hd z (mt d z z), pol_mul φ d hd z z, pol_neg φ d P]
-  ring
+  calc
+    _ = pol φ d (cube9 d z) + pol φ d (negT P) := pol_add φ d hd (cube9 d z) (negT P)
+    _ = _ := by
+      unfold cube9
+      simp only [pol_mul φ d hd, pol_neg]
+      ring
 theorem physical_cubeErr (φ : A→+*K) (d : Fin 364→A) (hd : ∀i,φ (d i)≠0)
     (q : A) (z v : Fin 9→PT) :
     pol φ d (cubeErr9 d q z v)=
