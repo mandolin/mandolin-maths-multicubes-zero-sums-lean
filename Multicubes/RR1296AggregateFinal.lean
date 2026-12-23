@@ -3705,19 +3705,32 @@ theorem rrOddDegree_square_exclusion {K L : Type*} [Field K] [Field L]
   have hpos : 0 < (minpoly K z).natDegree := minpoly.natDegree_pos hint
   have hnot : (minpoly K z).natDegree ≠ 1 := by
     intro h1
-    have he := minpoly.eq_X_sub_C_of_natDegree_eq_one h1
-    have hv := minpoly.aeval K z
-    rw [he] at hv
-    have hz' : z = algebraMap K L ((minpoly K z).coeff 0 * (-1)) := by
-      simpa [sub_eq_zero, mul_comm] using hv
-    apply hd ((minpoly K z).coeff 0 * (-1))
+    obtain ⟨a, ha⟩ := minpoly.natDegree_eq_one_iff.mp h1
+    apply hd a
     apply (algebraMap K L).injective
-    rw [map_pow, ← hz', hz]
+    rw [map_pow, ha, hz]
   have htwo : (minpoly K z).natDegree = 2 := by omega
   apply hodd
   rw [← htwo]
   exact minpoly.degree_dvd hint
 
 #print axioms rrOddDegree_square_exclusion
+
+
+/-- The actual real cubic field inside the complex numbers. -/
+noncomputable def rrCubicField : IntermediateField ℚ ℂ :=
+  ℚ⟮(rrRealRoot : ℂ)⟯
+
+theorem rrCubicField_root_mem : (rrRealRoot : ℂ) ∈ rrCubicField := by
+  exact IntermediateField.mem_adjoin_simple_self ℚ _
+
+theorem rrCubicField_integral : IsIntegral ℚ (rrRealRoot : ℂ) := by
+  refine ⟨Polynomial.X^3 - Polynomial.C (2 : ℚ), ?_, ?_⟩
+  · monicity <;> norm_num
+  · have h : (rrRealRoot : ℂ)^3 = 2 := by exact_mod_cast rrRealRoot_cube
+    simp [h]
+
+#print axioms rrCubicField_root_mem
+#print axioms rrCubicField_integral
 
 end Multicubes
