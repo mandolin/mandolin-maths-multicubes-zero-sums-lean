@@ -4,3 +4,9 @@ D5SeedAlgebra
 D5RayMove
 D5SeedTrdeg
 D5RayMoveOther
+D5NormLocalActual
+D5CubicNormMatrix
+D5LocalNormGroups
+D5LocalHensel
+D5ResidueCubic
+D5ActualCubicFactors

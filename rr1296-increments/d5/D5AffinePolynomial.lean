@@ -60,7 +60,7 @@ theorem degree_le_one_repr (p:MvPolynomial σ K) (hp:p.totalDegree≤1) :
       · intro j hj hji
         have hneq:Finsupp.single j (1:Nat)≠Finsupp.single i 1 :=
           fun H=>hji ((Finsupp.single_left_injective (one_ne_zero: (1:Nat)≠0)) H)
-        simp [hneq]
+        rw [coeff_X', if_neg hneq, mul_zero]
       · simp
     · have H:p.coeff d=0 := by
         by_contra hn
@@ -73,7 +73,7 @@ theorem degree_le_one_repr (p:MvPolynomial σ K) (hp:p.totalDegree≤1) :
       apply Finset.sum_eq_zero
       intro i hi
       have hn:Finsupp.single i (1:Nat)≠d := fun e=>h1 ⟨i,e.symm⟩
-      simp [hn]
+      rw [coeff_X', if_neg hn, mul_zero]
 
 noncomputable def affineLinear (p:MvPolynomial σ K): (σ→K)→ₗ[K] K where
   toFun x := ∑ i,p.coeff (Finsupp.single i 1)*x i

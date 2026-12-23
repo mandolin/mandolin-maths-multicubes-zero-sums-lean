@@ -16,6 +16,7 @@ theorem actual_chart_scale_rem (D F : K[X]) (hD : D.Monic) (hd : D.natDegree=4)
     rw [natDegree_comp,hs,mul_one,←hd]; exact hb
   have he : (F%ₘD).comp s + oldD D*(C 16*(F/ₘD).comp s)=F.comp s := by
     have H := congrArg (fun p : K[X]=>p.comp s) (modByMonic_add_div F D)
+    change (F%ₘD+D*(F/ₘD)).comp s = F.comp s at H
     rw [add_comp,mul_comp] at H
     have he : oldD D*C 16=D.comp s := by
       unfold oldD
