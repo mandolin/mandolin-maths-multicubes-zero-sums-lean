@@ -4518,4 +4518,58 @@ theorem rrEllipticFullEquiv :
 #print axioms rrSampleFullEquiv
 #print axioms rrEllipticFullEquiv
 
+
+/-- The original-order kernel as an actual submodule. -/
+def rrKernelSubmodule {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K) :
+    Submodule K (Fin (rrColumnCount (rrN b)) → K) where
+  carrier := {v | M.mulVec v = 0}
+  zero_mem' := by simp
+  add_mem' := by
+    intro x y hx hy
+    change M.mulVec x = 0 at hx
+    change M.mulVec y = 0 at hy
+    change M.mulVec (x+y) = 0
+    rw [Matrix.mulVec_add, hx, hy, add_zero]
+  smul_mem' := by
+    intro a x hx
+    change M.mulVec x = 0 at hx
+    change M.mulVec (a • x) = 0
+    rw [Matrix.mulVec_smul, hx, smul_zero]
+
+/-- Exact recovery from the six original free coordinates is linear. -/
+noncomputable def rrKernelRecoveryLinear {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K) :
+    rrKernelSubmodule b M →ₗ[K] (Fin 6 → K) where
+  toFun v := (rrChartLeading b M).det⁻¹ • (v.val ∘ rrFreeCols b)
+  map_add' x y := by
+    funext j
+    change (rrChartLeading b M).det⁻¹ * (x.val (rrFreeCols b j) + y.val (rrFreeCols b j)) = _
+    simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Function.comp_apply, mul_add]
+  map_smul' a x := by
+    funext j
+    change (rrChartLeading b M).det⁻¹ * (a * x.val (rrFreeCols b j)) = _
+    simp [Pi.smul_apply, smul_eq_mul, Function.comp_apply]
+    ring
+
+noncomputable def rrFullKernelLinearEquiv {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0) :
+    (Fin 6 → K) ≃ₗ[K] rrKernelSubmodule b M := by
+  let e := rrFullKernelEquiv b M h
+  have he : Function.Bijective (rrKernelRecoveryLinear b M) := by
+    change Function.Bijective (fun v : rrKernelSubmodule b M => e.symm ⟨v.val,v.property⟩)
+    exact e.symm.bijective
+  exact (LinearEquiv.ofBijective (rrKernelRecoveryLinear b M) he).symm
+
+theorem rrEllipticLinearEquiv :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧ rrActiveUnits X Y ∧
+      ∀ b : RRLabel, Nonempty ((Fin 6 → ℂ) ≃ₗ[ℂ]
+        rrKernelSubmodule b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)) := by
+  obtain ⟨X,Y,hE,hU,hD⟩ := rrEllipticWitness
+  exact ⟨X,Y,hE,hU,fun b => ⟨rrFullKernelLinearEquiv b _ (hD b)⟩⟩
+
+#print axioms rrFullKernelLinearEquiv
+#print axioms rrEllipticLinearEquiv
+
 end Multicubes
