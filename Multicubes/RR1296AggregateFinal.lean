@@ -4357,4 +4357,29 @@ theorem rrEllipticWitness :
 #print axioms rrQuadComplex4_injective
 #print axioms rrEllipticWitness
 
+
+/-- Exact determinant-scaled parametrization of a split kernel, over any field. -/
+noncomputable def rrSplitKernelEquiv {K : Type*} [Field K] {m k : Type*}
+    [Fintype m] [DecidableEq m] [Fintype k]
+    (A : Matrix m m K) (B : Matrix m k K) (h : A.det ≠ 0) :
+    (k → K) ≃ { p : (m → K) × (k → K) // A.mulVec p.1 + B.mulVec p.2 = 0 } where
+  toFun t := ⟨pivotBlock A B t, pivotBlock_kernel A B t⟩
+  invFun p := A.det⁻¹ • p.val.2
+  left_inv t := by
+    change A.det⁻¹ • (A.det • t) = t
+    simp [smul_smul, inv_mul_cancel₀ h]
+  right_inv p := by
+    apply Subtype.ext
+    obtain ⟨⟨x,y⟩,hp⟩ := p
+    change pivotBlock A B (A.det⁻¹ • y) = (x,y)
+    have hr := pivotBlock_scaled_recovery A B x y hp
+    have hs : pivotBlock A B (A.det⁻¹ • y) =
+        (A.det⁻¹ • (pivotBlock A B y).1, A.det⁻¹ • (pivotBlock A B y).2) := by
+      simp [pivotBlock, pivotVector_adjugate, Matrix.mulVec_smul, smul_smul, mul_comm,
+        smul_neg]
+    rw [hs,hr]
+    simp [smul_smul, inv_mul_cancel₀ h]
+
+#print axioms rrSplitKernelEquiv
+
 end Multicubes
