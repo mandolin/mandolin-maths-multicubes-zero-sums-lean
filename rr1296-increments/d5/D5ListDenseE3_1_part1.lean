@@ -1,0 +1,141 @@
+import D5ListDenseE3_1_part0
+import D5ListDenseE3_0_eval
+namespace D5ListDenseE3_1
+open D5InitialDegree D5InitialSeed D5Sparse D5ActualSparse D5ListDense
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option linter.unusedVariables false
+def row8 : List Int := [133622784000,0,-2301281280000,0,9908294400000,0,0,0,0,351378432000,0,-3025758720000,0,0,230998784000,-18784825344,-1392917990400,161758218240,11994571584000,-32474041344,0,279637578240,-24698566656,-1831429209600,-42697350656,-1505020787712,-322822195200,972324552960,-7526172672,-558074995200,-1982466952960,0,0,0,3242246789376,-38940217344,-2887465190400,335318538240,24864283584000,-67317433344,0,579677898240,-51199174656,-3796482009600,-88509958656,-2227818442752,0,19183992145920,0,0,-2929168693248,-180278784000,-13367894400000,-311654784000,3128130442752,-722797655040,322822195200,18211667592960,7526172672,558074995200,-946701740288,-86966784000,-6448694400000,-150342784000,-13177974272000,0,0,0,-13442104714752,-3242246789376]
+theorem verify8 : isZero (add (compile (-3) (2) (3) (E.mul u0 p0)) (scale (-1) (asSparse mo row8)))=true := by decide
+#print axioms verify8
+def row9 : List Int := [-157648011264,-37489029120,-66985491456,0,279037497600,-5724131328,-489260113920,41764958208,3654998208000,-422274622464,273531064320,11962326769664,0,-85211450880,-279037497600,0,-697956756480,-81053042688,0,-106569741312,0,777564408832,81053042688,5092499297280,0,1360443949056,161758218240,-474870075136,24698566656,2111066787840,2585936862976,0,3011554152960,459828698624,-2935031853056,0,-2999238036480,-348298610688,0,-457948173312,0,3341325560832,348298610688,21883329377280,0,0,0,-6484493578752,0,0,6484493578752,0,12941156712960,1975961562624,0,-2820147757056,-335318538240,-14512159823616,-51199174656,-4376159907840,10135999915776,0,-6242835432960,-953207130624,12168415322112,0,-26826517992960,-4096091994624,0,-12612327469056]
+theorem verify9 : isZero (add (compile (-3) (2) (3) (E.mul v0 q1)) (scale (-1) (asSparse mo row9)))=true := by decide
+#print axioms verify9
+def row10 : List Int := [1437696,0,-3354624,0,1956864,0,0,0,0,-1198080,0,1397760,0,0,249600,-16809984,-22880256,19611648,26693632,-2918400,0,3404800,7004160,9533440,1216000,-52002816,-14450688,44642304,-1843200,-2508800,19296000,0,0,0,36966400,-17694720,-24084480,20643840,28098560,-3072000,0,3584000,7372800,10035200,1280000,-91054080,0,106229760,0,0,37939200,-1474560,-2007040,-256000,70236160,-39051264,14450688,61587456,1843200,2508800,18643200,-1400832,-1906688,-243200,-7597824,0,0,0,-77824000,-36966400]
+theorem rowCopy10 : row10=D5ListDenseE3_0.row28 := by decide
+#print axioms rowCopy10
+def row11 : List Int := [-6303744,-12386304,-7458816,0,1254400,4423680,3870720,-7004160,-7024640,11329536,19611648,9674496,0,896000,-1254400,0,-31051776,-26615808,0,11089920,0,-17559040,26615808,49165312,0,19961856,19611648,-29957376,-7004160,-6128640,23828736,0,49165312,-17559040,-15803136,0,-34406400,-29491200,0,12288000,0,-19456000,29491200,54476800,0,0,0,-73932800,0,0,73932800,0,54476800,-19456000,0,-21012480,-20643840,-44544000,7372800,6451200,50995200,0,-51752960,18483200,33269760,0,-57344000,20480000,0,-17510400]
+theorem rowCopy11 : row11=D5ListDenseE3_0.row29 := by decide
+#print axioms rowCopy11
+def row12 : List Int := [120884576256,0,2162490753024,0,9671139201024,0,0,0,0,317881663488,0,2843274878976,0,0,208977760256,-18784825344,-1502844005376,-168019826688,-13442104714752,-32474041344,0,-290462258688,-24698566656,-1975961562624,-42697350656,-1395094772736,-348298610688,-26391359506176,-7526172672,-602117042688,-1837934599936,0,0,0,3005091590400,37489029120,2999238036480,335318538240,26826517992960,64808709120,0,579677898240,49291130880,3943442603520,85211450880,-694961233920,0,-6216042147840,0,0,-913745326080,-484580413440,-38767928693760,-837712573440,-3011554152960,700133538816,348298610688,20175317358336,7526172672,602117042688,924189273856,242811260928,19425650291712,419757052928,-11214324506624,0,0,0,11994571584000,-3005091590400]
+theorem verify12 : isZero (add (compile (3) (-2) (3) (E.mul u0 p0)) (scale (-1) (asSparse mo row12)))=true := by decide
+#print axioms verify12
+def row13 : List Int := [-170386219008,38940217344,65140651008,0,301058521344,-5724131328,-390630739968,-58725347328,-4096091994624,-455771390976,399497785344,13925976535040,0,88509958656,-301058521344,0,724974437376,-81053042688,0,-106569741312,0,-1093326605312,81053042688,7437700709376,0,1470369964032,-168019826688,-1044969912064,24698566656,1685499303936,2730469216000,0,-3128130442752,459828698624,-3172187052032,0,2887465190400,-322822195200,0,-424451404800,0,-4354557004800,322822195200,29623253990400,0,0,0,-6010183180800,0,0,6010183180800,0,-12458877580800,1831429209600,0,2934429327360,-335318538240,-12548510058240,49291130880,3363764705280,15912274763520,0,-6242835432960,917683883520,-12661519134720,0,-24864283584000,3654998208000,0,-12634348492800]
+theorem verify13 : isZero (add (compile (3) (-2) (3) (E.mul v0 q1)) (scale (-1) (asSparse mo row13)))=true := by decide
+#print axioms verify13
+def row14 : List Int := [442368,0,147456,0,12288,0,0,0,0,737280,0,122880,0,0,307200,110592,3072,18432,512,76800,0,12800,92160,2560,64000,-181248,-18432,24832,-460800,-12800,-34560,0,0,0,12544,774144,21504,129024,3584,537600,0,89600,645120,17920,448000,172032,0,28672,0,0,143360,-774144,-21504,-537600,3584,353280,18432,3840,460800,12800,177920,-110592,-3072,-76800,-614400,0,0,0,-175616,-12544]
+theorem verify14 : isZero (add (compile (-1) (2) (-1) (E.mul u0 p0)) (scale (-1) (asSparse mo row14)))=true := by decide
+#print axioms verify14
+def row15 : List Int := [221184,110592,-254976,0,6400,-552960,61440,-552960,-2560,316416,110592,-159744,0,64000,-6400,0,3072,-18432,0,-15360,0,-15360,18432,3072,0,73728,18432,12544,-92160,10240,-2304,0,512,-2560,6144,0,150528,-903168,0,-752640,0,-752640,903168,150528,0,0,0,-25088,0,0,25088,0,25088,-125440,0,-516096,-129024,-704256,645120,-71680,632576,0,-3584,17920,-86016,0,-175616,878080,0,301056]
+theorem verify15 : isZero (add (compile (-1) (2) (-1) (E.mul v0 q1)) (scale (-1) (asSparse mo row15)))=true := by decide
+#print axioms verify15
+def row16 : List Int := [20944811520,0,1230507676800,0,18073081503000,0,0,0,0,-497439273600,0,-14612278662000,0,0,2953545687000,396389376,342040676400,11643937920,10047444869250,55897095600,0,1641977183250,-4707123840,-4061733032250,-663778010250,330468961968,-46378396800,-10301426723295,-7579267200,-6540078611250,-4459035601035,0,0,0,1218703394601,1551965184,1339176207600,45588977280,39338301098250,218851340400,0,6428758124250,-18429586560,-15902717465250,-2598859667250,414908192160,0,12187928144700,0,0,-4927034781900,-33367251456,-28792288463400,-4705303818600,622541127978,84439230192,46378396800,22489354867995,7579267200,6540078611250,-467999180865,-8522371584,-7353874542600,-1201787555400,-18602265256560,0,0,0,-9543067259418,-1218703394601]
+theorem verify16 : isZero (add (compile (-3) (-1) (2) (E.mul u0 p0)) (scale (-1) (asSparse mo row16)))=true := by decide
+#print axioms verify16
+def row17 : List Int := [-19399564800,1578839040,222614100144,0,3270039305625,638254080,773384436000,11169446400,16178089196250,550770335856,27629683200,19475344350000,0,-2643861566250,-3270039305625,0,85874042160,-2923371648,0,34715038320,0,607513170600,2923371648,1502795737800,0,-286143580800,11643937920,1562475177729,4707123840,5703710215500,4141235037771,0,633321060930,256023407610,-1055154454200,0,1316381718960,-44812994688,0,532154311920,0,9312700458600,44812994688,23036680081800,0,0,0,-2437406789202,0,0,2437406789202,0,9708315177330,3924638050410,0,1120324867200,-45588977280,-25110525386331,-18429586560,-22331475589500,2779049796831,0,-2479612967370,-1002396731490,8262395895600,0,-38010522134970,-15365955756690,0,-16174690270200]
+theorem verify17 : isZero (add (compile (-3) (-1) (2) (E.mul v0 q1)) (scale (-1) (asSparse mo row17)))=true := by decide
+#print axioms verify17
+def row18 : List Int := [7838208,0,-16765056,0,8964648,0,0,0,0,5007744,0,-5355504,0,0,799848,9704448,11099088,-10378368,-11869858,990288,0,-1059058,3100032,3545542,316342,-23727024,-61471872,-38518403,-5484672,-6272882,725397,0,0,0,284089,-30606336,-35004816,32731776,37435706,-3123216,0,3340106,-9777024,-11182094,-997694,2149056,0,-2298296,0,0,686504,-22954752,-26253612,-2342412,-180154,25876080,61471872,36220107,5484672,6272882,-38893,7278336,8324316,742716,-2797200,0,0,0,1791946,-284089]
+theorem verify18 : isZero (add (compile (-1) (-3) (-2) (E.mul u0 p0)) (scale (-1) (asSparse mo row18)))=true := by decide
+#print axioms verify18
+def row19 : List Int := [-27993600,-57480192,-32739408,0,3136441,-17169408,-25502400,12877056,21000518,7237008,43110144,34873200,0,-1873718,-3136441,0,-1873872,-1752192,0,-559728,0,419796,1752192,1405404,0,-10108800,-10378368,-1087619,-3100032,-4604600,-3516981,0,-338338,-101062,-912600,0,-18638928,-17428608,0,-5567472,0,4175604,17428608,13979196,0,0,0,-568178,0,0,568178,0,-3365362,-1005238,0,-31881600,-32731776,-6165867,-9777024,-14522200,-8356333,0,-1067066,-318734,-5756400,0,-10613834,-3170366,0,-9077400]
+theorem verify19 : isZero (add (compile (-1) (-3) (-2) (E.mul v0 q1)) (scale (-1) (asSparse mo row19)))=true := by decide
+#print axioms verify19
+def row20 : List Int := [25323798528,0,-1527869177856,0,23045360099328,0,0,0,0,-728762646528,0,21984339836928,0,0,5243042373632,289640448,263580853248,-8737486848,-7951355739648,59967194112,0,-1809010355712,-4167604224,-3792635610624,-862861293056,281318593536,-48911910912,-30742853730048,-11127932928,-10126728073728,-5200212973312,0,0,0,758069731584,-1675137024,-1524421223424,50533300224,45986706906624,-346820576256,0,10462420717056,24103360512,21934727603712,4990362736128,232699281408,0,-7019761655808,0,0,-3348284104704,-61235564544,-55726064722944,-12678218843136,-262148891136,-48619312128,48911910912,23723092074240,11127932928,10126728073728,1851928868608,10587967488,9635344524288,2192134095872,-25333959311360,0,0,0,8768600400384,-758069731584]
+theorem verify20 : isZero (add (compile (3) (2) (1) (E.mul u0 p0)) (scale (-1) (asSparse mo row20)))=true := by decide
+#print axioms verify20
+def row21 : List Int := [-18891988992,-1621389312,-335719517184,0,5063364036864,773369856,368095408128,-34457923584,-21230939552256,703814925312,72241901568,21103634493440,0,4830244145664,-5063364036864,0,-47085345792,-1560840192,0,22458756096,0,-1000662354944,1560840192,2097913740288,0,-203613659136,-8737486848,-1831673851648,4167604224,1983625254912,3815299106560,0,-253737696768,121027741184,-548625692672,0,-1574954523648,-52208437248,0,751221402624,0,-33471086939136,52208437248,70172973775872,0,0,0,-1516139463168,0,0,1516139463168,0,-8487254932992,4048248669696,0,-1177600647168,-50533300224,-35819043524352,24103360512,11472306886656,47291350411008,0,-1467493277184,699964564992,-6345959043072,0,-49086082653696,23413067048448,0,-18350943418368]
+theorem verify21 : isZero (add (compile (3) (2) (1) (E.mul v0 q1)) (scale (-1) (asSparse mo row21)))=true := by decide
+#print axioms verify21
+def row22 : List Int := [-17280,0,-14400,0,-3000,0,0,0,0,-2880,0,-1200,0,0,-120,-44928,-7800,-18720,-3250,-312,0,-130,-3744,-650,-26,-36024,-7200,-6995,-288,-50,-1275,0,0,0,8281,-24192,-4200,-10080,-1750,-168,0,-70,-2016,-350,-14,-43680,0,-18200,0,0,-3640,12096,2100,84,30758,-7656,7200,-11205,288,50,-2365,22464,3900,156,26160,0,0,0,-8918,-8281]
+theorem rowCopy22 : row22=D5ListDenseE3_0.row56 := by decide
+#print axioms rowCopy22
+def row23 : List Int := [-3456,17280,-20616,0,25,-3456,-480,-1728,-250,20136,8640,624,0,10,-25,0,20280,-48672,0,-4056,0,-2028,48672,10140,0,7488,-18720,-28691,3744,520,29211,0,-21970,4394,-4056,0,5880,-14112,0,-1176,0,-588,14112,2940,0,0,0,-16562,0,0,16562,0,-6370,1274,0,-4032,10080,-2331,-2016,-280,2051,0,11830,-2366,4368,0,3430,-686,0,-1176]
+theorem rowCopy23 : row23=D5ListDenseE3_0.row57 := by decide
+#print axioms rowCopy23
+variable {K:Type*} [Field K]
+theorem rowEval8 (P:Five (K:=K)) : lev (coeff P) mo row8=D5InitialDegree.eval P (-3:Int) (2:Int) (3:Int) (E.mul u0 p0) := by
+  exact row_lev_eq P (-3) (2) (3) (E.mul u0 p0) mo row8 verify8
+theorem zeroRow8 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row8=0 := by
+  rw [row_lev_eq P (-3) (2) (3) (E.mul u0 p0) mo row8 verify8]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval9 (P:Five (K:=K)) : lev (coeff P) mo row9=D5InitialDegree.eval P (-3:Int) (2:Int) (3:Int) (E.mul v0 q1) := by
+  exact row_lev_eq P (-3) (2) (3) (E.mul v0 q1) mo row9 verify9
+theorem zeroRow9 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row9=0 := by
+  rw [row_lev_eq P (-3) (2) (3) (E.mul v0 q1) mo row9 verify9]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval10 (P:Five (K:=K)) : lev (coeff P) mo row10=D5InitialDegree.eval P (-2:Int) (1:Int) (2:Int) (E.mul u0 p0) := by
+  rw [rowCopy10]
+  exact D5ListDenseE3_0.rowEval28 P
+theorem zeroRow10 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row10=0 := by
+  rw [rowCopy10]
+  exact D5ListDenseE3_0.zeroRow28 P hbad hC
+theorem rowEval11 (P:Five (K:=K)) : lev (coeff P) mo row11=D5InitialDegree.eval P (-2:Int) (1:Int) (2:Int) (E.mul v0 q1) := by
+  rw [rowCopy11]
+  exact D5ListDenseE3_0.rowEval29 P
+theorem zeroRow11 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row11=0 := by
+  rw [rowCopy11]
+  exact D5ListDenseE3_0.zeroRow29 P hbad hC
+theorem rowEval12 (P:Five (K:=K)) : lev (coeff P) mo row12=D5InitialDegree.eval P (3:Int) (-2:Int) (3:Int) (E.mul u0 p0) := by
+  exact row_lev_eq P (3) (-2) (3) (E.mul u0 p0) mo row12 verify12
+theorem zeroRow12 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row12=0 := by
+  rw [row_lev_eq P (3) (-2) (3) (E.mul u0 p0) mo row12 verify12]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval13 (P:Five (K:=K)) : lev (coeff P) mo row13=D5InitialDegree.eval P (3:Int) (-2:Int) (3:Int) (E.mul v0 q1) := by
+  exact row_lev_eq P (3) (-2) (3) (E.mul v0 q1) mo row13 verify13
+theorem zeroRow13 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row13=0 := by
+  rw [row_lev_eq P (3) (-2) (3) (E.mul v0 q1) mo row13 verify13]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval14 (P:Five (K:=K)) : lev (coeff P) mo row14=D5InitialDegree.eval P (-1:Int) (2:Int) (-1:Int) (E.mul u0 p0) := by
+  exact row_lev_eq P (-1) (2) (-1) (E.mul u0 p0) mo row14 verify14
+theorem zeroRow14 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row14=0 := by
+  rw [row_lev_eq P (-1) (2) (-1) (E.mul u0 p0) mo row14 verify14]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval15 (P:Five (K:=K)) : lev (coeff P) mo row15=D5InitialDegree.eval P (-1:Int) (2:Int) (-1:Int) (E.mul v0 q1) := by
+  exact row_lev_eq P (-1) (2) (-1) (E.mul v0 q1) mo row15 verify15
+theorem zeroRow15 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row15=0 := by
+  rw [row_lev_eq P (-1) (2) (-1) (E.mul v0 q1) mo row15 verify15]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval16 (P:Five (K:=K)) : lev (coeff P) mo row16=D5InitialDegree.eval P (-3:Int) (-1:Int) (2:Int) (E.mul u0 p0) := by
+  exact row_lev_eq P (-3) (-1) (2) (E.mul u0 p0) mo row16 verify16
+theorem zeroRow16 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row16=0 := by
+  rw [row_lev_eq P (-3) (-1) (2) (E.mul u0 p0) mo row16 verify16]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval17 (P:Five (K:=K)) : lev (coeff P) mo row17=D5InitialDegree.eval P (-3:Int) (-1:Int) (2:Int) (E.mul v0 q1) := by
+  exact row_lev_eq P (-3) (-1) (2) (E.mul v0 q1) mo row17 verify17
+theorem zeroRow17 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row17=0 := by
+  rw [row_lev_eq P (-3) (-1) (2) (E.mul v0 q1) mo row17 verify17]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval18 (P:Five (K:=K)) : lev (coeff P) mo row18=D5InitialDegree.eval P (-1:Int) (-3:Int) (-2:Int) (E.mul u0 p0) := by
+  exact row_lev_eq P (-1) (-3) (-2) (E.mul u0 p0) mo row18 verify18
+theorem zeroRow18 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row18=0 := by
+  rw [row_lev_eq P (-1) (-3) (-2) (E.mul u0 p0) mo row18 verify18]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval19 (P:Five (K:=K)) : lev (coeff P) mo row19=D5InitialDegree.eval P (-1:Int) (-3:Int) (-2:Int) (E.mul v0 q1) := by
+  exact row_lev_eq P (-1) (-3) (-2) (E.mul v0 q1) mo row19 verify19
+theorem zeroRow19 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row19=0 := by
+  rw [row_lev_eq P (-1) (-3) (-2) (E.mul v0 q1) mo row19 verify19]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval20 (P:Five (K:=K)) : lev (coeff P) mo row20=D5InitialDegree.eval P (3:Int) (2:Int) (1:Int) (E.mul u0 p0) := by
+  exact row_lev_eq P (3) (2) (1) (E.mul u0 p0) mo row20 verify20
+theorem zeroRow20 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row20=0 := by
+  rw [row_lev_eq P (3) (2) (1) (E.mul u0 p0) mo row20 verify20]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval21 (P:Five (K:=K)) : lev (coeff P) mo row21=D5InitialDegree.eval P (3:Int) (2:Int) (1:Int) (E.mul v0 q1) := by
+  exact row_lev_eq P (3) (2) (1) (E.mul v0 q1) mo row21 verify21
+theorem zeroRow21 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row21=0 := by
+  rw [row_lev_eq P (3) (2) (1) (E.mul v0 q1) mo row21 verify21]
+  exact hbad _ _ _ _ (by simp [bad3])
+theorem rowEval22 (P:Five (K:=K)) : lev (coeff P) mo row22=D5InitialDegree.eval P (-1:Int) (-1:Int) (1:Int) (E.mul u0 p0) := by
+  rw [rowCopy22]
+  exact D5ListDenseE3_0.rowEval56 P
+theorem zeroRow22 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row22=0 := by
+  rw [rowCopy22]
+  exact D5ListDenseE3_0.zeroRow56 P hbad hC
+theorem rowEval23 (P:Five (K:=K)) : lev (coeff P) mo row23=D5InitialDegree.eval P (-1:Int) (-1:Int) (1:Int) (E.mul v0 q1) := by
+  rw [rowCopy23]
+  exact D5ListDenseE3_0.rowEval57 P
+theorem zeroRow23 (P:Five (K:=K)) (hbad:∀c r w:K,∀e∈bad3,D5InitialDegree.eval P c r w e=0) (hC:P.x1^3+P.x2^3+P.x3^3+P.x4^3+P.x5^3=0) : lev (coeff P) mo row23=0 := by
+  rw [rowCopy23]
+  exact D5ListDenseE3_0.zeroRow57 P hbad hC
+end D5ListDenseE3_1

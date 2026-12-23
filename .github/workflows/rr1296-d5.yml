@@ -1,0 +1,35 @@
+name: RR1296 D5 isolated Lean 4.30
+on:
+  push:
+    paths:
+      - 'rr1296-increments/d5/**'
+      - '.github/workflows/rr1296-d5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Mathlib cache
+        run: lake exe cache get
+      - name: Compile independent D5 modules and audit
+        shell: bash
+        run: lake env bash rr1296-increments/d5/verify.sh
+      - name: Save audit logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rr1296-d5-audit
+          path: rr1296-increments/d5/logs/
