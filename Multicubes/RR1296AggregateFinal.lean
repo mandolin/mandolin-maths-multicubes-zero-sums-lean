@@ -3523,4 +3523,84 @@ theorem rrQuadY_sample (j : Fin 4) :
 
 #print axioms rrQuadY_sample
 
+
+noncomputable def rrQuadComplexRoot (j : Fin 4) : ℂ :=
+  (Real.sqrt (rrLiftRadicand j : ℝ) : ℂ)
+
+theorem rrQuadComplexRoot_sq (j : Fin 4) :
+    rrQuadComplexRoot j ^ 2 = (rrLiftRadicand j : ℂ) := by
+  unfold rrQuadComplexRoot
+  exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ (rrLiftRadicand j : ℝ) by positivity)
+
+noncomputable def rrQuadComplex1 : RRQuad1 →+* ℂ :=
+  rrQuadraticAdjoinMap rrComplexEmbedding
+    (rrLiftRadicand 0 : RRQuad0) (rrQuadComplexRoot 0) (by
+      rw [map_natCast]
+      exact rrQuadComplexRoot_sq 0)
+theorem rrQuadComplex1_root :
+    rrQuadComplex1 (AdjoinRoot.root rrQuadPoly1) = rrQuadComplexRoot 0 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadComplex1_of (a : RRQuad0) :
+    rrQuadComplex1 (rrQuadOf1 a) = rrComplexEmbedding a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadComplex2 : RRQuad2 →+* ℂ :=
+  rrQuadraticAdjoinMap rrQuadComplex1
+    (rrLiftRadicand 1 : RRQuad1) (rrQuadComplexRoot 1) (by
+      rw [map_natCast]
+      exact rrQuadComplexRoot_sq 1)
+theorem rrQuadComplex2_root :
+    rrQuadComplex2 (AdjoinRoot.root rrQuadPoly2) = rrQuadComplexRoot 1 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadComplex2_of (a : RRQuad1) :
+    rrQuadComplex2 (rrQuadOf2 a) = rrQuadComplex1 a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadComplex3 : RRQuad3 →+* ℂ :=
+  rrQuadraticAdjoinMap rrQuadComplex2
+    (rrLiftRadicand 2 : RRQuad2) (rrQuadComplexRoot 2) (by
+      rw [map_natCast]
+      exact rrQuadComplexRoot_sq 2)
+theorem rrQuadComplex3_root :
+    rrQuadComplex3 (AdjoinRoot.root rrQuadPoly3) = rrQuadComplexRoot 2 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadComplex3_of (a : RRQuad2) :
+    rrQuadComplex3 (rrQuadOf3 a) = rrQuadComplex2 a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadComplex4 : RRQuad4 →+* ℂ :=
+  rrQuadraticAdjoinMap rrQuadComplex3
+    (rrLiftRadicand 3 : RRQuad3) (rrQuadComplexRoot 3) (by
+      rw [map_natCast]
+      exact rrQuadComplexRoot_sq 3)
+theorem rrQuadComplex4_root :
+    rrQuadComplex4 (AdjoinRoot.root rrQuadPoly4) = rrQuadComplexRoot 3 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadComplex4_of (a : RRQuad3) :
+    rrQuadComplex4 (rrQuadOf4 a) = rrQuadComplex3 a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+theorem rrQuadY_complex (j : Fin 4) :
+    rrQuadComplex4 (rrQuadY j) = rrQuadComplexRoot j := by
+  fin_cases j <;> simp [rrQuadY, rrQuadComplex4_of, rrQuadComplex3_of,
+    rrQuadComplex2_of, rrQuadComplex1_root, rrQuadComplex2_root,
+    rrQuadComplex3_root, rrQuadComplex4_root]
+
+theorem rrQuadY_sq (j : Fin 4) :
+    rrQuadY j ^ 2 = (rrLiftRadicand j : RRQuad4) := by
+  have h1 := rrQuadraticAdjoin_root_sq (rrLiftRadicand 0 : RRQuad0)
+  have h2 := rrQuadraticAdjoin_root_sq (rrLiftRadicand 1 : RRQuad1)
+  have h3 := rrQuadraticAdjoin_root_sq (rrLiftRadicand 2 : RRQuad2)
+  have h4 := rrQuadraticAdjoin_root_sq (rrLiftRadicand 3 : RRQuad3)
+  fin_cases j
+  · simpa [rrQuadY, rrQuadOf2, rrQuadOf3, rrQuadOf4, rrQuadPoly1, ← map_pow] using
+      congrArg (fun a => rrQuadOf4 (rrQuadOf3 (rrQuadOf2 a))) h1
+  · simpa [rrQuadY, rrQuadOf3, rrQuadOf4, rrQuadPoly2, ← map_pow] using
+      congrArg (fun a => rrQuadOf4 (rrQuadOf3 a)) h2
+  · simpa [rrQuadY, rrQuadOf4, rrQuadPoly3, ← map_pow] using congrArg rrQuadOf4 h3
+  · simpa [rrQuadY, rrQuadPoly4] using h4
+
+#print axioms rrQuadY_complex
+#print axioms rrQuadY_sq
+
 end Multicubes
