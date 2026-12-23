@@ -3752,4 +3752,70 @@ theorem rrCubicField_square_exclusion (d : ℚ) (hd : ∀ a : ℚ, d ≠ a^2)
 #print axioms rrCubicField_finrank
 #print axioms rrCubicField_square_exclusion
 
+
+/-- Concrete successive simple extensions inside C. -/
+noncomputable def rrFieldI : IntermediateField rrCubicField ℂ :=
+  IntermediateField.adjoin rrCubicField ({Complex.I} : Set ℂ)
+theorem rrFieldI_mem : Complex.I ∈ rrFieldI :=
+  IntermediateField.mem_adjoin_simple_self rrCubicField Complex.I
+
+noncomputable def rrFieldQ1 : IntermediateField rrFieldI ℂ :=
+  IntermediateField.adjoin rrFieldI ({rrQuadComplexRoot 0} : Set ℂ)
+theorem rrFieldQ1_mem : rrQuadComplexRoot 0 ∈ rrFieldQ1 :=
+  IntermediateField.mem_adjoin_simple_self rrFieldI (rrQuadComplexRoot 0)
+
+noncomputable def rrFieldQ2 : IntermediateField rrFieldQ1 ℂ :=
+  IntermediateField.adjoin rrFieldQ1 ({rrQuadComplexRoot 1} : Set ℂ)
+theorem rrFieldQ2_mem : rrQuadComplexRoot 1 ∈ rrFieldQ2 :=
+  IntermediateField.mem_adjoin_simple_self rrFieldQ1 (rrQuadComplexRoot 1)
+
+noncomputable def rrFieldQ3 : IntermediateField rrFieldQ2 ℂ :=
+  IntermediateField.adjoin rrFieldQ2 ({rrQuadComplexRoot 2} : Set ℂ)
+theorem rrFieldQ3_mem : rrQuadComplexRoot 2 ∈ rrFieldQ3 :=
+  IntermediateField.mem_adjoin_simple_self rrFieldQ2 (rrQuadComplexRoot 2)
+
+noncomputable def rrFieldQ4 : IntermediateField rrFieldQ3 ℂ :=
+  IntermediateField.adjoin rrFieldQ3 ({rrQuadComplexRoot 3} : Set ℂ)
+theorem rrFieldQ4_mem : rrQuadComplexRoot 3 ∈ rrFieldQ4 :=
+  IntermediateField.mem_adjoin_simple_self rrFieldQ3 (rrQuadComplexRoot 3)
+
+/-- The simple extension by a root of a quadratic has a two-term
+normal form whenever the root is not in the base field. -/
+theorem rrSimpleQuadratic_span {K L : Type*} [Field K] [Field L] [Algebra K L]
+    (r : L) (d : K) (hr : r^2 = algebraMap K L d)
+    (hind : ∀ a : K, r ≠ algebraMap K L a)
+    (z : IntermediateField.adjoin K ({r} : Set L)) :
+    ∃ a b : K, z = algebraMap K _ a +
+      algebraMap K _ b * IntermediateField.AdjoinSimple.gen K r := by
+  let p : Polynomial K := Polynomial.X^2 - Polynomial.C d
+  have hm : p.Monic := by dsimp [p]; monicity <;> norm_num
+  have hd : p.natDegree = 2 := by dsimp [p]; compute_degree <;> simp
+  have hz : Polynomial.aeval r p = 0 := by simp [p, hr]
+  have hi : IsIntegral K r := ⟨p,hm,hz⟩
+  have hle : (minpoly K r).natDegree ≤ 2 := by
+    rw [← hd]
+    exact Polynomial.natDegree_le_of_dvd (minpoly.dvd K r hz) hm.ne_zero
+  have hpos := minpoly.natDegree_pos hi
+  have hn : (minpoly K r).natDegree ≠ 1 := by
+    intro h
+    obtain ⟨a,ha⟩ := minpoly.natDegree_eq_one_iff.mp h
+    exact hind a ha.symm
+  have htwo : (minpoly K r).natDegree = 2 := by omega
+  let B := IntermediateField.adjoin.powerBasis hi
+  have hdim : B.dim = 2 := htwo
+  let e : Fin 2 ≃ Fin B.dim := finCongr hdim.symm
+  have h := B.basis.sum_repr z
+  rw [← e.sum_comp, Fin.sum_univ_two] at h
+  refine ⟨B.basis.repr z (e 0), B.basis.repr z (e 1), ?_⟩
+  rw [← h]
+  simp only [B.basis_eq_pow, Algebra.smul_def]
+  have h0 : (e 0).val = 0 := rfl
+  have h1 : (e 1).val = 1 := rfl
+  rw [h0,h1,pow_zero,pow_one,mul_one]
+  rfl
+
+#print axioms rrFieldI_mem
+#print axioms rrFieldQ4_mem
+#print axioms rrSimpleQuadratic_span
+
 end Multicubes
