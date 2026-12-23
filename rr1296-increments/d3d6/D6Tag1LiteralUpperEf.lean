@@ -23,8 +23,18 @@ theorem actualCubeHi_poly (φ : A→+*K) (d : Fin 364→A) (hd : ∀i,φ (d i)�
     (Y W : Fin 9→PT) (q : PT) :
     pol φ d (actualCubeHi d Y W q)=
       GammaActualUpperCRT.cubeHigh (pol φ d Y) (pol φ d W) (C (value φ d q)) := by
-  simp only [actualCubeHi,pol_mul φ d hd,pol_add φ d hd,pol_scaleRight,value_const,value_mul,map_ofNat,map_mul,C_ofNat,
-    GammaActualUpperCRT.cubeHigh]
+  unfold actualCubeHi
+  let a := scaleRight (mt d Y Y) (pConst 3)
+  let b := scaleRight (mt d Y W) (pMul (pConst 3) q)
+  let c := scaleRight (mt d W W) (pMul q q)
+  change pol φ d (mt d W (addT d (addT d a b) c)) = _
+  rw [pol_mul φ d hd W (addT d (addT d a b) c), pol_add φ d hd (addT d a b) c, pol_add φ d hd a b]
+  dsimp only [a,b,c]
+  rw [pol_scaleRight φ d (mt d Y Y) (pConst 3),
+    pol_scaleRight φ d (mt d Y W) (pMul (pConst 3) q),
+    pol_scaleRight φ d (mt d W W) (pMul q q),
+    pol_mul φ d hd Y Y, pol_mul φ d hd Y W, pol_mul φ d hd W W]
+  simp only [value_const,value_mul,map_ofNat,map_mul,C_ofNat,GammaActualUpperCRT.cubeHigh]
   ring
 def actualEfBank (d : Fin 364→A) (D : Fin 10→PT) (Y W E : Fin 9→PT) (q : PT) (k : Fin 9) : PT :=
   pMonicRem d (bankTape D) 9 (bankTape (addT d E (actualCubeHi d Y W q))) 16 k.val
