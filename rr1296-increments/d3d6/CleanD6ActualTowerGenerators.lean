@@ -14,7 +14,7 @@ theorem real_cubic_root : (root (cubicMod (K:=A)))^3=(2:CubicTowerBase A) := by
   unfold cubicMod at h ⊢
   rw [Polynomial.eval₂_sub,Polynomial.eval₂_pow,Polynomial.eval₂_X,Polynomial.eval₂_C,sub_eq_zero] at h
   have h2 : of ((X:A[X])^3-C 2) (2:A) = (2:AdjoinRoot ((X:A[X])^3-C 2)) := by
-    simpa only [one_add_one_eq_two,map_one] using (map_add (of ((X:A[X])^3-C 2)) (1:A) 1)
+    exact map_ofNat (of ((X:A[X])^3-C 2)) 2
   exact h.trans h2
 #print axioms genX_square
 #print axioms real_cubic_root
