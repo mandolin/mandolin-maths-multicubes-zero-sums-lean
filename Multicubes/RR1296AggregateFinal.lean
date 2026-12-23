@@ -4635,8 +4635,11 @@ theorem rrEllipticOrderedKernelBasis :
               v.val (rrFreeCols b i) := by
   obtain ⟨X,Y,hE,hU,hD⟩ := rrEllipticWitness
   refine ⟨X,Y,hE,hU,fun b => ?_⟩
-  exact ⟨rrFullKernelBasis b _ (hD b), rrFullKernelFinrank b _ (hD b),
-    rrFullKernelBasisRecovery b _ (hD b)⟩
+  let M := rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b
+  have hM : (rrChartLeading b M).det ≠ 0 := hD b
+  refine ⟨rrFullKernelBasis b M hM, rrFullKernelFinrank b M hM, ?_⟩
+  intro v i
+  exact rrFullKernelBasisRecovery b M hM v i
 
 #print axioms rrFullKernelBasis
 #print axioms rrFullKernelFinrank
