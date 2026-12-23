@@ -4233,4 +4233,116 @@ theorem rrClass4_16 (z : rrFieldQ3) : ((35232712592691 : ℚ) : rrFieldQ3) ≠ z
 
 #print axioms rrClass4_16
 
+
+theorem rrBase_image_mem (a : RRQuad0) : rrComplexEmbedding a ∈ rrFieldI.toSubfield := by
+  have hu : (rrRealRoot : ℂ) ∈ rrFieldI.toSubfield :=
+    rrFieldI.algebraMap_mem ⟨_, rrCubicField_root_mem⟩
+  have hi : Complex.I ∈ rrFieldI.toSubfield := rrFieldI_mem
+  obtain ⟨A,B,C,D,E,F,rfl⟩ := rrSix_surjective a
+  unfold rrComplexEmbedding
+  rw [rrTargetMap_six_explicit]
+  exact rrFieldI.toSubfield.add_mem
+    (rrFieldI.toSubfield.add_mem
+      (rrFieldI.toSubfield.add_mem
+        (rrFieldI.toSubfield.add_mem
+          (rrFieldI.toSubfield.add_mem (rrFieldI.toSubfield.intCast_mem A)
+            (rrFieldI.toSubfield.mul_mem (rrFieldI.toSubfield.intCast_mem B) hu))
+          (rrFieldI.toSubfield.mul_mem (rrFieldI.toSubfield.intCast_mem C)
+            (rrFieldI.toSubfield.pow_mem hu 2)))
+        (rrFieldI.toSubfield.mul_mem (rrFieldI.toSubfield.intCast_mem D) hi))
+      (rrFieldI.toSubfield.mul_mem
+        (rrFieldI.toSubfield.mul_mem (rrFieldI.toSubfield.intCast_mem E) hu) hi))
+    (rrFieldI.toSubfield.mul_mem
+      (rrFieldI.toSubfield.mul_mem (rrFieldI.toSubfield.intCast_mem F)
+        (rrFieldI.toSubfield.pow_mem hu 2)) hi)
+
+theorem rrQuadImage1 (z : RRQuad1) : rrQuadComplex1 z ∈ rrFieldQ1.toSubfield := by
+  letI : Nontrivial RRQuad0 := rrComplexEmbedding.domain_nontrivial
+  obtain ⟨a,b,h⟩ := rrQuadraticAdjoin_span (rrLiftRadicand 0 : RRQuad0) z
+  change z = rrQuadOf1 a + rrQuadOf1 b * AdjoinRoot.root rrQuadPoly1 at h
+  rw [h, map_add, map_mul, rrQuadComplex1_of, rrQuadComplex1_of, rrQuadComplex1_root]
+  have ha : rrComplexEmbedding a ∈ rrFieldQ1.toSubfield :=
+    rrFieldQ1.algebraMap_mem (⟨_, rrBase_image_mem a⟩ : rrFieldI)
+  have hb : rrComplexEmbedding b ∈ rrFieldQ1.toSubfield :=
+    rrFieldQ1.algebraMap_mem (⟨_, rrBase_image_mem b⟩ : rrFieldI)
+  exact rrFieldQ1.toSubfield.add_mem ha
+    (rrFieldQ1.toSubfield.mul_mem hb rrFieldQ1_mem)
+
+theorem rrQuadImage2 (z : RRQuad2) : rrQuadComplex2 z ∈ rrFieldQ2.toSubfield := by
+  letI : Nontrivial RRQuad1 := rrQuadComplex1.domain_nontrivial
+  obtain ⟨a,b,h⟩ := rrQuadraticAdjoin_span (rrLiftRadicand 1 : RRQuad1) z
+  change z = rrQuadOf2 a + rrQuadOf2 b * AdjoinRoot.root rrQuadPoly2 at h
+  rw [h, map_add, map_mul, rrQuadComplex2_of, rrQuadComplex2_of, rrQuadComplex2_root]
+  have ha : rrQuadComplex1 a ∈ rrFieldQ2.toSubfield :=
+    rrFieldQ2.algebraMap_mem (⟨_, rrQuadImage1 a⟩ : rrFieldQ1)
+  have hb : rrQuadComplex1 b ∈ rrFieldQ2.toSubfield :=
+    rrFieldQ2.algebraMap_mem (⟨_, rrQuadImage1 b⟩ : rrFieldQ1)
+  exact rrFieldQ2.toSubfield.add_mem ha
+    (rrFieldQ2.toSubfield.mul_mem hb rrFieldQ2_mem)
+
+theorem rrQuadImage3 (z : RRQuad3) : rrQuadComplex3 z ∈ rrFieldQ3.toSubfield := by
+  letI : Nontrivial RRQuad2 := rrQuadComplex2.domain_nontrivial
+  obtain ⟨a,b,h⟩ := rrQuadraticAdjoin_span (rrLiftRadicand 2 : RRQuad2) z
+  change z = rrQuadOf3 a + rrQuadOf3 b * AdjoinRoot.root rrQuadPoly3 at h
+  rw [h, map_add, map_mul, rrQuadComplex3_of, rrQuadComplex3_of, rrQuadComplex3_root]
+  have ha : rrQuadComplex2 a ∈ rrFieldQ3.toSubfield :=
+    rrFieldQ3.algebraMap_mem (⟨_, rrQuadImage2 a⟩ : rrFieldQ2)
+  have hb : rrQuadComplex2 b ∈ rrFieldQ3.toSubfield :=
+    rrFieldQ3.algebraMap_mem (⟨_, rrQuadImage2 b⟩ : rrFieldQ2)
+  exact rrFieldQ3.toSubfield.add_mem ha
+    (rrFieldQ3.toSubfield.mul_mem hb rrFieldQ3_mem)
+
+theorem rrQuadRoot_excluded0 : rrQuadComplexRoot 0 ∉ rrFieldI.toSubfield := by
+  intro h
+  let z : rrFieldI := ⟨_,h⟩
+  apply rrClass1_2 z
+  apply Subtype.ext
+  change (((20930721667525 : ℚ) : rrFieldI) : ℂ) = rrQuadComplexRoot 0 ^ 2
+  rw [rrQuadComplexRoot_sq]
+  norm_num [rrLiftRadicand, rrLiftXNat]
+
+theorem rrQuadRoot_excluded1 : rrQuadComplexRoot 1 ∉ rrFieldQ1.toSubfield := by
+  intro h
+  let z : rrFieldQ1 := ⟨_,h⟩
+  apply rrClass2_4 z
+  apply Subtype.ext
+  change (((25623356340993 : ℚ) : rrFieldQ1) : ℂ) = rrQuadComplexRoot 1 ^ 2
+  rw [rrQuadComplexRoot_sq]
+  norm_num [rrLiftRadicand, rrLiftXNat]
+
+theorem rrQuadRoot_excluded2 : rrQuadComplexRoot 2 ∉ rrFieldQ2.toSubfield := by
+  intro h
+  let z : rrFieldQ2 := ⟨_,h⟩
+  apply rrClass3_8 z
+  apply Subtype.ext
+  change (((16528808543293 : ℚ) : rrFieldQ2) : ℂ) = rrQuadComplexRoot 2 ^ 2
+  rw [rrQuadComplexRoot_sq]
+  norm_num [rrLiftRadicand, rrLiftXNat]
+
+theorem rrQuadRoot_excluded3 : rrQuadComplexRoot 3 ∉ rrFieldQ3.toSubfield := by
+  intro h
+  let z : rrFieldQ3 := ⟨_,h⟩
+  apply rrClass4_16 z
+  apply Subtype.ext
+  change (((35232712592691 : ℚ) : rrFieldQ3) : ℂ) = rrQuadComplexRoot 3 ^ 2
+  rw [rrQuadComplexRoot_sq]
+  norm_num [rrLiftRadicand, rrLiftXNat]
+
+theorem rrQuadComplex4_injective : Function.Injective rrQuadComplex4 :=
+  rrQuadComplex4_injective_of_subfields rrFieldI.toSubfield rrFieldQ1.toSubfield
+    rrFieldQ2.toSubfield rrFieldQ3.toSubfield rrBase_image_mem rrQuadImage1
+    rrQuadImage2 rrQuadImage3 rrQuadRoot_excluded0 rrQuadRoot_excluded1
+    rrQuadRoot_excluded2 rrQuadRoot_excluded3
+
+theorem rrEllipticWitness :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧
+      rrActiveUnits X Y ∧ ∀ b : RRLabel,
+      Matrix.det (fun r j => rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b r
+        (rrLeadingCols b j) :
+        Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 :=
+  rrEllipticWitness_of_quad_injective rrQuadComplex4_injective
+
+#print axioms rrQuadComplex4_injective
+#print axioms rrEllipticWitness
+
 end Multicubes
