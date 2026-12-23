@@ -4300,7 +4300,9 @@ theorem rrQuadRoot_excluded0 : rrQuadComplexRoot 0 ∉ rrFieldI.toSubfield := by
   change (((20930721667525 : ℚ) : rrFieldI) : ℂ) = rrQuadComplexRoot 0 ^ 2
   rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.1]
   change (((20930721667525 : ℚ) : rrFieldI) : ℂ) = _
-  push_cast <;> norm_num
+  change (algebraMap rrFieldI ℂ) ((20930721667525 : ℚ) : rrFieldI) = (20930721667525 : ℂ)
+  rw [map_ratCast]
+  first | exact Rat.cast_natCast (α := ℂ) 20930721667525 | exact Rat.cast_ofNat (α := ℂ) 20930721667525 | norm_cast
 
 theorem rrQuadRoot_excluded1 : rrQuadComplexRoot 1 ∉ rrFieldQ1.toSubfield := by
   intro h
@@ -4310,7 +4312,9 @@ theorem rrQuadRoot_excluded1 : rrQuadComplexRoot 1 ∉ rrFieldQ1.toSubfield := b
   change (((25623356340993 : ℚ) : rrFieldQ1) : ℂ) = rrQuadComplexRoot 1 ^ 2
   rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.2.1]
   change (((25623356340993 : ℚ) : rrFieldQ1) : ℂ) = _
-  push_cast <;> norm_num
+  change (algebraMap rrFieldQ1 ℂ) ((25623356340993 : ℚ) : rrFieldQ1) = (25623356340993 : ℂ)
+  rw [map_ratCast]
+  first | exact Rat.cast_natCast (α := ℂ) 25623356340993 | exact Rat.cast_ofNat (α := ℂ) 25623356340993 | norm_cast
 
 theorem rrQuadRoot_excluded2 : rrQuadComplexRoot 2 ∉ rrFieldQ2.toSubfield := by
   intro h
@@ -4320,7 +4324,9 @@ theorem rrQuadRoot_excluded2 : rrQuadComplexRoot 2 ∉ rrFieldQ2.toSubfield := b
   change (((16528808543293 : ℚ) : rrFieldQ2) : ℂ) = rrQuadComplexRoot 2 ^ 2
   rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.2.2.1]
   change (((16528808543293 : ℚ) : rrFieldQ2) : ℂ) = _
-  push_cast <;> norm_num
+  change (algebraMap rrFieldQ2 ℂ) ((16528808543293 : ℚ) : rrFieldQ2) = (16528808543293 : ℂ)
+  rw [map_ratCast]
+  first | exact Rat.cast_natCast (α := ℂ) 16528808543293 | exact Rat.cast_ofNat (α := ℂ) 16528808543293 | norm_cast
 
 theorem rrQuadRoot_excluded3 : rrQuadComplexRoot 3 ∉ rrFieldQ3.toSubfield := by
   intro h
@@ -4330,7 +4336,9 @@ theorem rrQuadRoot_excluded3 : rrQuadComplexRoot 3 ∉ rrFieldQ3.toSubfield := b
   change (((35232712592691 : ℚ) : rrFieldQ3) : ℂ) = rrQuadComplexRoot 3 ^ 2
   rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.2.2.2]
   change (((35232712592691 : ℚ) : rrFieldQ3) : ℂ) = _
-  push_cast <;> norm_num
+  change (algebraMap rrFieldQ3 ℂ) ((35232712592691 : ℚ) : rrFieldQ3) = (35232712592691 : ℂ)
+  rw [map_ratCast]
+  first | exact Rat.cast_natCast (α := ℂ) 35232712592691 | exact Rat.cast_ofNat (α := ℂ) 35232712592691 | norm_cast
 
 theorem rrQuadComplex4_injective : Function.Injective rrQuadComplex4 :=
   rrQuadComplex4_injective_of_subfields rrFieldI.toSubfield rrFieldQ1.toSubfield
