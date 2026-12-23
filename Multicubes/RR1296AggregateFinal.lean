@@ -3719,10 +3719,10 @@ theorem rrOddDegree_square_exclusion {K L : Type*} [Field K] [Field L]
 
 /-- The actual real cubic field inside the complex numbers. -/
 noncomputable def rrCubicField : IntermediateField ℚ ℂ :=
-  ℚ⟮(rrRealRoot : ℂ)⟯
+  IntermediateField.adjoin ℚ ({(rrRealRoot : ℂ)} : Set ℂ)
 
 theorem rrCubicField_root_mem : (rrRealRoot : ℂ) ∈ rrCubicField := by
-  exact IntermediateField.mem_adjoin_simple_self ℚ _
+  exact IntermediateField.mem_adjoin_simple_self ℚ (rrRealRoot : ℂ)
 
 theorem rrCubicField_integral : IsIntegral ℚ (rrRealRoot : ℂ) := by
   refine ⟨Polynomial.X^3 - Polynomial.C (2 : ℚ), ?_, ?_⟩
@@ -3732,5 +3732,24 @@ theorem rrCubicField_integral : IsIntegral ℚ (rrRealRoot : ℂ) := by
 
 #print axioms rrCubicField_root_mem
 #print axioms rrCubicField_integral
+
+
+theorem rrCubicField_finrank : Module.finrank ℚ rrCubicField = 3 := by
+  unfold rrCubicField
+  rw [IntermediateField.adjoin.finrank rrCubicField_integral]
+  exact rrCubic_minpoly_degree (rrRealRoot : ℂ)
+    (by exact_mod_cast rrRealRoot_cube) rrCubic_irreducible
+
+theorem rrCubicField_square_exclusion (d : ℚ) (hd : ∀ a : ℚ, d ≠ a^2)
+    (z : rrCubicField) : algebraMap ℚ rrCubicField d ≠ z^2 := by
+  letI : FiniteDimensional ℚ rrCubicField :=
+    IntermediateField.adjoin.finiteDimensional rrCubicField_integral
+  apply rrOddDegree_square_exclusion
+  · rw [rrCubicField_finrank]
+    norm_num
+  · exact hd
+
+#print axioms rrCubicField_finrank
+#print axioms rrCubicField_square_exclusion
 
 end Multicubes
