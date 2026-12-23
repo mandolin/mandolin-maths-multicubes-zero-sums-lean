@@ -1,4 +1,5 @@
 import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.LinearAlgebra.Dimension.Constructions
 import Multicubes.RR1296SixCover
 import Multicubes.RR1296AggregateGroup01
 import Multicubes.RR1296AggregateGroup02
@@ -4571,5 +4572,78 @@ theorem rrEllipticLinearEquiv :
 
 #print axioms rrFullKernelLinearEquiv
 #print axioms rrEllipticLinearEquiv
+
+
+/-- D12-C: the six basis vectors in original free-column order. -/
+noncomputable def rrFullKernelBasis {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0) : Module.Basis (Fin 6) K (rrKernelSubmodule b M) :=
+  Module.Basis.ofEquivFun (rrFullKernelLinearEquiv b M h).symm
+
+theorem rrFullKernelFinrank {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0) :
+    Module.finrank K (rrKernelSubmodule b M) = 6 := by
+  rw [Module.finrank_eq_card_basis (rrFullKernelBasis b M h)]
+  simp
+
+/-- Each ordered basis vector is the image of the corresponding standard unit vector. -/
+theorem rrFullKernelBasis_apply {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0) (i : Fin 6) :
+    rrFullKernelBasis b M h i = rrFullKernelLinearEquiv b M h (Pi.single i 1) := by
+  simp [rrFullKernelBasis]
+
+/-- Coefficients are recovered exactly from the original free columns, with
+    the same determinant normalization as the verified split-kernel map. -/
+theorem rrFullKernelBasisRecovery {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0)
+    (v : rrKernelSubmodule b M) (i : Fin 6) :
+    (rrFullKernelBasis b M h).repr v i =
+      (rrChartLeading b M).det⁻¹ * v.val (rrFreeCols b i) := by
+  rw [rrFullKernelBasis, Module.Basis.ofEquivFun_repr_apply]
+  rfl
+
+theorem rrFullKernelBasisReconstruct {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0) (v : rrKernelSubmodule b M) :
+    (∑ i : Fin 6, ((rrChartLeading b M).det⁻¹ * v.val (rrFreeCols b i)) •
+      rrFullKernelBasis b M h i) = v := by
+  simpa only [rrFullKernelBasisRecovery] using (rrFullKernelBasis b M h).sum_repr v
+
+/-- One and the same legal elliptic witness supports the ordered bases and
+    six-dimensional kernels for every label. -/
+theorem rrEllipticKernelFinrank :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧ rrActiveUnits X Y ∧
+      ∀ b : RRLabel,
+        Module.finrank ℂ
+          (rrKernelSubmodule b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)) = 6 := by
+  obtain ⟨X,Y,hE,hU,hD⟩ := rrEllipticWitness
+  exact ⟨X,Y,hE,hU,fun b => rrFullKernelFinrank b _ (hD b)⟩
+
+theorem rrEllipticOrderedKernelBasis :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧ rrActiveUnits X Y ∧
+      ∀ b : RRLabel, ∃ B : Module.Basis (Fin 6) ℂ
+          (rrKernelSubmodule b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)),
+        Module.finrank ℂ
+          (rrKernelSubmodule b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)) = 6 ∧
+        ∀ (v : rrKernelSubmodule b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b))
+          (i : Fin 6),
+          B.repr v i =
+            (rrChartLeading b (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b)).det⁻¹ *
+              v.val (rrFreeCols b i) := by
+  obtain ⟨X,Y,hE,hU,hD⟩ := rrEllipticWitness
+  refine ⟨X,Y,hE,hU,fun b => ?_⟩
+  exact ⟨rrFullKernelBasis b _ (hD b), rrFullKernelFinrank b _ (hD b),
+    rrFullKernelBasisRecovery b _ (hD b)⟩
+
+#print axioms rrFullKernelBasis
+#print axioms rrFullKernelFinrank
+#print axioms rrFullKernelBasis_apply
+#print axioms rrFullKernelBasisRecovery
+#print axioms rrFullKernelBasisReconstruct
+#print axioms rrEllipticKernelFinrank
+#print axioms rrEllipticOrderedKernelBasis
 
 end Multicubes
