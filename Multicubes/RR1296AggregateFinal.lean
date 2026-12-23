@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.AdjoinRoot
 import Multicubes.RR1296SixCover
 import Multicubes.RR1296AggregateGroup01
 import Multicubes.RR1296AggregateGroup02
@@ -3320,5 +3321,41 @@ theorem rrQuadraticExcludeNext_mul {K L : Type*} [Field K] [Field L]
 
 #print axioms rrQuadraticExcludeNext
 #print axioms rrQuadraticExcludeNext_mul
+
+
+/-- A monic quadratic quotient, with both specialization maps constructed
+by the universal property of adjoining a root. -/
+noncomputable def rrQuadraticPolynomial {R : Type*} [CommRing R] (d : R) :
+    Polynomial R := Polynomial.X^2 - Polynomial.C d
+
+theorem rrQuadraticPolynomial_eval {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (d : R) (r : S) (h : r^2 = f d) :
+    (rrQuadraticPolynomial d).eval₂ f r = 0 := by
+  simp [rrQuadraticPolynomial, h]
+
+noncomputable def rrQuadraticAdjoinMap {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (d : R) (r : S) (h : r^2 = f d) :
+    AdjoinRoot (rrQuadraticPolynomial d) →+* S :=
+  AdjoinRoot.lift f r (rrQuadraticPolynomial_eval f d r h)
+
+theorem rrQuadraticAdjoinMap_root {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (d : R) (r : S) (h : r^2 = f d) :
+    rrQuadraticAdjoinMap f d r h (AdjoinRoot.root (rrQuadraticPolynomial d)) = r := by
+  simp [rrQuadraticAdjoinMap]
+
+theorem rrQuadraticAdjoinMap_of {R S : Type*} [CommRing R] [CommRing S]
+    (f : R →+* S) (d : R) (r : S) (h : r^2 = f d) (a : R) :
+    rrQuadraticAdjoinMap f d r h (AdjoinRoot.of (rrQuadraticPolynomial d) a) = f a := by
+  simp [rrQuadraticAdjoinMap]
+
+theorem rrQuadraticAdjoin_root_sq {R : Type*} [CommRing R] (d : R) :
+    (AdjoinRoot.root (rrQuadraticPolynomial d))^2 =
+      AdjoinRoot.of (rrQuadraticPolynomial d) d := by
+  have h := AdjoinRoot.eval₂_root (rrQuadraticPolynomial d)
+  simpa [rrQuadraticPolynomial, sub_eq_zero] using h
+
+#print axioms rrQuadraticAdjoinMap_root
+#print axioms rrQuadraticAdjoinMap_of
+#print axioms rrQuadraticAdjoin_root_sq
 
 end Multicubes
