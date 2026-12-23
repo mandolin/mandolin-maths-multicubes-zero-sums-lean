@@ -4422,4 +4422,100 @@ theorem rrEllipticSixEquiv :
 #print axioms rrSampleSixEquiv
 #print axioms rrEllipticSixEquiv
 
+
+theorem rrColumnCount_split (b : RRLabel) :
+    rrRowCount (rrN b) + 6 = rrColumnCount (rrN b) := by
+  unfold rrRowCount rrColumnCount
+  have hn : 6 ≤ rrN b := by unfold rrN; omega
+  omega
+
+def rrColumnEquiv (b : RRLabel) :
+    Fin (rrRowCount (rrN b)) ⊕ Fin 6 ≃ Fin (rrColumnCount (rrN b)) :=
+  finSumFinEquiv.trans (finCongr (rrColumnCount_split b))
+
+theorem rrColumnEquiv_left (b : RRLabel) (j : Fin (rrRowCount (rrN b))) :
+    rrColumnEquiv b (Sum.inl j) = rrLeadingCols b j := by
+  apply Fin.ext
+  rfl
+
+theorem rrColumnEquiv_right (b : RRLabel) (j : Fin 6) :
+    rrColumnEquiv b (Sum.inr j) = rrFreeCols b j := by
+  apply Fin.ext
+  rfl
+
+theorem rrFull_mulVec_split {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (v : Fin (rrColumnCount (rrN b)) → K) :
+    M.mulVec v =
+      (rrChartLeading b M).mulVec (v ∘ rrLeadingCols b) +
+      (rrChartFree b M).mulVec (v ∘ rrFreeCols b) := by
+  funext r
+  change (∑ j, M r j * v j) =
+    (∑ j, M r (rrLeadingCols b j) * v (rrLeadingCols b j)) +
+    (∑ j, M r (rrFreeCols b j) * v (rrFreeCols b j))
+  rw [← (rrColumnEquiv b).sum_comp, Fintype.sum_sum_type]
+  simp only [rrColumnEquiv_left, rrColumnEquiv_right]
+
+noncomputable def rrFullKernelEquiv {K : Type*} [Field K] (b : RRLabel)
+    (M : Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K)
+    (h : (rrChartLeading b M).det ≠ 0) :
+    (Fin 6 → K) ≃ {v : Fin (rrColumnCount (rrN b)) → K // M.mulVec v = 0} :=
+  (rrSplitKernelEquiv _ _ h).trans {
+    toFun := fun p => ⟨fun j => Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm j), by
+      rw [rrFull_mulVec_split]
+      have hL : (fun j => Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm j)) ∘
+          rrLeadingCols b = p.val.1 := by
+        funext j
+        change Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm (rrLeadingCols b j)) = _
+        rw [← rrColumnEquiv_left, Equiv.symm_apply_apply]
+        rfl
+      have hR : (fun j => Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm j)) ∘
+          rrFreeCols b = p.val.2 := by
+        funext j
+        change Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm (rrFreeCols b j)) = _
+        rw [← rrColumnEquiv_right, Equiv.symm_apply_apply]
+        rfl
+      rw [hL,hR]
+      exact p.property⟩
+    invFun := fun v => ⟨(v.val ∘ rrLeadingCols b, v.val ∘ rrFreeCols b),
+      (rrFull_mulVec_split b M v.val).symm.trans v.property⟩
+    left_inv := by
+      intro p
+      apply Subtype.ext
+      apply Prod.ext
+      · funext j
+        change Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm (rrLeadingCols b j)) = _
+        rw [← rrColumnEquiv_left, Equiv.symm_apply_apply]
+        rfl
+      · funext j
+        change Sum.elim p.val.1 p.val.2 ((rrColumnEquiv b).symm (rrFreeCols b j)) = _
+        rw [← rrColumnEquiv_right, Equiv.symm_apply_apply]
+        rfl
+    right_inv := by
+      intro v
+      apply Subtype.ext
+      funext j
+      obtain ⟨s,rfl⟩ := (rrColumnEquiv b).surjective j
+      change Sum.elim (v.val ∘ rrLeadingCols b) (v.val ∘ rrFreeCols b)
+        ((rrColumnEquiv b).symm (rrColumnEquiv b s)) = v.val (rrColumnEquiv b s)
+      rw [Equiv.symm_apply_apply]
+      cases s with
+      | inl a => rw [rrColumnEquiv_left]; rfl
+      | inr a => rw [rrColumnEquiv_right]; rfl
+  }
+
+noncomputable def rrSampleFullEquiv (b : RRLabel) :=
+  rrFullKernelEquiv b (rrSampleChart b) (rrAllLeadingPivots b)
+
+theorem rrEllipticFullEquiv :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧ rrActiveUnits X Y ∧
+      ∀ b : RRLabel, Nonempty ((Fin 6 → ℂ) ≃
+        {v : Fin (rrColumnCount (rrN b)) → ℂ //
+          (rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b).mulVec v = 0}) := by
+  obtain ⟨X,Y,hE,hU,hD⟩ := rrEllipticWitness
+  exact ⟨X,Y,hE,hU,fun b => ⟨rrFullKernelEquiv b _ (hD b)⟩⟩
+
+#print axioms rrSampleFullEquiv
+#print axioms rrEllipticFullEquiv
+
 end Multicubes
