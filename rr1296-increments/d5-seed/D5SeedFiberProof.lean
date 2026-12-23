@@ -302,6 +302,7 @@ theorem seed_ratio_inverse (c r w:K)(hV:V (seed c r w)≠0):
   · rw [hU,mul_div_cancel_right₀ _ hV]
   · rw [hZ,mul_div_cancel_right₀ _ hV]
   · have H:=congrArg (fun z:K=>z/V (seed c r w)) hR
+    change (Y (seed c r w)+c*X (seed c r w))/V (seed c r w)=r*V (seed c r w)/V (seed c r w) at H
     rw [add_div,mul_div_assoc,mul_div_cancel_right₀ _ hV] at H
     exact H.symm
 
