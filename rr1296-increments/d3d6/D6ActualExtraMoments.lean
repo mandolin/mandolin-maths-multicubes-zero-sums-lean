@@ -29,7 +29,9 @@ theorem spectral_moments_coeff (rho w : I → S) (n : Nat) :
       ∑ t : Fin (n+1), (∑ i, w i * rho i^t.val) * (allFactors f).coeff (n-t.val) := by
   dsimp only
   have hx (i : I) : linearRev (rho i) * omitOne (fun j => linearRev (rho j)) i =
-      allFactors (fun j => linearRev (rho j)) := Finset.mul_prod_erase _ _ (Finset.mem_univ i)
+      allFactors (fun j => linearRev (rho j)) := by
+    unfold omitOne allFactors
+    exact Finset.mul_prod_erase Finset.univ (fun j : I => linearRev (rho j)) (Finset.mem_univ i)
   simp only [spectralWeighted,finsetSum_coeff,coeff_C_mul,linearRev_coeff _ _ _ (hx _),Finset.mul_sum,
     Finset.sum_mul]
   rw [Finset.sum_comm]
