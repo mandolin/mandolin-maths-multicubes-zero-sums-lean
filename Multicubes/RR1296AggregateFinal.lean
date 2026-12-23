@@ -4298,8 +4298,9 @@ theorem rrQuadRoot_excluded0 : rrQuadComplexRoot 0 ∉ rrFieldI.toSubfield := by
   apply rrClass1_2 z
   apply Subtype.ext
   change (((20930721667525 : ℚ) : rrFieldI) : ℂ) = rrQuadComplexRoot 0 ^ 2
-  rw [rrQuadComplexRoot_sq]
-  norm_num [rrLiftRadicand, rrLiftXNat]
+  rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.1]
+  change (((20930721667525 : ℚ) : rrFieldI) : ℂ) = _
+  push_cast <;> norm_num
 
 theorem rrQuadRoot_excluded1 : rrQuadComplexRoot 1 ∉ rrFieldQ1.toSubfield := by
   intro h
@@ -4307,8 +4308,9 @@ theorem rrQuadRoot_excluded1 : rrQuadComplexRoot 1 ∉ rrFieldQ1.toSubfield := b
   apply rrClass2_4 z
   apply Subtype.ext
   change (((25623356340993 : ℚ) : rrFieldQ1) : ℂ) = rrQuadComplexRoot 1 ^ 2
-  rw [rrQuadComplexRoot_sq]
-  norm_num [rrLiftRadicand, rrLiftXNat]
+  rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.2.1]
+  change (((25623356340993 : ℚ) : rrFieldQ1) : ℂ) = _
+  push_cast <;> norm_num
 
 theorem rrQuadRoot_excluded2 : rrQuadComplexRoot 2 ∉ rrFieldQ2.toSubfield := by
   intro h
@@ -4316,8 +4318,9 @@ theorem rrQuadRoot_excluded2 : rrQuadComplexRoot 2 ∉ rrFieldQ2.toSubfield := b
   apply rrClass3_8 z
   apply Subtype.ext
   change (((16528808543293 : ℚ) : rrFieldQ2) : ℂ) = rrQuadComplexRoot 2 ^ 2
-  rw [rrQuadComplexRoot_sq]
-  norm_num [rrLiftRadicand, rrLiftXNat]
+  rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.2.2.1]
+  change (((16528808543293 : ℚ) : rrFieldQ2) : ℂ) = _
+  push_cast <;> norm_num
 
 theorem rrQuadRoot_excluded3 : rrQuadComplexRoot 3 ∉ rrFieldQ3.toSubfield := by
   intro h
@@ -4325,8 +4328,9 @@ theorem rrQuadRoot_excluded3 : rrQuadComplexRoot 3 ∉ rrFieldQ3.toSubfield := b
   apply rrClass4_16 z
   apply Subtype.ext
   change (((35232712592691 : ℚ) : rrFieldQ3) : ℂ) = rrQuadComplexRoot 3 ^ 2
-  rw [rrQuadComplexRoot_sq]
-  norm_num [rrLiftRadicand, rrLiftXNat]
+  rw [rrQuadComplexRoot_sq, rrLiftRadicand_values.2.2.2]
+  change (((35232712592691 : ℚ) : rrFieldQ3) : ℂ) = _
+  push_cast <;> norm_num
 
 theorem rrQuadComplex4_injective : Function.Injective rrQuadComplex4 :=
   rrQuadComplex4_injective_of_subfields rrFieldI.toSubfield rrFieldQ1.toSubfield
