@@ -3283,4 +3283,42 @@ theorem rrQuadraticSquareDescent {K L : Type*} [Field K] [Field L]
 
 #print axioms rrQuadraticSquareDescent
 
+
+/-- Square-class exclusion propagates across one quadratic step.
+The hypotheses express the two-dimensional spanning property and
+exclusion of both possible descended square classes. -/
+theorem rrQuadraticExcludeNext {K L : Type*} [Field K] [Field L]
+    (f : K →+* L) (r : L) (d c : K)
+    (hTwo : (2 : K) ≠ 0)
+    (hr : r^2 = f d) (hind : ∀ t : K, r ≠ f t)
+    (hspan : ∀ z : L, ∃ a b : K, z = f a + f b*r)
+    (hc : ∀ a : K, c ≠ a^2)
+    (hcd : ∀ b : K, c ≠ d*b^2) :
+    ∀ z : L, f c ≠ z^2 := by
+  intro z hz
+  obtain ⟨a,b,hab⟩ := hspan z
+  have hh : (f a + f b*r)^2 = f c := by rw [← hab]; exact hz.symm
+  rcases rrQuadraticSquareDescent f r d a b c hTwo hr hind hh with h | h
+  · exact hc a h
+  · exact hcd b h
+
+/-- Multiplication by the nonzero radicand converts the second
+exclusion into the ordinary nonsquare condition. -/
+theorem rrQuadraticExcludeNext_mul {K L : Type*} [Field K] [Field L]
+    (f : K →+* L) (r : L) (d c : K)
+    (hTwo : (2 : K) ≠ 0)
+    (hr : r^2 = f d) (hind : ∀ t : K, r ≠ f t)
+    (hspan : ∀ z : L, ∃ a b : K, z = f a + f b*r)
+    (hc : ∀ a : K, c ≠ a^2)
+    (hcd : ∀ b : K, c*d ≠ b^2) :
+    ∀ z : L, f c ≠ z^2 := by
+  apply rrQuadraticExcludeNext f r d c hTwo hr hind hspan hc
+  intro b hb
+  apply hcd (d*b)
+  rw [hb]
+  ring
+
+#print axioms rrQuadraticExcludeNext
+#print axioms rrQuadraticExcludeNext_mul
+
 end Multicubes
