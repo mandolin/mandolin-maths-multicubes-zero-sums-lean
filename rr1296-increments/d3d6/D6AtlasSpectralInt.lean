@@ -355,18 +355,14 @@ lemma f_inj : Function.Injective f := by
   let q : A := IsLocalization.integerNormalization (nonZeroDivisors ℤ) p
   have hq : q.map (algebraMap ℤ ℚ)=b • p := hbp
   have hq0 : f (q.map (algebraMap ℤ ℚ))=0 := by
-    rw [hq,Algebra.smul_def,map_mul,hp,mul_zero]
+    rw [hq, map_zsmul, hp, zsmul_zero]
   rw [f_map] at hq0
   have h0 : q=0 := by
     apply IsFractionRing.injective A K
     simpa using hq0
-  rw [h0,Polynomial.map_zero,Algebra.smul_def] at hq
-  have hb0 : (algebraMap ℤ (Polynomial ℚ)) b ≠ 0 := by
-    intro hn
-    apply (nonZeroDivisors.ne_zero hb)
-    have h0 := congrArg (fun p : Polynomial ℚ=>p.coeff 0) hn
-    simpa using h0
-  exact (mul_eq_zero.mp hq.symm).resolve_left hb0
+  rw [h0,Polynomial.map_zero] at hq
+  have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
+  exact (smul_eq_zero.mp hq.symm).resolve_left hb0
 end AtlasFormalR
 namespace AtlasFormalR
 open Polynomial
