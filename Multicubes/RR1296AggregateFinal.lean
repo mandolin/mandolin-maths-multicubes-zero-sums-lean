@@ -3845,4 +3845,392 @@ theorem rrSimpleQuadratic_exclude {K L : Type*} [Field K] [Field L]
 
 #print axioms rrSimpleQuadratic_exclude
 
+
+/-- Rational square exclusions propagate through each concrete radical field. -/
+theorem rrSimpleQuadratic_rat_exclude {K : Type*} [Field K] [CharZero K]
+    [Algebra K ℂ] (r : ℂ) (d c : ℚ)
+    (hr : r^2 = algebraMap K ℂ (d : K))
+    (hd : ∀ a : K, (d : K) ≠ a^2)
+    (hc : ∀ a : K, (c : K) ≠ a^2)
+    (hcd : ∀ a : K, ((c*d : ℚ) : K) ≠ a^2)
+    (z : IntermediateField.adjoin K ({r} : Set ℂ)) :
+    (c : IntermediateField.adjoin K ({r} : Set ℂ)) ≠ z^2 := by
+  have h := rrSimpleQuadratic_exclude r (d : K) (c : K) hr hd hc
+    (by simpa only [Rat.cast_mul] using hcd) z
+  simpa only [map_ratCast] using h
+
+theorem rrCubicField_rat_exclude (c : ℚ) (hc : ∀ a : ℚ, c ≠ a^2)
+    (z : rrCubicField) : (c : rrCubicField) ≠ z^2 := by
+  simpa only [map_ratCast] using rrCubicField_square_exclusion c hc z
+
+theorem rrClass0_1 (z : rrCubicField) : ((-1 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square (∅ : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_2 (z : rrCubicField) : ((20930721667525 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_3 (z : rrCubicField) : ((-20930721667525 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_4 (z : rrCubicField) : ((25623356340993 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({1} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_5 (z : rrCubicField) : ((-25623356340993 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({1} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_6 (z : rrCubicField) : ((536315339761136287474352325 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,1} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_7 (z : rrCubicField) : ((-536315339761136287474352325 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,1} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_8 (z : rrCubicField) : ((16528808543293 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({2} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_9 (z : rrCubicField) : ((-16528808543293 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({2} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_10 (z : rrCubicField) : ((345959891115475127114659825 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,2} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_11 (z : rrCubicField) : ((-345959891115475127114659825 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,2} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_12 (z : rrCubicField) : ((423523551196845962911109949 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({1,2} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_13 (z : rrCubicField) : ((-423523551196845962911109949 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({1,2} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_14 (z : rrCubicField) : ((8864653569742957442343391535081897706225 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,1,2} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_15 (z : rrCubicField) : ((-8864653569742957442343391535081897706225 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,1,2} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_16 (z : rrCubicField) : ((35232712592691 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_17 (z : rrCubicField) : ((-35232712592691 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_18 (z : rrCubicField) : ((737446100869518433647059775 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_19 (z : rrCubicField) : ((-737446100869518433647059775 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_20 (z : rrCubicField) : ((902780349622312856115482163 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({1,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_21 (z : rrCubicField) : ((-902780349622312856115482163 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({1,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_22 (z : rrCubicField) : ((18895844224855538647700690212716753856575 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,1,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_23 (z : rrCubicField) : ((-18895844224855538647700690212716753856575 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,1,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_24 (z : rrCubicField) : ((582354760905457864948871463 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({2,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_25 (z : rrCubicField) : ((-582354760905457864948871463 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({2,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_26 (z : rrCubicField) : ((12189105412270207721916269156910246339075 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,2,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_27 (z : rrCubicField) : ((-12189105412270207721916269156910246339075 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,2,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_28 (z : rrCubicField) : ((14921883555554326202019649037200354782759 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({1,2,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_29 (z : rrCubicField) : ((-14921883555554326202019649037200354782759 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({1,2,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_30 (z : rrCubicField) : ((312325791456525922498864508518725470616111065600201475 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_not_rat_square ({0,1,2,3} : Finset (Fin 4)) (by simp) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass0_31 (z : rrCubicField) : ((-312325791456525922498864508518725470616111065600201475 : ℚ) : rrCubicField) ≠ z^2 := by
+  apply rrCubicField_rat_exclude
+  intro a
+  have h := rrQuadraticSubset_negative_not_rat_square ({0,1,2,3} : Finset (Fin 4)) a
+  simpa [rrLiftRadicand, rrLiftXNat, Finset.prod_insert, Finset.prod_singleton] using h
+
+theorem rrClass1_2 (z : rrFieldI) : ((20930721667525 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (20930721667525 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_2
+  · convert rrClass0_3 using 1 <;> norm_num
+
+theorem rrClass1_4 (z : rrFieldI) : ((25623356340993 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (25623356340993 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_4
+  · convert rrClass0_5 using 1 <;> norm_num
+
+theorem rrClass1_6 (z : rrFieldI) : ((536315339761136287474352325 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (536315339761136287474352325 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_6
+  · convert rrClass0_7 using 1 <;> norm_num
+
+theorem rrClass1_8 (z : rrFieldI) : ((16528808543293 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (16528808543293 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_8
+  · convert rrClass0_9 using 1 <;> norm_num
+
+theorem rrClass1_10 (z : rrFieldI) : ((345959891115475127114659825 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (345959891115475127114659825 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_10
+  · convert rrClass0_11 using 1 <;> norm_num
+
+theorem rrClass1_12 (z : rrFieldI) : ((423523551196845962911109949 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (423523551196845962911109949 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_12
+  · convert rrClass0_13 using 1 <;> norm_num
+
+theorem rrClass1_14 (z : rrFieldI) : ((8864653569742957442343391535081897706225 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (8864653569742957442343391535081897706225 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_14
+  · convert rrClass0_15 using 1 <;> norm_num
+
+theorem rrClass1_16 (z : rrFieldI) : ((35232712592691 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (35232712592691 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_16
+  · convert rrClass0_17 using 1 <;> norm_num
+
+theorem rrClass1_18 (z : rrFieldI) : ((737446100869518433647059775 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (737446100869518433647059775 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_18
+  · convert rrClass0_19 using 1 <;> norm_num
+
+theorem rrClass1_20 (z : rrFieldI) : ((902780349622312856115482163 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (902780349622312856115482163 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_20
+  · convert rrClass0_21 using 1 <;> norm_num
+
+theorem rrClass1_22 (z : rrFieldI) : ((18895844224855538647700690212716753856575 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (18895844224855538647700690212716753856575 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_22
+  · convert rrClass0_23 using 1 <;> norm_num
+
+theorem rrClass1_24 (z : rrFieldI) : ((582354760905457864948871463 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (582354760905457864948871463 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_24
+  · convert rrClass0_25 using 1 <;> norm_num
+
+theorem rrClass1_26 (z : rrFieldI) : ((12189105412270207721916269156910246339075 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (12189105412270207721916269156910246339075 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_26
+  · convert rrClass0_27 using 1 <;> norm_num
+
+theorem rrClass1_28 (z : rrFieldI) : ((14921883555554326202019649037200354782759 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (14921883555554326202019649037200354782759 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_28
+  · convert rrClass0_29 using 1 <;> norm_num
+
+theorem rrClass1_30 (z : rrFieldI) : ((312325791456525922498864508518725470616111065600201475 : ℚ) : rrFieldI) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (Complex.I) (-1 : ℚ) (312325791456525922498864508518725470616111065600201475 : ℚ)
+  · simpa using Complex.I_sq
+  · exact rrClass0_1
+  · exact rrClass0_30
+  · convert rrClass0_31 using 1 <;> norm_num
+
+theorem rrClass2_4 (z : rrFieldQ1) : ((25623356340993 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (25623356340993 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_4
+  · convert rrClass1_6 using 1 <;> norm_num
+
+theorem rrClass2_8 (z : rrFieldQ1) : ((16528808543293 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (16528808543293 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_8
+  · convert rrClass1_10 using 1 <;> norm_num
+
+theorem rrClass2_12 (z : rrFieldQ1) : ((423523551196845962911109949 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (423523551196845962911109949 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_12
+  · convert rrClass1_14 using 1 <;> norm_num
+
+theorem rrClass2_16 (z : rrFieldQ1) : ((35232712592691 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (35232712592691 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_16
+  · convert rrClass1_18 using 1 <;> norm_num
+
+theorem rrClass2_20 (z : rrFieldQ1) : ((902780349622312856115482163 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (902780349622312856115482163 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_20
+  · convert rrClass1_22 using 1 <;> norm_num
+
+theorem rrClass2_24 (z : rrFieldQ1) : ((582354760905457864948871463 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (582354760905457864948871463 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_24
+  · convert rrClass1_26 using 1 <;> norm_num
+
+theorem rrClass2_28 (z : rrFieldQ1) : ((14921883555554326202019649037200354782759 : ℚ) : rrFieldQ1) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 0) (20930721667525 : ℚ) (14921883555554326202019649037200354782759 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 0
+  · exact rrClass1_2
+  · exact rrClass1_28
+  · convert rrClass1_30 using 1 <;> norm_num
+
+theorem rrClass3_8 (z : rrFieldQ2) : ((16528808543293 : ℚ) : rrFieldQ2) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 1) (25623356340993 : ℚ) (16528808543293 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 1
+  · exact rrClass2_4
+  · exact rrClass2_8
+  · convert rrClass2_12 using 1 <;> norm_num
+
+theorem rrClass3_16 (z : rrFieldQ2) : ((35232712592691 : ℚ) : rrFieldQ2) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 1) (25623356340993 : ℚ) (35232712592691 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 1
+  · exact rrClass2_4
+  · exact rrClass2_16
+  · convert rrClass2_20 using 1 <;> norm_num
+
+theorem rrClass3_24 (z : rrFieldQ2) : ((582354760905457864948871463 : ℚ) : rrFieldQ2) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 1) (25623356340993 : ℚ) (582354760905457864948871463 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 1
+  · exact rrClass2_4
+  · exact rrClass2_24
+  · convert rrClass2_28 using 1 <;> norm_num
+
+theorem rrClass4_16 (z : rrFieldQ3) : ((35232712592691 : ℚ) : rrFieldQ3) ≠ z^2 := by
+  apply rrSimpleQuadratic_rat_exclude (rrQuadComplexRoot 2) (16528808543293 : ℚ) (35232712592691 : ℚ)
+  · simpa [rrLiftRadicand, rrLiftXNat] using rrQuadComplexRoot_sq 2
+  · exact rrClass3_8
+  · exact rrClass3_16
+  · convert rrClass3_24 using 1 <;> norm_num
+
+#print axioms rrClass4_16
+
 end Multicubes
