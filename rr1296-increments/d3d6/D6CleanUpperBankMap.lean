@@ -1,7 +1,7 @@
 import D6CleanErrorTapeMap
 import D6CleanLiftErrorMap
 namespace AtlasD6UpperBankMap
-open AtlasD6PortMap AtlasD6PortOpsMap AtlasD6SupportBankMap AtlasD6ErrorTapeMap AtlasD6LiftErrorMap D6FormalActualPorts D6Tag1ActualUpperPorts D6Tag1ActualCRT
+open D6PhysicalActualELiteral AtlasD6PortMap AtlasD6PortOpsMap AtlasD6SupportBankMap AtlasD6ErrorTapeMap AtlasD6LiftErrorMap D6FormalActualPorts D6Tag1ActualUpperPorts D6Tag1ActualCRT
 variable {A B:Type*}[CommRing A][CommRing B][Nontrivial A][Nontrivial B]
 local notation "PA" => Port (Fin 364) A
 lemma pSub_map (f:A→+*B)(d:Fin 364→A)(x y:PA):
@@ -76,13 +76,13 @@ lemma scaleRight_map (f:A→+*B){n:Nat}(a:Fin n→PA)(c:PA):portMap f∘scaleRig
 lemma cubeHi_map (f:A→+*B)(d:Fin 364→A)(Y W:Fin 9→PA)(q:PA):
  portMap f∘actualCubeHi d Y W q=actualCubeHi (f∘d) (portMap f∘Y) (portMap f∘W) (portMap f q):=by
  unfold actualCubeHi
- let a := scaleRight (mt d Y Y) (pConst 3)
- let b := scaleRight (mt d Y W) (pMul (pConst 3) q)
- let c := scaleRight (mt d W W) (pMul q q)
- change portMap f ∘ mt d W (addT d (addT d a b) c) = _
+ let a : Fin 17 → PA := scaleRight (D6PhysicalActualELiteral.mt d Y Y) (pConst 3)
+ let b : Fin 17 → PA := scaleRight (D6PhysicalActualELiteral.mt d Y W) (pMul (pConst 3) q)
+ let c : Fin 17 → PA := scaleRight (D6PhysicalActualELiteral.mt d W W) (pMul q q)
+ change portMap f ∘ D6PhysicalActualELiteral.mt d W (addT d (addT d a b) c) = _
  rw [mt_map f d W (addT d (addT d a b) c),addT_map f d (addT d a b) c,addT_map f d a b]
  dsimp only [a,b,c]
- rw [scaleRight_map f (mt d Y Y) (pConst 3),scaleRight_map f (mt d Y W) (pMul (pConst 3) q),scaleRight_map f (mt d W W) (pMul q q),mt_map f d Y Y,mt_map f d Y W,mt_map f d W W]
+ rw [scaleRight_map f (D6PhysicalActualELiteral.mt d Y Y) (pConst 3),scaleRight_map f (D6PhysicalActualELiteral.mt d Y W) (pMul (pConst 3) q),scaleRight_map f (D6PhysicalActualELiteral.mt d W W) (pMul q q),mt_map f d Y Y,mt_map f d Y W,mt_map f d W W]
  simp only [mul_map,const_map,map_ofNat]
 theorem actualEf_map (f:A→+*B)(d:Fin 364→A)(D:Fin 10→PA)(Y W E:Fin 9→PA)(q:PA):
  portMap f∘actualEfBank d D Y W E q=actualEfBank (f∘d) (portMap f∘D) (portMap f∘Y) (portMap f∘W) (portMap f∘E) (portMap f q):=by
