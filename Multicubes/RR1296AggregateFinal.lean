@@ -3351,7 +3351,7 @@ theorem rrQuadraticAdjoinMap_of {R S : Type*} [CommRing R] [CommRing S]
 theorem rrQuadraticAdjoin_root_sq {R : Type*} [CommRing R] (d : R) :
     (AdjoinRoot.root (rrQuadraticPolynomial d))^2 =
       AdjoinRoot.of (rrQuadraticPolynomial d) d := by
-  have h := AdjoinRoot.mk_self (rrQuadraticPolynomial d)
+  have h : AdjoinRoot.mk (rrQuadraticPolynomial d) (rrQuadraticPolynomial d) = 0 := AdjoinRoot.mk_self
   change AdjoinRoot.mk (rrQuadraticPolynomial d) (Polynomial.X^2 - Polynomial.C d) = 0 at h
   rw [map_sub, map_pow] at h
   exact sub_eq_zero.mp h
@@ -3407,10 +3407,10 @@ theorem rrQuadraticAdjoin_span {R : Type*} [CommRing R] [Nontrivial R] (d : R) :
   classical
   have hm : (rrQuadraticPolynomial d).Monic := by
     unfold rrQuadraticPolynomial
-    monicity
+    monicity <;> norm_num
   have hn : (rrQuadraticPolynomial d).natDegree = 2 := by
     unfold rrQuadraticPolynomial
-    compute_degree
+    compute_degree <;> simp
   intro z
   let B := AdjoinRoot.powerBasisAux' hm
   let c := B.repr z
@@ -3420,9 +3420,26 @@ theorem rrQuadraticAdjoin_span {R : Type*} [CommRing R] [Nontrivial R] (d : R) :
   let e : Fin 2 ≃ Fin (rrQuadraticPolynomial d).natDegree := finCongr hn.symm
   refine ⟨c (e 0), c (e 1), ?_⟩
   rw [h, ← e.sum_comp]
-  simp [Fin.sum_univ_two, e, Polynomial.monomial_eq_C_mul_X, map_add, map_mul,
-    map_pow, AdjoinRoot.of, AdjoinRoot.root]
+  rw [Fin.sum_univ_two]
+  have h0 : (e 0).val = 0 := rfl
+  have h1 : (e 1).val = 1 := rfl
+  rw [h0, h1]
+  rw [Polynomial.monomial_zero_left, ← Polynomial.C_mul_X_pow_eq_monomial, pow_one,
+    map_add, map_mul]
+  rfl
 
 #print axioms rrQuadraticAdjoin_span
+
+
+theorem rrQuadraticAdjoinMap_injective {R K L : Type*}
+    [CommRing R] [Nontrivial R] [Field K] [Field L]
+    (e : R →+* K) (f : K →+* L) (he : Function.Injective e)
+    (d : R) (r : L) (hr : r^2 = (f.comp e) d)
+    (hind : ∀ t : K, r ≠ f t) :
+    Function.Injective (rrQuadraticAdjoinMap (f.comp e) d r hr) :=
+  rrQuadraticAdjoinMap_injective_of_span e f he d r hr hind
+    (rrQuadraticAdjoin_span d)
+
+#print axioms rrQuadraticAdjoinMap_injective
 
 end Multicubes
