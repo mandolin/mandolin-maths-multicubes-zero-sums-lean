@@ -3603,4 +3603,46 @@ theorem rrQuadY_sq (j : Fin 4) :
 #print axioms rrQuadY_complex
 #print axioms rrQuadY_sq
 
+
+/-- Work inside complex subfields, avoiding a separate fraction-field
+construction for each integral quotient. -/
+theorem rrQuadraticComplex_injective_of_subfield {R : Type*}
+    [CommRing R] [Nontrivial R] (f : R →+* ℂ)
+    (hf : Function.Injective f) (K : Subfield ℂ)
+    (hK : ∀ a : R, f a ∈ K)
+    (d : R) (r : ℂ) (hr : r^2 = f d) (hind : r ∉ K) :
+    Function.Injective (rrQuadraticAdjoinMap f d r hr) := by
+  let e : R →+* K := f.codRestrict K hK
+  have he : Function.Injective e := by
+    intro a b h
+    exact hf (congrArg Subtype.val h)
+  have hh : ∀ t : K, r ≠ K.subtype t := by
+    intro t ht
+    exact hind (ht ▸ t.property)
+  exact rrQuadraticAdjoinMap_injective e K.subtype he d r hr hh
+
+/-- The actual integral tower is injective if the successive radicals
+are excluded from subfields containing the preceding integral images. -/
+theorem rrQuadComplex4_injective_of_subfields
+    (K0 K1 K2 K3 : Subfield ℂ)
+    (h0 : ∀ a : RRQuad0, rrComplexEmbedding a ∈ K0)
+    (h1 : ∀ a : RRQuad1, rrQuadComplex1 a ∈ K1)
+    (h2 : ∀ a : RRQuad2, rrQuadComplex2 a ∈ K2)
+    (h3 : ∀ a : RRQuad3, rrQuadComplex3 a ∈ K3)
+    (n0 : rrQuadComplexRoot 0 ∉ K0)
+    (n1 : rrQuadComplexRoot 1 ∉ K1)
+    (n2 : rrQuadComplexRoot 2 ∉ K2)
+    (n3 : rrQuadComplexRoot 3 ∉ K3) :
+    Function.Injective rrQuadComplex4 := by
+  have i1 : Function.Injective rrQuadComplex1 :=
+    rrQuadraticComplex_injective_of_subfield rrComplexEmbedding
+      rrComplexEmbedding_injective K0 h0 _ _ _ n0
+  have i2 : Function.Injective rrQuadComplex2 :=
+    rrQuadraticComplex_injective_of_subfield rrQuadComplex1 i1 K1 h1 _ _ _ n1
+  have i3 : Function.Injective rrQuadComplex3 :=
+    rrQuadraticComplex_injective_of_subfield rrQuadComplex2 i2 K2 h2 _ _ _ n2
+  exact rrQuadraticComplex_injective_of_subfield rrQuadComplex3 i3 K3 h3 _ _ _ n3
+
+#print axioms rrQuadComplex4_injective_of_subfields
+
 end Multicubes
