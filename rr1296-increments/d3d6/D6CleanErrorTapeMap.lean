@@ -22,7 +22,9 @@ lemma cube9_map (f:A→+*B)(d:Fin 364→A)(a:Fin 9→PA):
 lemma num9_map (f:A→+*B)(d:Fin 364→A)(a:Fin 9→PA)(P:Fin 7→PA):
  portMap f∘num9 d a P=num9 (f∘d) (portMap f∘a) (portMap f∘P):=by
  unfold num9
- rw [addT_map f d (cube9 d a) (negT P),cube9_map f d a,negT_map f P]
+ calc
+  _ = addT (f∘d) (portMap f∘cube9 d a) (portMap f∘negT P) := addT_map f d (cube9 d a) (negT P)
+  _ = _ := congrArg₂ (addT (f∘d)) (cube9_map f d a) (negT_map f P)
 lemma scalarErr_map (f:A→+*B)(d:Fin 364→A)(x y q:PA):
  portMap f (sourceScalarCubeErr d x y q)=sourceScalarCubeErr (f∘d) (portMap f x) (portMap f y) (portMap f q) := by
  simp only [sourceScalarCubeErr,add_map,mul_map,const_map,map_ofNat]
