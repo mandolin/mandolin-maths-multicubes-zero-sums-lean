@@ -3442,4 +3442,85 @@ theorem rrQuadraticAdjoinMap_injective {R K L : Type*}
 
 #print axioms rrQuadraticAdjoinMap_injective
 
+
+/-- Concrete integral radical tower, with the original base generators
+retained through each of the four monic quadratic quotients. -/
+abbrev RRQuad0 := RRIntegralRing
+
+noncomputable def rrQuadPoly1 : Polynomial RRQuad0 :=
+  rrQuadraticPolynomial (rrLiftRadicand 0 : RRQuad0)
+abbrev RRQuad1 := AdjoinRoot rrQuadPoly1
+noncomputable def rrQuadOf1 : RRQuad0 →+* RRQuad1 := AdjoinRoot.of rrQuadPoly1
+noncomputable def rrQuadEval1 : RRQuad1 →+* RRField :=
+  rrQuadraticAdjoinMap rrQuotientEval
+    (rrLiftRadicand 0 : RRQuad0) (rrPoints 0).2 (by
+      rw [map_natCast]
+      exact rrLiftRadicand_sample 0)
+theorem rrQuadEval1_root :
+    rrQuadEval1 (AdjoinRoot.root rrQuadPoly1) = (rrPoints 0).2 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadEval1_of (a : RRQuad0) :
+    rrQuadEval1 (rrQuadOf1 a) = rrQuotientEval a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadPoly2 : Polynomial RRQuad1 :=
+  rrQuadraticPolynomial (rrLiftRadicand 1 : RRQuad1)
+abbrev RRQuad2 := AdjoinRoot rrQuadPoly2
+noncomputable def rrQuadOf2 : RRQuad1 →+* RRQuad2 := AdjoinRoot.of rrQuadPoly2
+noncomputable def rrQuadEval2 : RRQuad2 →+* RRField :=
+  rrQuadraticAdjoinMap rrQuadEval1
+    (rrLiftRadicand 1 : RRQuad1) (rrPoints 1).2 (by
+      rw [map_natCast]
+      exact rrLiftRadicand_sample 1)
+theorem rrQuadEval2_root :
+    rrQuadEval2 (AdjoinRoot.root rrQuadPoly2) = (rrPoints 1).2 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadEval2_of (a : RRQuad1) :
+    rrQuadEval2 (rrQuadOf2 a) = rrQuadEval1 a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadPoly3 : Polynomial RRQuad2 :=
+  rrQuadraticPolynomial (rrLiftRadicand 2 : RRQuad2)
+abbrev RRQuad3 := AdjoinRoot rrQuadPoly3
+noncomputable def rrQuadOf3 : RRQuad2 →+* RRQuad3 := AdjoinRoot.of rrQuadPoly3
+noncomputable def rrQuadEval3 : RRQuad3 →+* RRField :=
+  rrQuadraticAdjoinMap rrQuadEval2
+    (rrLiftRadicand 2 : RRQuad2) (rrPoints 2).2 (by
+      rw [map_natCast]
+      exact rrLiftRadicand_sample 2)
+theorem rrQuadEval3_root :
+    rrQuadEval3 (AdjoinRoot.root rrQuadPoly3) = (rrPoints 2).2 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadEval3_of (a : RRQuad2) :
+    rrQuadEval3 (rrQuadOf3 a) = rrQuadEval2 a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadPoly4 : Polynomial RRQuad3 :=
+  rrQuadraticPolynomial (rrLiftRadicand 3 : RRQuad3)
+abbrev RRQuad4 := AdjoinRoot rrQuadPoly4
+noncomputable def rrQuadOf4 : RRQuad3 →+* RRQuad4 := AdjoinRoot.of rrQuadPoly4
+noncomputable def rrQuadEval4 : RRQuad4 →+* RRField :=
+  rrQuadraticAdjoinMap rrQuadEval3
+    (rrLiftRadicand 3 : RRQuad3) (rrPoints 3).2 (by
+      rw [map_natCast]
+      exact rrLiftRadicand_sample 3)
+theorem rrQuadEval4_root :
+    rrQuadEval4 (AdjoinRoot.root rrQuadPoly4) = (rrPoints 3).2 := by
+  exact rrQuadraticAdjoinMap_root _ _ _ _
+theorem rrQuadEval4_of (a : RRQuad3) :
+    rrQuadEval4 (rrQuadOf4 a) = rrQuadEval3 a := by
+  exact rrQuadraticAdjoinMap_of _ _ _ _ _
+
+noncomputable def rrQuadY : Fin 4 → RRQuad4 :=
+  ![rrQuadOf4 (rrQuadOf3 (rrQuadOf2 (AdjoinRoot.root rrQuadPoly1))),
+    rrQuadOf4 (rrQuadOf3 (AdjoinRoot.root rrQuadPoly2)),
+    rrQuadOf4 (AdjoinRoot.root rrQuadPoly3), AdjoinRoot.root rrQuadPoly4]
+
+theorem rrQuadY_sample (j : Fin 4) :
+    rrQuadEval4 (rrQuadY j) = (rrPoints j).2 := by
+  fin_cases j <;> simp [rrQuadY, rrQuadEval4_of, rrQuadEval3_of, rrQuadEval2_of,
+    rrQuadEval1_root, rrQuadEval2_root, rrQuadEval3_root, rrQuadEval4_root]
+
+#print axioms rrQuadY_sample
+
 end Multicubes
