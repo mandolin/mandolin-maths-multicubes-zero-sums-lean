@@ -20,14 +20,22 @@ lemma cubeT_map (f:A→+*B)(d:Fin 364→A){n:Nat}(a:Fin n→PA):
 lemma cube9_map (f:A→+*B)(d:Fin 364→A)(a:Fin 9→PA):
  portMap f∘cube9 d a=cube9 (f∘d) (portMap f∘a):=by unfold cube9; rw [mt_map,mt_map]
 lemma num9_map (f:A→+*B)(d:Fin 364→A)(a:Fin 9→PA)(P:Fin 7→PA):
- portMap f∘num9 d a P=num9 (f∘d) (portMap f∘a) (portMap f∘P):=by unfold num9; rw [addT_map,cube9_map,negT_map]
+ portMap f∘num9 d a P=num9 (f∘d) (portMap f∘a) (portMap f∘P):=by
+ unfold num9
+ rw [addT_map f d (cube9 d a) (negT P),cube9_map f d a,negT_map f P]
 lemma scalarErr_map (f:A→+*B)(d:Fin 364→A)(x y q:PA):
  portMap f (sourceScalarCubeErr d x y q)=sourceScalarCubeErr (f∘d) (portMap f x) (portMap f y) (portMap f q) := by
  simp only [sourceScalarCubeErr,add_map,mul_map,const_map,map_ofNat]
 lemma cubeErr_map (f:A→+*B)(d:Fin 364→A)(q:A)(z v:Fin 9→PA):
  portMap f∘cubeErr9 d q z v=cubeErr9 (f∘d) (f q) (portMap f∘z) (portMap f∘v):=by
  unfold cubeErr9
- rw [mt_map,addT_map,addT_map,sc_map,sc_map,sc_map,mt_map,mt_map,mt_map]
+ let a := sc (pConst 3) (mt d z z)
+ let b := sc (pMul (pConst 3) (pConst q)) (mt d z v)
+ let c := sc (pMul (pConst q) (pConst q)) (mt d v v)
+ change portMap f ∘ mt d v (addT d (addT d a b) c) = _
+ rw [mt_map f d v (addT d (addT d a b) c),addT_map f d (addT d a b) c,addT_map f d a b]
+ dsimp only [a,b,c]
+ rw [sc_map f (pConst 3) (mt d z z),sc_map f (pMul (pConst 3) (pConst q)) (mt d z v),sc_map f (pMul (pConst q) (pConst q)) (mt d v v),mt_map f d z z,mt_map f d z v,mt_map f d v v]
  simp only [const_map,mul_map,map_ofNat]
 lemma remFn_map (f:A→+*B)(d:Fin 364→A)(n:Nat)(D:Nat→PA){m:Nat}(a:Fin m→PA):
  portMap f∘initialRemainder d n D (List.ofFn a)=initialRemainder (f∘d) n (portMap f∘D) (List.ofFn (portMap f∘a)):=by
