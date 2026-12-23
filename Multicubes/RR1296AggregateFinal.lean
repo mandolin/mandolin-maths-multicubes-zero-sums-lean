@@ -3807,15 +3807,42 @@ theorem rrSimpleQuadratic_span {K L : Type*} [Field K] [Field L] [Algebra K L]
   have h := B.basis.sum_repr z
   rw [← e.sum_comp, Fin.sum_univ_two] at h
   refine ⟨B.basis.repr z (e 0), B.basis.repr z (e 1), ?_⟩
-  rw [← h]
-  simp only [B.basis_eq_pow, Algebra.smul_def]
+  simp only [B.basis_eq_pow, Algebra.smul_def] at h
   have h0 : (e 0).val = 0 := rfl
   have h1 : (e 1).val = 1 := rfl
-  rw [h0,h1,pow_zero,pow_one,mul_one]
-  rfl
+  rw [h0,h1,pow_zero,pow_one,mul_one] at h
+  exact h.symm
 
 #print axioms rrFieldI_mem
 #print axioms rrFieldQ4_mem
 #print axioms rrSimpleQuadratic_span
+
+
+/-- Apply square-class exclusion directly in the actual simple extension. -/
+theorem rrSimpleQuadratic_exclude {K L : Type*} [Field K] [Field L]
+    [Algebra K L] [CharZero K]
+    (r : L) (d c : K) (hr : r^2 = algebraMap K L d)
+    (hd : ∀ a : K, d ≠ a^2)
+    (hc : ∀ a : K, c ≠ a^2)
+    (hcd : ∀ a : K, c*d ≠ a^2) :
+    ∀ z : IntermediateField.adjoin K ({r} : Set L),
+      algebraMap K _ c ≠ z^2 := by
+  let E := IntermediateField.adjoin K ({r} : Set L)
+  let t : E := IntermediateField.AdjoinSimple.gen K r
+  have hind : ∀ a : K, r ≠ algebraMap K L a := by
+    intro a ha
+    apply hd a
+    apply (algebraMap K L).injective
+    rw [map_pow, ← ha, hr]
+  have ht : t^2 = algebraMap K E d := by
+    apply Subtype.ext
+    exact hr
+  have hn : ∀ a : K, t ≠ algebraMap K E a := by
+    intro a ha
+    exact hind a (congrArg Subtype.val ha)
+  exact rrQuadraticExcludeNext_mul (algebraMap K E) t d c
+    (by norm_num) ht hn (rrSimpleQuadratic_span r d hr hind) hc hcd
+
+#print axioms rrSimpleQuadratic_exclude
 
 end Multicubes
