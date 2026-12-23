@@ -3679,4 +3679,45 @@ theorem rrEllipticWitness_of_quad_injective
 
 #print axioms rrEllipticWitness_of_quad_injective
 
+
+/-- Odd-degree extensions cannot acquire a square root of a nonsquare
+from the base field. This separates the cubic generator from the
+multiquadratic square-class calculation. -/
+theorem rrOddDegree_square_exclusion {K L : Type*} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L]
+    (hodd : ¬ 2 ∣ Module.finrank K L) (d : K)
+    (hd : ∀ a : K, d ≠ a^2) (z : L) :
+    algebraMap K L d ≠ z^2 := by
+  intro hz
+  let p : Polynomial K := Polynomial.X^2 - Polynomial.C d
+  have hp : p.Monic := by
+    dsimp [p]
+    monicity <;> norm_num
+  have hdeg : p.natDegree = 2 := by
+    dsimp [p]
+    compute_degree <;> simp
+  have hroot : Polynomial.aeval z p = 0 := by
+    simp [p, ← hz]
+  have hint : IsIntegral K z := ⟨p,hp,hroot⟩
+  have hle : (minpoly K z).natDegree ≤ 2 := by
+    rw [← hdeg]
+    exact Polynomial.natDegree_le_of_dvd (minpoly.dvd K z hroot) hp.ne_zero
+  have hpos : 0 < (minpoly K z).natDegree := minpoly.natDegree_pos hint
+  have hnot : (minpoly K z).natDegree ≠ 1 := by
+    intro h1
+    have he := minpoly.eq_X_sub_C_of_natDegree_eq_one h1
+    have hv := minpoly.aeval K z
+    rw [he] at hv
+    have hz' : z = algebraMap K L ((minpoly K z).coeff 0 * (-1)) := by
+      simpa [sub_eq_zero, mul_comm] using hv
+    apply hd ((minpoly K z).coeff 0 * (-1))
+    apply (algebraMap K L).injective
+    rw [map_pow, ← hz', hz]
+  have htwo : (minpoly K z).natDegree = 2 := by omega
+  apply hodd
+  rw [← htwo]
+  exact minpoly.degree_dvd hint
+
+#print axioms rrOddDegree_square_exclusion
+
 end Multicubes
