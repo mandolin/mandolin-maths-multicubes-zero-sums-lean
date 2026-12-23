@@ -3634,6 +3634,10 @@ theorem rrQuadComplex4_injective_of_subfields
     (n2 : rrQuadComplexRoot 2 ∉ K2)
     (n3 : rrQuadComplexRoot 3 ∉ K3) :
     Function.Injective rrQuadComplex4 := by
+  letI : Nontrivial RRQuad0 := rrComplexEmbedding.domain_nontrivial
+  letI : Nontrivial RRQuad1 := rrQuadComplex1.domain_nontrivial
+  letI : Nontrivial RRQuad2 := rrQuadComplex2.domain_nontrivial
+  letI : Nontrivial RRQuad3 := rrQuadComplex3.domain_nontrivial
   have i1 : Function.Injective rrQuadComplex1 :=
     rrQuadraticComplex_injective_of_subfield rrComplexEmbedding
       rrComplexEmbedding_injective K0 h0 _ _ _ n0
@@ -3644,5 +3648,35 @@ theorem rrQuadComplex4_injective_of_subfields
   exact rrQuadraticComplex_injective_of_subfield rrQuadComplex3 i3 K3 h3 _ _ _ n3
 
 #print axioms rrQuadComplex4_injective_of_subfields
+
+
+/-- Once the concrete complex map is injective, the actual integral tower
+supplies the geometric witness without further coordinate assumptions. -/
+theorem rrEllipticWitness_of_quad_injective
+    (hf : Function.Injective rrQuadComplex4) :
+    ∃ X Y : Fin 4 → ℂ, rrEllipticLocus X Y ∧
+      rrActiveUnits X Y ∧ ∀ b : RRLabel,
+      Matrix.det (fun r j => rrChartMatrix (rrRealRoot : ℂ) Complex.I X Y b r
+        (rrLeadingCols b j) :
+        Matrix (Fin (rrRowCount (rrN b))) (Fin (rrRowCount (rrN b))) ℂ) ≠ 0 := by
+  let lift : RRQuad0 → RRQuad4 := fun a => rrQuadOf4 (rrQuadOf3 (rrQuadOf2 (rrQuadOf1 a)))
+  have hc (a : RRQuad0) : rrQuadComplex4 (lift a) = rrComplexEmbedding a := by
+    simp only [lift, rrQuadComplex4_of, rrQuadComplex3_of, rrQuadComplex2_of, rrQuadComplex1_of]
+  have hs (a : RRQuad0) : rrQuadEval4 (lift a) = rrQuotientEval a := by
+    simp only [lift, rrQuadEval4_of, rrQuadEval3_of, rrQuadEval2_of, rrQuadEval1_of]
+  apply rrEllipticWitness_of_quadratic_model rrQuadComplex4 rrQuadEval4 hf
+    (lift rrU) (lift rrI) rrQuadY
+  · rw [hc]
+    simp [rrComplexEmbedding, rrU, rrTargetMap_mk, rrTargetEval]
+  · rw [hc]
+    simp [rrComplexEmbedding, rrI, rrTargetMap_mk, rrTargetEval]
+  · rw [hs]
+    simp [rrU, rrQuotientEval_mk, rrIntegralEval]
+  · rw [hs]
+    simp [rrI, rrQuotientEval_mk, rrIntegralEval]
+  · exact rrQuadY_sample
+  · exact rrQuadY_sq
+
+#print axioms rrEllipticWitness_of_quad_injective
 
 end Multicubes
