@@ -3351,10 +3351,10 @@ theorem rrQuadraticAdjoinMap_of {R S : Type*} [CommRing R] [CommRing S]
 theorem rrQuadraticAdjoin_root_sq {R : Type*} [CommRing R] (d : R) :
     (AdjoinRoot.root (rrQuadraticPolynomial d))^2 =
       AdjoinRoot.of (rrQuadraticPolynomial d) d := by
-  have h := AdjoinRoot.eval₂_root (rrQuadraticPolynomial d)
-  apply sub_eq_zero.mp
-  simpa only [rrQuadraticPolynomial, Polynomial.eval₂_sub, Polynomial.eval₂_pow,
-    Polynomial.eval₂_X, Polynomial.eval₂_C] using h
+  have h := AdjoinRoot.mk_self (rrQuadraticPolynomial d)
+  change AdjoinRoot.mk (rrQuadraticPolynomial d) (Polynomial.X^2 - Polynomial.C d) = 0 at h
+  rw [map_sub, map_pow] at h
+  exact sub_eq_zero.mp h
 
 #print axioms rrQuadraticAdjoinMap_root
 #print axioms rrQuadraticAdjoinMap_of
@@ -3398,5 +3398,31 @@ theorem rrQuadraticAdjoinMap_injective_of_span {R K L : Type*}
   simpa only [map_sub, sub_eq_zero] using h
 
 #print axioms rrQuadraticAdjoinMap_injective_of_span
+
+
+theorem rrQuadraticAdjoin_span {R : Type*} [CommRing R] [Nontrivial R] (d : R) :
+    ∀ z : AdjoinRoot (rrQuadraticPolynomial d), ∃ a b : R,
+      z = AdjoinRoot.of (rrQuadraticPolynomial d) a +
+        AdjoinRoot.of (rrQuadraticPolynomial d) b * AdjoinRoot.root (rrQuadraticPolynomial d) := by
+  classical
+  have hm : (rrQuadraticPolynomial d).Monic := by
+    unfold rrQuadraticPolynomial
+    monicity
+  have hn : (rrQuadraticPolynomial d).natDegree = 2 := by
+    unfold rrQuadraticPolynomial
+    compute_degree
+  intro z
+  let B := AdjoinRoot.powerBasisAux' hm
+  let c := B.repr z
+  have h := AdjoinRoot.powerBasisAux'_repr_symm_apply hm c
+  have hz : B.repr.symm c = z := B.repr.symm_apply_apply z
+  rw [hz] at h
+  let e : Fin 2 ≃ Fin (rrQuadraticPolynomial d).natDegree := finCongr hn.symm
+  refine ⟨c (e 0), c (e 1), ?_⟩
+  rw [h, ← e.sum_comp]
+  simp [Fin.sum_univ_two, e, Polynomial.monomial_eq_C_mul_X, map_add, map_mul,
+    map_pow, AdjoinRoot.of, AdjoinRoot.root]
+
+#print axioms rrQuadraticAdjoin_span
 
 end Multicubes
