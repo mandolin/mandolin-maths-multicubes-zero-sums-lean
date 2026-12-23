@@ -9,7 +9,7 @@ abbrev rrM (b : RRLabel) := 3 * rrN b - 9
 abbrev rrC (b : RRLabel) := 3 * rrN b - 3
 
 theorem rrN_ge9 (b : RRLabel) : 9 ≤ rrN b := by
-  unfold rrN
+  change 9 ≤ 6 + (11 + Multicubes.rrWeight b) / 3
   omega
 
 theorem rrColumnCountSplit (b : RRLabel) : rrM b + 6 = rrC b :=
