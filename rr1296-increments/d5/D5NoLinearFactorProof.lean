@@ -97,6 +97,7 @@ theorem no_plane_dim (W : Submodule K (V K)) (h6:(6:K)≠0)
     intro z hz
     apply LinearMap.BilinForm.mem_orthogonal_iff.mpr
     intro y hy
+    change diagB x y z = 0
     rw [diagB_apply]
     exact htri y z hy hz
   have hk : W ⊓ LinearMap.ker (diagB x)=⊥ := by
