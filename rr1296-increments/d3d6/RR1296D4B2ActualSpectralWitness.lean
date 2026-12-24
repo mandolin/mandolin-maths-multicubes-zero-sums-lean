@@ -68,7 +68,9 @@ lemma actual_W_closed (r:K) (j:Fin 5) (n:Fin 81) : physicalW r fs j n=if n.val=1
   · have e:n=0 := Fin.ext hn; subst n; simp [Fin.sum_univ_succ]
   · by_cases hn1:n.val=1
     · have e:n=1 := Fin.ext hn1
-      subst n; norm_num [Fin.sum_univ_two]
+      subst n
+      change (∑ k : Fin 2, (if k.val = 0 then 0 else (-1:K)^k.val) * (if 1-k.val≤1 then 1 else 0)) = -1
+      norm_num [Fin.sum_univ_two]
     · let m:=n.val-1
       have e:n.val=m+1 := by dsimp [m];omega
       rw [if_neg hn1]
@@ -79,7 +81,8 @@ lemma actual_W_closed (r:K) (j:Fin 5) (n:Fin 81) : physicalW r fs j n=if n.val=1
         apply Finset.sum_eq_zero
         intro k _
         rw [if_neg (show ¬m+1-k.val≤1 by omega),mul_zero]
-      simp only [H, zero_add]
+      change ((∑ i:Fin m,(if i.val=0 then 0 else (-1:K)^i.val)*(if m+1-i.val≤1 then 1 else 0)) + (if m=0 then 0 else (-1:K)^m)*(if m+1-m≤1 then 1 else 0)) + (if m+1=0 then 0 else (-1:K)^(m+1))*(if m+1-(m+1)≤1 then 1 else 0) = 0
+      rw [H]
       have hm : m≠0 := by dsimp [m];omega
       simp [hm,pow_succ]
 #print axioms en_closed
