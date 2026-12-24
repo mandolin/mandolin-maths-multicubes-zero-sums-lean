@@ -1,0 +1,20 @@
+import D5Fresh0630
+import D5ActualTwoRayPrepare
+import D5RayInvolutions
+import D5RaySecondInverse
+#print axioms D5RayDiscriminantNonzero.rational_noncube
+#print axioms D5RayFirstIntegerBox.actual_integer_box
+#print axioms D5RaySelectionInterface.new_prime_center
+#print axioms D5RayFirstGlobalSelect.select_first_center
+#print axioms D5RayFirstAvoidPolynomial.actual_nonzero_guard
+#print axioms D5RayFirstGuardSelect.finite_bad_ratios
+#print axioms D5RayNormalizeFive.normalize_five
+#print axioms D5ActualFirstPrepare.first_prepare
+#print axioms D5RaySecondGlobalSelect.select_second_center
+#print axioms D5RaySecondAvoidPolynomial.actual_nonzero_guard
+#print axioms D5RaySecondGuardSelect.finite_bad_ratios
+#print axioms D5ActualSecondPrepare.second_prepare
+#print axioms D5ActualTwoRayPrepare.both_prepare
+#print axioms D5RayInvolutions.first_inverse_normalized
+
+#print axioms D5RaySecondInverse.second_actual_inverse

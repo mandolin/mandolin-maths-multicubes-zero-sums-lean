@@ -1,0 +1,11 @@
+import D5Fresh0432
+import D5OddCubicLocal
+import D5RealNormActual
+import D5ActualHasseFactors
+import D5ExactGuardPreserve
+#print axioms D5OddCubicLocal.actual_odd_cubic_beta_seed
+#print axioms D5RealNormActual.real_actual_seed
+#print axioms D5ActualHasseFactors.actual_factor_norm
+#print axioms D5ActualNormQuotient.actual_cubic_norm_descent
+#print axioms D5PhaseBeforeHasse.actual_PhaseAt_to_beta
+#print axioms D5SameHasseIntegerOuter.same_hasse_integer_outer

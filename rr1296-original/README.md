@@ -1,0 +1,5 @@
+# RR1296 canonical original Lean 4.33.1 source freeze
+
+This isolated subproject preserves 2,122 selected original Lean source files without namespace, import, or proof edits. Three optional historical modules are excluded. Existing branch files are intentionally untouched.
+
+`lean-toolchain` and `lakefile.toml` are the original archived configuration. `lake-manifest.json` is the exact resolved Lean 4.33.1 lock (Mathlib and eight transitive dependencies); `lake-manifest.original.json` preserves the originally archived serialization of the same dependency pins. `BUILD_ORDER.txt`, `TOPO_LAYERS.json`, `EXTERNAL_IMPORTS.txt`, and `SOURCE_SHA256.txt` are the static source topology and byte checks. The original Lake library roots do not name the frozen flat/dotted modules; add their exact roots in a derived CI configuration, keeping this frozen configuration as baseline. CI and full independent verification remain separate tasks. No private execution logs or raw construction archives are included.

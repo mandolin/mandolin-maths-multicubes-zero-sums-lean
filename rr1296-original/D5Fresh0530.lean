@@ -1,0 +1,8 @@
+import D5Fresh0515
+import D5ActualSmallPrimes
+#print axioms D5ActualSmallPrimes.actual_padic2
+#print axioms D5ActualSmallPrimes.actual_padic3
+#print axioms D5Padic2AllNormalized.k2_original
+#print axioms D5Padic2K2Negative.k2_negative_seed
+#print axioms D5Padic2K2Integral.k2_integral_seed
+#print axioms D5SmallPrimeNormClass.cubic_case_norm

@@ -1,0 +1,156 @@
+import Multicubes.RR1296Labels
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+namespace Multicubes
+open Polynomial
+def rrH (b : RRLabel) : ℕ := (11 + rrWeight b) / 3
+def rrL (b : RRLabel) : ℕ := 3*rrH b-9-rrWeight b
+def rrColumnCount (n : ℕ) := 3*n-3
+def rrRowCount (n : ℕ) := 3*n-9
+def rrBlockRows : List ℕ := [3,3,6,6,2,4,8,8,2]
+def rrMonomials (n : ℕ) : List (ℕ × ℕ) :=
+  (List.range 3).flatMap fun b => (List.range (n - 2*b + 1)).map fun a => (a,b)
+
+def rrInfinityMonomials (n : ℕ) : List (ℕ × ℕ) :=
+  (rrMonomials n).map fun (a,b) => (a + 23 - n,b)
+
+theorem rrMasterMonomials_count : (rrMonomials 23).length = 66 := by decide
+def rrSimpleJet {K : Type*} [Field K] (u : K)
+    (g h a b : ℕ) : K :=
+  if g = 0 then
+    if a = h then (-u / 2)^b else 0
+  else if g = 1 then
+    if 23-a-2*b = h then (u / 2)^b else 0
+  else if g = 4 then
+    if b = h then (-1)^a else 0
+  else if g = 5 then
+    if b = h/2 then
+      if a%3 = h%2 then 1 else if a%3 = 2 then -1 else 0
+    else 0
+  else if g = 8 then
+    if b = h then 1 else 0
+  else 0
+
+def rrSimpleJetBlock {K : Type*} [Field K] (u : K) (g : Fin 9) :
+    Matrix (Fin (rrBlockRows.getD g.val 0)) (Fin 66) K :=
+  fun h j =>
+    let m := (rrMonomials 23).getD j.val (0,0)
+    rrSimpleJet u g.val h.val m.1 m.2
+
+noncomputable def rrWeierstrassJet {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) : K :=
+  let c := u^2*i/2
+  let D : Polynomial K := if g = 2 then X^2 - C (c^2)
+    else X^2 + C c * X + C (c^2)
+  let e := (a+b)/3
+  if h/2 = (a+b)%3 then
+    2^e * (Polynomial.modByMonic (X^(3*e+b)) D).coeff (h%2)
+  else 0
+
+open Polynomial in
+noncomputable def rrQuarticJet {K : Type*} [Field K] (u : K)
+    (g h a b : ℕ) : K :=
+  let m : K := if g = 6 then 1 else -1
+  let D : Polynomial K := X^4 + C (m^3*(u+u^2))*X^3 +
+    C (m^2*(2+u+u^2/2))*X^2 + C (m*(1+u+u^2/2))*X + C (u^2/2)
+  let Z : Polynomial K := C (-1-u/2-u^2/2) +
+    C (m*(-2-3*u/2-u^2))*X +
+    C (m^2*(-1-3*u/2-u^2))*X^2 +
+    C (m^3*(-1-u^2/2))*X^3
+  if h < 4 then
+    (Polynomial.modByMonic (X^a*Z^b) D).coeff h
+  else
+    (2*(a : K)) * (Polynomial.modByMonic (X^(a-1)*Z^(b+2)) D).coeff (h-4) +
+    (b : K) * (Polynomial.modByMonic (X^(a+5)*Z^(b-1)) D).coeff (h-4)
+
+/-- All nine fixed blocks, before clearing row denominators. -/
+noncomputable def rrFixedJet {K : Type*} [Field K] (u i : K)
+    (g h a b : ℕ) : K :=
+  if g = 2 ∨ g = 3 then rrWeierstrassJet u i g h a b
+  else if g = 6 ∨ g = 7 then rrQuarticJet u g h a b
+  else rrSimpleJet u g h a b
+
+noncomputable def rrFixedJetBlock {K : Type*} [Field K] (u i : K) (g : Fin 9) :
+    Matrix (Fin (rrBlockRows.getD g.val 0)) (Fin 66) K :=
+  fun h j =>
+    let m := (rrMonomials 23).getD j.val (0,0)
+    rrFixedJet u i g.val h.val m.1 m.2
+
+
+/-- The four variable-point divisors from the original variable() routine,
+    with leading coefficients normalized to one. -/
+
+noncomputable def rrVariableDivisor {K : Type*} [Field K]
+    (y : Fin 4 → K) (g : Fin 4) : Polynomial K :=
+  if g.val = 0 then Polynomial.X^3 + Polynomial.C (y 0)
+  else if g.val = 1 then Polynomial.X^3 + Polynomial.C ((y 1)⁻¹)
+  else if g.val = 2 then Polynomial.X^6 + Polynomial.C (2*y 2)*Polynomial.X^3 + 1
+  else Polynomial.X^6 + Polynomial.C ((2-y 3)/(2+y 3))
+
+def rrVariableRows : Fin 4 → ℕ := ![3,3,6,6]
+
+theorem rrVariableRows_count : (∑ g : Fin 4, rrVariableRows g) = 18 := by decide
+
+open Polynomial in
+noncomputable def rrVariableJet {K : Type*} [Field K]
+    (y : Fin 4 → K) (z : Fin 4 → Polynomial K)
+    (g : Fin 4) (h a b : ℕ) : K :=
+  (Polynomial.modByMonic (X^a * (z g)^b) (rrVariableDivisor y g)).coeff h
+
+open Polynomial in
+noncomputable def rrBottom {K : Type*} [Field K] : Polynomial K :=
+  Polynomial.C (1/4 : K) * (Polynomial.X^6 - 1)
+
+/-- Explicit inverse of s² modulo s⁶ + c*s³ + d, when d is nonzero. -/
+noncomputable def rrInverseXsq {K : Type*} [Field K] (c d : K) : Polynomial K :=
+  Polynomial.C (-d⁻¹) * (Polynomial.X^4 + Polynomial.C c * Polynomial.X)
+
+noncomputable def rrVariableZ {K : Type*} [Field K]
+    (x y : Fin 4 → K) (g : Fin 4) : Polynomial K :=
+  if g.val = 0 then Polynomial.C (x 0)
+  else if g.val = 1 then Polynomial.C (-x 1) * Polynomial.X^2
+  else
+    let c : K := if g.val = 2 then 2*y 2 else 0
+    let d : K := if g.val = 2 then 1 else (2-y 3)/(2+y 3)
+    let k : K := if g.val = 2 then (x 2)⁻¹ else x 3
+    Polynomial.modByMonic (Polynomial.C k * rrBottom * rrInverseXsq c d)
+      (rrVariableDivisor y g)
+
+def rrFixedSteps : Fin 9 → ℕ := ![3,3,6,6,1,2,4,4,1]
+
+def rrSelectedRows (b : RRLabel) (g : Fin 9) : ℕ :=
+  if h : g.val < 4 then rrFixedSteps g * (b.1 ⟨g.val,h⟩).val
+  else if h : g.val < 8 then
+    rrFixedSteps g * (b.2 ⟨g.val-4,by omega⟩).val
+  else rrL b
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+noncomputable def rrChartFixedEntry {K : Type*} [Field K] (u i : K)
+    (n : ℕ) (g : Fin 9) (h a b : ℕ) : K :=
+  rrFixedJet u i g.val h (if g.val = 1 then a+23-n else a) b
+
+
+/-- Ordered row descriptors: fixed blocks first, then the four variable blocks. -/
+def rrChartRows (b : RRLabel) : List (ℕ × ℕ) :=
+  ((List.finRange 9).flatMap fun g =>
+    (List.range (rrSelectedRows b g)).map fun h => (g.val,h)) ++
+  ((List.finRange 4).flatMap fun g =>
+    (List.range (rrVariableRows g)).map fun h => (9+g.val,h))
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+noncomputable def rrChartEntry {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (n : ℕ) (r m : ℕ × ℕ) : K :=
+  if h : r.1 < 9 then rrChartFixedEntry u i n ⟨r.1,h⟩ r.2 m.1 m.2
+  else if h : r.1 - 9 < 4 then
+    rrVariableJet y (rrVariableZ x y) ⟨r.1-9,h⟩ r.2 m.1 m.2
+  else 0
+
+noncomputable def rrChartMatrix {K : Type*} [Field K] (u i : K)
+    (x y : Fin 4 → K) (b : RRLabel) :
+    Matrix (Fin (rrRowCount (rrN b))) (Fin (rrColumnCount (rrN b))) K :=
+  fun r j => rrChartEntry u i x y (rrN b)
+    ((rrChartRows b).getD r.val (0,0))
+    ((rrMonomials (rrN b)).getD j.val (0,0))
+end Multicubes

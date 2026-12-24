@@ -1,0 +1,7 @@
+import D5Fresh0420
+import D5SameHasseIntegerOuter
+#print axioms D5SameHasseIntegerOuter.same_hasse_integer_outer
+#print axioms D5GlobalIntegralSync.fixed_eta_integral_sync
+#print axioms D5FinitePhaseBad.actual_finite_phase_bad
+#print axioms D5RationalIntegral.rational_all_p_integral
+#print axioms D5OutsidePhase.local_decode_integral

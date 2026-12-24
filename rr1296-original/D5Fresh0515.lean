@@ -1,0 +1,8 @@
+import D5Fresh0458
+import D5ActualLocalFivePlus
+#print axioms D5ActualLocalFivePlus.actual_p5plus_local_seed
+#print axioms D5NonnegativeNormalized.actual_nonnegative_ordered
+#print axioms D5RamifiedBetaSeed.ramified_beta_seed
+#print axioms D5EvenValNorm.even_val_seed
+#print axioms D5ActualOneRemaining.actual_companion_recovers_beta
+#print axioms D5SameHasseIntegerOuter.same_hasse_integer_outer

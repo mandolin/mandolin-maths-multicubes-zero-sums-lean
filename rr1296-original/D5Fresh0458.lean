@@ -1,0 +1,7 @@
+import D5Fresh0449
+import D5NegativeBothOrders
+#print axioms D5NegativeBothOrders.negative_both_orders
+#print axioms D5NegativeOrdered.ordered_negative_seed
+#print axioms D5NegativeValuation.actual_negative_valuation_seed
+#print axioms D5NormScaleSwap.norm_scale
+#print axioms D5SameHasseIntegerOuter.same_hasse_integer_outer

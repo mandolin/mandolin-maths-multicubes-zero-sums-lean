@@ -1,0 +1,18 @@
+import D5Fresh0555
+import D5RayFirstGlobalWitness
+import D5RayFinalSameTarget
+import D5RaySecondGlobalWitness
+import D5RayNormalizedPair
+#print axioms D5RayFirstPadicFull.first_split_box_full
+#print axioms D5RayFirstAllLocal.all_first_S
+#print axioms D5RayBoxPrecision.first_prepared_open
+#print axioms D5RayFirstGlobalWitness.first_selected_all
+#print axioms D5RaySecondResidue.second_S_residue
+#print axioms D5RaySecondResidue.second_outside_residue
+#print axioms D5RayFinalSameTarget.final_ray_conditions
+#print axioms D5RayPrimitiveInteger.actual_primitive_scale
+#print axioms D5RayUnitValuation.scale_valuation_ratio
+
+#print axioms D5RaySecondGlobalWitness.second_selected_all
+
+#print axioms D5RayNormalizedPair.pair_gcd

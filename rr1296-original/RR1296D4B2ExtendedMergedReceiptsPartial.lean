@@ -1,0 +1,237 @@
+import RR1296D4B2AuditExtendedBatchMerge
+import RR1296D4B2ProbeBatch1To2
+import RR1296D4B2ProbeBatch2To6
+import RR1296D4B2ProbeBatch6To18
+import RR1296D4B2ProbeBatch18To34
+import RR1296D4B2ProbeBatch34To50
+import RR1296D4B2ProbeBatch50To55
+import RR1296D4B2ProbeBatch55To62
+import RR1296D4B2ProbeBatch62To68
+import RR1296D4B2ProbeBatch68To72
+import RR1296D4B2ProbeBatch72To76
+import RR1296D4B2ProbeBatch76To79
+import RR1296D4B2ProbeBatch79To88
+import RR1296D4B2ProbeBatch88To98
+import RR1296D4B2ProbeBatch98To104
+import RR1296D4B2ProbeBatch104To110
+import RR1296D4B2ProbeBatch110To118
+import RR1296D4B2ProbeBatch118To124
+import RR1296D4B2ProbeBatch124To128
+import RR1296D4B2ProbeBatch128To132
+import RR1296D4B2ProbeBatch132To136
+import RR1296D4B2ProbeBatch136To142
+import RR1296D4B2ProbeBatch142To146
+import RR1296D4B2ProbeBatch146To150
+import RR1296D4B2ProbeBatch150To153
+import RR1296D4B2ProbeBatch153To156
+import RR1296D4B2ProbeBatch156To159
+import RR1296D4B2ProbeBatch159To161
+import RR1296D4B2ProbeBatch161To162
+import RR1296D4B2ProbeBatch162To171
+import RR1296D4B2ProbeBatch171To180
+import RR1296D4B2ProbeBatch180To186
+import RR1296D4B2ProbeBatch186To193
+import RR1296D4B2ProbeBatch193To200
+import RR1296D4B2ProbeBatch200To205
+import RR1296D4B2ProbeBatch205To209
+import RR1296D4B2ProbeBatch209To213
+import RR1296D4B2ProbeBatch213To217
+import RR1296D4B2ProbeBatch217To223
+import RR1296D4B2ProbeBatch223To227
+import RR1296D4B2ProbeBatch227To231
+import RR1296D4B2ProbeBatch231To234
+import RR1296D4B2ProbeBatch234To237
+import RR1296D4B2ProbeBatch237To240
+import RR1296D4B2ProbeBatch240To242
+import RR1296D4B2ProbeBatch242To243
+import RR1296D4B2ProbeBatch243To249
+import RR1296D4B2ProbeBatch249To256
+import RR1296D4B2ProbeBatch256To261
+import RR1296D4B2ProbeBatch261To266
+import RR1296D4B2ProbeBatch266To270
+import RR1296D4B2ProbeBatch270To277
+import RR1296D4B2ProbeBatch277To282
+import RR1296D4B2ProbeBatch282To286
+import RR1296D4B2ProbeBatch286To289
+import RR1296D4B2ProbeBatch289To292
+import RR1296D4B2ProbeBatch292To295
+import RR1296D4B2ProbeBatch295To298
+import RR1296D4B2ProbeBatch298To302
+import RR1296D4B2ProbeBatch302To306
+import RR1296D4B2ProbeBatch306To309
+import RR1296D4B2ProbeBatch309To312
+import RR1296D4B2ProbeBatch312To314
+import RR1296D4B2ProbeBatch314To316
+import RR1296D4B2ProbeBatch316To318
+import RR1296D4B2ProbeBatch318To319
+import RR1296D4B2ProbeBatch319To320
+import RR1296D4B2ProbeBatch320To321
+import RR1296D4B2ProbeBatch323To324
+import RR1296D4B2ProbeBatch324To330
+import RR1296D4B2ProbeBatch330To334
+import RR1296D4B2ProbeBatch334To340
+import RR1296D4B2ProbeBatch340To345
+import RR1296D4B2ProbeBatch345To349
+import RR1296D4B2ProbeBatch349To354
+import RR1296D4B2ProbeBatch354To360
+import RR1296D4B2ProbeBatch360To365
+import RR1296D4B2ProbeBatch365To369
+import RR1296D4B2ProbeBatch369To372
+import RR1296D4B2ProbeBatch372To375
+import RR1296D4B2ProbeBatch375To377
+import RR1296D4B2ProbeBatch377To381
+import RR1296D4B2ProbeBatch381To385
+import RR1296D4B2ProbeBatch385To388
+import RR1296D4B2ProbeBatch388To391
+import RR1296D4B2ProbeBatch391To394
+import RR1296D4B2ProbeBatch394To396
+import RR1296D4B2ProbeBatch396To398
+import RR1296D4B2ProbeBatch398To400
+import RR1296D4B2ProbeBatch405To412
+import RR1296D4B2ProbeBatch412To418
+import RR1296D4B2ProbeBatch418To422
+import RR1296D4B2ProbeBatch422To426
+import RR1296D4B2ProbeBatch426To429
+import RR1296D4B2ProbeBatch429To432
+import RR1296D4B2ProbeBatch432To437
+import RR1296D4B2ProbeBatch437To441
+import RR1296D4B2ProbeBatch441To445
+import RR1296D4B2ProbeBatch445To448
+import RR1296D4B2ProbeBatch448To451
+import RR1296D4B2ProbeBatch451To453
+import RR1296D4B2ProbeBatch453To455
+import RR1296D4B2ProbeBatch459To463
+import RR1296D4B2ProbeBatch463To466
+import RR1296D4B2ProbeBatch466To469
+import RR1296D4B2ProbeBatch469To471
+import RR1296D4B2ProbeBatch471To473
+import RR1296D4B2ProbeBatch486To493
+import RR1296D4B2ProbeBatch493To499
+import RR1296D4B2ProbeBatch499To503
+import RR1296D4B2ProbeBatch503To507
+import RR1296D4B2ProbeBatch507To510
+import RR1296D4B2ProbeBatch510To513
+import RR1296D4B2ProbeBatch513To518
+namespace RR1296D4B2ExtendedMergedReceiptsPartial
+open Multicubes RR1296D4B2AuditExtendedReceipt RR1296D4B2AuditLinearBatch RR1296D4B2AuditSixKnownReceipts RR1296D4B2AuditExtendedBatchMerge
+set_option maxRecDepth 100000
+set_option maxHeartbeats 20000000
+def blocks : List ExtendedBlock := [
+ ⟨1,1,by decide,RR1296D4B2ProbeBatch1To2.range_receipts⟩,
+ ⟨2,4,by decide,RR1296D4B2ProbeBatch2To6.range_receipts⟩,
+ ⟨6,12,by decide,RR1296D4B2ProbeBatch6To18.range_receipts⟩,
+ ⟨18,16,by decide,RR1296D4B2ProbeBatch18To34.range_receipts⟩,
+ ⟨34,16,by decide,RR1296D4B2ProbeBatch34To50.range_receipts⟩,
+ ⟨50,5,by decide,RR1296D4B2ProbeBatch50To55.range_receipts⟩,
+ ⟨55,7,by decide,RR1296D4B2ProbeBatch55To62.range_receipts⟩,
+ ⟨62,6,by decide,RR1296D4B2ProbeBatch62To68.range_receipts⟩,
+ ⟨68,4,by decide,RR1296D4B2ProbeBatch68To72.range_receipts⟩,
+ ⟨72,4,by decide,RR1296D4B2ProbeBatch72To76.range_receipts⟩,
+ ⟨76,3,by decide,RR1296D4B2ProbeBatch76To79.range_receipts⟩,
+ ⟨79,9,by decide,RR1296D4B2ProbeBatch79To88.range_receipts⟩,
+ ⟨88,10,by decide,RR1296D4B2ProbeBatch88To98.range_receipts⟩,
+ ⟨98,6,by decide,RR1296D4B2ProbeBatch98To104.range_receipts⟩,
+ ⟨104,6,by decide,RR1296D4B2ProbeBatch104To110.range_receipts⟩,
+ ⟨110,8,by decide,RR1296D4B2ProbeBatch110To118.range_receipts⟩,
+ ⟨118,6,by decide,RR1296D4B2ProbeBatch118To124.range_receipts⟩,
+ ⟨124,4,by decide,RR1296D4B2ProbeBatch124To128.range_receipts⟩,
+ ⟨128,4,by decide,RR1296D4B2ProbeBatch128To132.range_receipts⟩,
+ ⟨132,4,by decide,RR1296D4B2ProbeBatch132To136.range_receipts⟩,
+ ⟨136,6,by decide,RR1296D4B2ProbeBatch136To142.range_receipts⟩,
+ ⟨142,4,by decide,RR1296D4B2ProbeBatch142To146.range_receipts⟩,
+ ⟨146,4,by decide,RR1296D4B2ProbeBatch146To150.range_receipts⟩,
+ ⟨150,3,by decide,RR1296D4B2ProbeBatch150To153.range_receipts⟩,
+ ⟨153,3,by decide,RR1296D4B2ProbeBatch153To156.range_receipts⟩,
+ ⟨156,3,by decide,RR1296D4B2ProbeBatch156To159.range_receipts⟩,
+ ⟨159,2,by decide,RR1296D4B2ProbeBatch159To161.range_receipts⟩,
+ ⟨161,1,by decide,RR1296D4B2ProbeBatch161To162.range_receipts⟩,
+ ⟨162,9,by decide,RR1296D4B2ProbeBatch162To171.range_receipts⟩,
+ ⟨171,9,by decide,RR1296D4B2ProbeBatch171To180.range_receipts⟩,
+ ⟨180,6,by decide,RR1296D4B2ProbeBatch180To186.range_receipts⟩,
+ ⟨186,7,by decide,RR1296D4B2ProbeBatch186To193.range_receipts⟩,
+ ⟨193,7,by decide,RR1296D4B2ProbeBatch193To200.range_receipts⟩,
+ ⟨200,5,by decide,RR1296D4B2ProbeBatch200To205.range_receipts⟩,
+ ⟨205,4,by decide,RR1296D4B2ProbeBatch205To209.range_receipts⟩,
+ ⟨209,4,by decide,RR1296D4B2ProbeBatch209To213.range_receipts⟩,
+ ⟨213,4,by decide,RR1296D4B2ProbeBatch213To217.range_receipts⟩,
+ ⟨217,6,by decide,RR1296D4B2ProbeBatch217To223.range_receipts⟩,
+ ⟨223,4,by decide,RR1296D4B2ProbeBatch223To227.range_receipts⟩,
+ ⟨227,4,by decide,RR1296D4B2ProbeBatch227To231.range_receipts⟩,
+ ⟨231,3,by decide,RR1296D4B2ProbeBatch231To234.range_receipts⟩,
+ ⟨234,3,by decide,RR1296D4B2ProbeBatch234To237.range_receipts⟩,
+ ⟨237,3,by decide,RR1296D4B2ProbeBatch237To240.range_receipts⟩,
+ ⟨240,2,by decide,RR1296D4B2ProbeBatch240To242.range_receipts⟩,
+ ⟨242,1,by decide,RR1296D4B2ProbeBatch242To243.range_receipts⟩,
+ ⟨243,6,by decide,RR1296D4B2ProbeBatch243To249.range_receipts⟩,
+ ⟨249,7,by decide,RR1296D4B2ProbeBatch249To256.range_receipts⟩,
+ ⟨256,5,by decide,RR1296D4B2ProbeBatch256To261.range_receipts⟩,
+ ⟨261,5,by decide,RR1296D4B2ProbeBatch261To266.range_receipts⟩,
+ ⟨266,4,by decide,RR1296D4B2ProbeBatch266To270.range_receipts⟩,
+ ⟨270,7,by decide,RR1296D4B2ProbeBatch270To277.range_receipts⟩,
+ ⟨277,5,by decide,RR1296D4B2ProbeBatch277To282.range_receipts⟩,
+ ⟨282,4,by decide,RR1296D4B2ProbeBatch282To286.range_receipts⟩,
+ ⟨286,3,by decide,RR1296D4B2ProbeBatch286To289.range_receipts⟩,
+ ⟨289,3,by decide,RR1296D4B2ProbeBatch289To292.range_receipts⟩,
+ ⟨292,3,by decide,RR1296D4B2ProbeBatch292To295.range_receipts⟩,
+ ⟨295,3,by decide,RR1296D4B2ProbeBatch295To298.range_receipts⟩,
+ ⟨298,4,by decide,RR1296D4B2ProbeBatch298To302.range_receipts⟩,
+ ⟨302,4,by decide,RR1296D4B2ProbeBatch302To306.range_receipts⟩,
+ ⟨306,3,by decide,RR1296D4B2ProbeBatch306To309.range_receipts⟩,
+ ⟨309,3,by decide,RR1296D4B2ProbeBatch309To312.range_receipts⟩,
+ ⟨312,2,by decide,RR1296D4B2ProbeBatch312To314.range_receipts⟩,
+ ⟨314,2,by decide,RR1296D4B2ProbeBatch314To316.range_receipts⟩,
+ ⟨316,2,by decide,RR1296D4B2ProbeBatch316To318.range_receipts⟩,
+ ⟨318,1,by decide,RR1296D4B2ProbeBatch318To319.range_receipts⟩,
+ ⟨319,1,by decide,RR1296D4B2ProbeBatch319To320.range_receipts⟩,
+ ⟨320,1,by decide,RR1296D4B2ProbeBatch320To321.range_receipts⟩,
+ ⟨323,1,by decide,RR1296D4B2ProbeBatch323To324.range_receipts⟩,
+ ⟨324,6,by decide,RR1296D4B2ProbeBatch324To330.range_receipts⟩,
+ ⟨330,4,by decide,RR1296D4B2ProbeBatch330To334.range_receipts⟩,
+ ⟨334,6,by decide,RR1296D4B2ProbeBatch334To340.range_receipts⟩,
+ ⟨340,5,by decide,RR1296D4B2ProbeBatch340To345.range_receipts⟩,
+ ⟨345,4,by decide,RR1296D4B2ProbeBatch345To349.range_receipts⟩,
+ ⟨349,5,by decide,RR1296D4B2ProbeBatch349To354.range_receipts⟩,
+ ⟨354,6,by decide,RR1296D4B2ProbeBatch354To360.range_receipts⟩,
+ ⟨360,5,by decide,RR1296D4B2ProbeBatch360To365.range_receipts⟩,
+ ⟨365,4,by decide,RR1296D4B2ProbeBatch365To369.range_receipts⟩,
+ ⟨369,3,by decide,RR1296D4B2ProbeBatch369To372.range_receipts⟩,
+ ⟨372,3,by decide,RR1296D4B2ProbeBatch372To375.range_receipts⟩,
+ ⟨375,2,by decide,RR1296D4B2ProbeBatch375To377.range_receipts⟩,
+ ⟨377,4,by decide,RR1296D4B2ProbeBatch377To381.range_receipts⟩,
+ ⟨381,4,by decide,RR1296D4B2ProbeBatch381To385.range_receipts⟩,
+ ⟨385,3,by decide,RR1296D4B2ProbeBatch385To388.range_receipts⟩,
+ ⟨388,3,by decide,RR1296D4B2ProbeBatch388To391.range_receipts⟩,
+ ⟨391,3,by decide,RR1296D4B2ProbeBatch391To394.range_receipts⟩,
+ ⟨394,2,by decide,RR1296D4B2ProbeBatch394To396.range_receipts⟩,
+ ⟨396,2,by decide,RR1296D4B2ProbeBatch396To398.range_receipts⟩,
+ ⟨398,2,by decide,RR1296D4B2ProbeBatch398To400.range_receipts⟩,
+ ⟨405,7,by decide,RR1296D4B2ProbeBatch405To412.range_receipts⟩,
+ ⟨412,6,by decide,RR1296D4B2ProbeBatch412To418.range_receipts⟩,
+ ⟨418,4,by decide,RR1296D4B2ProbeBatch418To422.range_receipts⟩,
+ ⟨422,4,by decide,RR1296D4B2ProbeBatch422To426.range_receipts⟩,
+ ⟨426,3,by decide,RR1296D4B2ProbeBatch426To429.range_receipts⟩,
+ ⟨429,3,by decide,RR1296D4B2ProbeBatch429To432.range_receipts⟩,
+ ⟨432,5,by decide,RR1296D4B2ProbeBatch432To437.range_receipts⟩,
+ ⟨437,4,by decide,RR1296D4B2ProbeBatch437To441.range_receipts⟩,
+ ⟨441,4,by decide,RR1296D4B2ProbeBatch441To445.range_receipts⟩,
+ ⟨445,3,by decide,RR1296D4B2ProbeBatch445To448.range_receipts⟩,
+ ⟨448,3,by decide,RR1296D4B2ProbeBatch448To451.range_receipts⟩,
+ ⟨451,2,by decide,RR1296D4B2ProbeBatch451To453.range_receipts⟩,
+ ⟨453,2,by decide,RR1296D4B2ProbeBatch453To455.range_receipts⟩,
+ ⟨459,4,by decide,RR1296D4B2ProbeBatch459To463.range_receipts⟩,
+ ⟨463,3,by decide,RR1296D4B2ProbeBatch463To466.range_receipts⟩,
+ ⟨466,3,by decide,RR1296D4B2ProbeBatch466To469.range_receipts⟩,
+ ⟨469,2,by decide,RR1296D4B2ProbeBatch469To471.range_receipts⟩,
+ ⟨471,2,by decide,RR1296D4B2ProbeBatch471To473.range_receipts⟩,
+ ⟨486,7,by decide,RR1296D4B2ProbeBatch486To493.range_receipts⟩,
+ ⟨493,6,by decide,RR1296D4B2ProbeBatch493To499.range_receipts⟩,
+ ⟨499,4,by decide,RR1296D4B2ProbeBatch499To503.range_receipts⟩,
+ ⟨503,4,by decide,RR1296D4B2ProbeBatch503To507.range_receipts⟩,
+ ⟨507,3,by decide,RR1296D4B2ProbeBatch507To510.range_receipts⟩,
+ ⟨510,3,by decide,RR1296D4B2ProbeBatch510To513.range_receipts⟩,
+ ⟨513,5,by decide,RR1296D4B2ProbeBatch513To518.range_receipts⟩
+]
+theorem conditional_merge (h:∀k:Fin 1296,k.val∉knownIds→blocks.any (fun r=>covers r k)=true):∀b:RRLabel,ExtendedReceipt b:=
+ full_from_blocks blocks h
+#print axioms conditional_merge
+end RR1296D4B2ExtendedMergedReceiptsPartial

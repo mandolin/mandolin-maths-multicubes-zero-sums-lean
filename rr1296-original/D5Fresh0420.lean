@@ -1,0 +1,10 @@
+import D5SameTargetD2
+import D5SmallSameTarget
+import D5RationalCommonLift
+import D5RaySquareScaled
+import D5OuterResidueFamily
+#print axioms D5OuterResidueFamily.actual_outer_residue_family
+#print axioms D5SmallSameTarget.same_target_any_p
+#print axioms D5RaySquareScaled.normalized_U_square_test
+#print axioms D5SameTargetD2.common_D2_witness
+#print axioms D5RationalCommonLift.canonical
