@@ -11,7 +11,7 @@ universe u
 variable {K : Type u} [Field K] [CharZero K] [IsAlgClosed K]
 set_option maxHeartbeats 1800000
 set_option backward.isDefEq.respectTransparency false
-theorem selected_weier_divisor_iff (u i : K) (hu : u^3=2) (hi : i^2= -1) (g n : ℕ) (hn : n≤1)
+theorem selected_weier_divisor_iff (u i : K) (hu : u^3=2) (hi : i^2= -1) (g n : ℕ) (hn : n ≤ 1)
     (p : ActualAffine K) (q : InfinityAffine K) :
     (n=1 → weierStalkVanishing u i g p) ↔ divisorStalkVanish p q (weierPointDivisor u i hu hi g n) := by
   rw [←weierPointDivisor_stalk_iff]
