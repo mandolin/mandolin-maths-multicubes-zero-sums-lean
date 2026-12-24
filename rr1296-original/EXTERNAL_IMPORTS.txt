@@ -175,3 +175,12 @@ Mathlib.Tactic.SplitIfs
 Mathlib.Topology.Algebra.InfiniteSum.Basic
 Mathlib.Topology.Algebra.Order.Field
 Mathlib.Algebra.BigOperators.NatAntidiagonal
+Mathlib.Analysis.Complex.Polynomial.Basic
+Mathlib.FieldTheory.Galois.Basic
+Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+Mathlib.NumberTheory.Padics.WithVal
+Mathlib.RingTheory.Ideal.Int
+Mathlib.RingTheory.Norm.Defs
+Mathlib.RingTheory.TensorProduct.Maps
+Mathlib.Topology.Algebra.UniformRing

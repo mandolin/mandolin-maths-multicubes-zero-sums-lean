@@ -2133,3 +2133,9 @@ RR1296D3KummerScaleSmall2
 RR1296D3KummerFixedYAssembly
 RR1296D3KummerActualDegrees
 FreshFixedYActual
+D5ActualCompletionEmbedding
+D5HasseThin
+D5HasseCyclicThin
+D5QuadraticBaseChangeThin
+D5HasseTensorThin
+D5HasseTensorUnitThin
