@@ -6,7 +6,7 @@ open scoped BigOperators LaurentSeries
 variable {K : Type*} [Field K]
 def capped (n : Nat) (p : Fin 3 → Polynomial K) : Prop :=
   ∀ j : Fin 3, ∀ a : Nat, n<a+2*j.val → (p j).coeff a=0
-theorem truncate_eq (n m : Nat) (hn : 4≤n) (hnm : n≤m)
+theorem truncate_eq (n m : Nat) (hn : 4 ≤ n) (hnm : n ≤ m)
     (p : Fin 3 → Polynomial K) (hp : capped n p) (W : PowerSeries K) :
     rawAt m p W = rawAt n p W := by
   classical
@@ -28,7 +28,7 @@ theorem truncate_eq (n m : Nat) (hn : 4≤n) (hnm : n≤m)
     rw [hp j a (by omega)]
     simp
 variable [CharZero K] [IsAlgClosed K]
-theorem pole_bound_iff (n m : Nat) (hn : 4≤n) (hnm : n≤m)
+theorem pole_bound_iff (n m : Nat) (hn : 4 ≤ n) (hnm : n ≤ m)
     (p : Fin 3 → Polynomial K) (hp : capped m p) :
     capped n p ↔ ∀ a ∈ (infinityResiduePoly (K:=K)).roots, ∀ W : PowerSeries K,
       PowerSeries.constantCoeff W=a →
@@ -41,10 +41,10 @@ theorem pole_bound_iff (n m : Nat) (hn : 4≤n) (hnm : n≤m)
     exact no_lower_coeff n hn p W k hk
   · intro h
     by_contra hncap
-    have ex : ∃ r : Nat, n≤r ∧ capped r p := ⟨m,hnm,hp⟩
+    have ex : ∃ r : Nat, n ≤ r ∧ capped r p := ⟨m,hnm,hp⟩
     let r := Nat.find ex
     have hr := Nat.find_spec ex
-    have hrm : r≤m := Nat.find_min' ex ⟨hnm,hp⟩
+    have hrm : r ≤ m := Nat.find_min' ex ⟨hnm,hp⟩
     have hnr : n<r := by
       have hh : n≠r := fun e => hncap (e ▸ hr.2)
       omega
