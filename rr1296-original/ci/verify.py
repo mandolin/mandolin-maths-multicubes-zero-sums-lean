@@ -97,6 +97,8 @@ def main():
     env = dict(os.environ)
     env["LEAN_PATH"] = str(OLEANS) + os.pathsep + env.get("LEAN_PATH", "")
     passed, cached, failed, audits = 0, 0, [], 0
+    cached_audits = 0
+    identities = {}
     started = time.monotonic()
     try:
         for index, name in enumerate(names[:args.limit], 1):
@@ -104,11 +106,27 @@ def main():
             if any(status.get(d) in ("blocked", "failed") for d in deps[name]):
                 status[name] = "blocked"
                 continue
-            if (previous.get(name) == fingerprints[name] and
-                output_file.is_file() and output_file.stat().st_size > 0):
-                status[name] = "cached"
-                cached += 1
-                continue
+            dep_outputs = {d: identities[d] for d in deps[name]}
+            receipt = previous.get(name)
+            if isinstance(receipt, dict) and output_file.is_file():
+                obj = sha(output_file.read_bytes())
+                evidence = receipt.get("audit_output")
+                if (receipt.get("input") == fingerprints[name] and
+                    receipt.get("deps") == dep_outputs and
+                    receipt.get("object") == obj and isinstance(evidence, str) and
+                    receipt.get("audit_sha") == sha(evidence.encode())):
+                    try:
+                        count = audit(source[name], evidence, name)
+                        if count != receipt.get("audit_count"):
+                            raise RuntimeError("Cached audit count mismatch")
+                    except RuntimeError:
+                        pass
+                    else:
+                        identities[name] = obj
+                        status[name] = "cached"
+                        cached += 1
+                        cached_audits += count
+                        continue
             output_file.parent.mkdir(parents=True, exist_ok=True)
             output_file.unlink(missing_ok=True)
             result = subprocess.run(["lean", "-o", str(output_file), paths[name]],
@@ -130,7 +148,12 @@ def main():
                 failed.append(name)
                 print(f"AXIOM AUDIT FAILED [{index}/{args.limit}] {exc}\n{result.stdout[-6000:]}", flush=True)
                 continue
-            state[name] = fingerprints[name]
+            obj = sha(output_file.read_bytes())
+            identities[name] = obj
+            state[name] = {"input": fingerprints[name], "deps": dep_outputs,
+                "object": obj, "audit_output": result.stdout,
+                "audit_sha": sha(result.stdout.encode()),
+                "audit_count": len(re.findall(r"^\s*#print axioms\s+", source[name], re.M))}
             status[name] = "passed"
             passed += 1
             if index <= 12 or index % 25 == 0 or index == args.limit:
@@ -141,7 +164,7 @@ def main():
         REPORT.write_text("module\tstatus\n" +
             "".join(f"{n}\t{status[n]}\n" for n in names[:args.limit] if n in status))
     blocked = sum(s == "blocked" for s in status.values())
-    print(f"SUMMARY prefix={args.limit} new={passed} cached={cached} failed={len(failed)} blocked={blocked} explicit_axiom_checks_new={audits}", flush=True)
+    print(f"SUMMARY prefix={args.limit} new={passed} cached={cached} failed={len(failed)} blocked={blocked} explicit_axiom_checks_new={audits} explicit_axiom_checks_cached={cached_audits}", flush=True)
     return int(bool(failed or blocked))
 
 if __name__ == "__main__":
