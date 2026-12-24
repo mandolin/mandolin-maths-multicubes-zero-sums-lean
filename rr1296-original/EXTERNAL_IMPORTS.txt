@@ -174,3 +174,4 @@ Mathlib.Tactic.Ring
 Mathlib.Tactic.SplitIfs
 Mathlib.Topology.Algebra.InfiniteSum.Basic
 Mathlib.Topology.Algebra.Order.Field
+Mathlib.Algebra.BigOperators.NatAntidiagonal

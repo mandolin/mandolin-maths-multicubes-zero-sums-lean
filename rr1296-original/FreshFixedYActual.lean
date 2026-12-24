@@ -1,0 +1,20 @@
+import RR1296D3KummerActualDegrees
+#print axioms RR1296D3KummerBezout.list4
+#print axioms RR1296D3KummerBezout.list7
+#print axioms RR1296D3KummerBezout.list5
+#print axioms RR1296D3KummerBezout.d_numeric_coeffs
+#print axioms RR1296D3KummerBezout.d_literal_four
+#print axioms RR1296D3KummerBezout.sample_d_literal
+#print axioms RR1296D3KummerBezout.nat_mod_cast
+#print axioms RR1296D3KummerBezout.q_numeric_coeffs
+#print axioms RR1296D3KummerBezout.q_literal_two
+#print axioms RR1296D3KummerBezout.sample_q2_literal
+#print axioms RR1296D3KummerBezout.q2Literal_scale
+#print axioms RR1296D3KummerBezout.actual_fixedY_literal_guards
+#print axioms RR1296D3KummerBezout.quarticLiteral_degree
+#print axioms RR1296D3KummerBezout.d0_degree
+#print axioms RR1296D3KummerBezout.d1_degree
+#print axioms RR1296D3KummerBezout.d2_degree
+#print axioms RR1296D3KummerBezout.d3_degree
+#print axioms RR1296D3KummerBezout.actual_d_degree
+#print axioms RR1296D3KummerBezout.actual_fixedY_guard_default
