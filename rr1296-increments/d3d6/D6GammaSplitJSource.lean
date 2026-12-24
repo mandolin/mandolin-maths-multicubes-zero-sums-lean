@@ -47,9 +47,10 @@ def jc (s:K):J K:=⟨s,0,0,0⟩
 def jx:J K:=⟨0,1,0,0⟩
 def splitJ (ctx:Ctx K)(s H j b c:K)(i:Fin 7):J K:=
  jeval ctx ![jc s,jc H,jx,jc j,jc b,jc c,jzero] (se (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) i)
+set_option maxHeartbeats 8000000 in
 lemma se_eval (s H x j b c:K)(i:Fin 7):
  AtlasD6GammaExpression.eval ![s,H,x,j,b,c,0] (se (.var 0) (.var 1) (.var 2) (.var 3) (.var 4) (.var 5) i)=rawSource s H x j b c i:=by
- fin_cases i <;> simp [se,rawSource,HB,II,PP,DD,AA,hp,hm,yy,xx,zz,AtlasD6GammaSplitRing.W,AtlasD6GammaExpression.eval,ev_add,ev_sub,ev_mul,ev_neg,ev_scale,ev_sq,ev_cb,ev_p6,mul_assoc,pow_two,neg_mul] <;> ring
+ fin_cases i <;> simp [se,rawSource,HB,II,PP,DD,AA,hp,hm,yy,xx,zz,AtlasD6GammaSplitRing.W,AtlasD6GammaExpression.eval,ev_add,ev_sub,ev_mul,ev_neg,ev_scale,ev_sq,ev_cb,ev_p6,mul_assoc,pow_two,neg_mul, sub_eq_add_neg] <;> ring
 lemma splitJ_read (φ:K→+*L)(u:L)(ctx:Ctx K)(s H j b c:K)(h:u^3=φ ctx.V)(i:Fin 7):
  pureRead φ u (splitJ ctx s H j b c i)=rawSource (φ s) (φ H) u (φ j) (φ b) (φ c) i:=by
  unfold splitJ
