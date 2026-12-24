@@ -7,7 +7,9 @@ export RR1296_ORDER="$order"
 mkdir -p oleans logs
 export LEAN_PATH="$root/oleans:${LEAN_PATH:-}"
 lean --version | tee logs/version.log
-grep -F 'version 4.30.0' logs/version.log
+expected="$(sed -n 's|^leanprover/lean4:v||p' "$root/../../lean-toolchain")"
+test -n "$expected"
+grep -F "version $expected," logs/version.log || { echo "Expected Lean $expected" >&2; exit 1; }
 if grep -qx D3IsolatedLabels "$order"; then
   mkdir -p oleans/Multicubes
   (cd "$root/../.." && lean -o "$root/oleans/Multicubes/RR1296Labels.olean" Multicubes/RR1296Labels.lean) 2>&1 | tee logs/main-labels.log
