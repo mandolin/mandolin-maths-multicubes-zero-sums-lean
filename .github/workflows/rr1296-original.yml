@@ -10,7 +10,7 @@ on:
       limit:
         description: 'Topological prefix count (maximum 2122)'
         required: true
-        default: '75'
+        default: '200'
         type: choice
         options: ['75', '200', '500', '1000', '2122']
 permissions:
@@ -43,6 +43,16 @@ jobs:
           test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           lean --version
           git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          lock = json.loads(Path("lake-manifest.json").read_text())
+          assert len(lock["packages"]) == 9
+          for p in lock["packages"]:
+              actual = subprocess.check_output(["git", "-C", str(Path(lock["packagesDir"]) / p["name"]), "rev-parse", "HEAD"], text=True).strip()
+              assert actual == p["rev"], (p["name"], actual, p["rev"])
+              print(p["name"], actual, "verified")
+          PY
       - name: Static source hashes and import-closure preflight
         run: lake env python3 ci/verify.py --preflight-only
       - name: Restore verified module cache
@@ -56,7 +66,7 @@ jobs:
             rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-
       - name: Compile frozen source modules and audit printed axioms
         env:
-          BUILD_LIMIT: ${{ inputs.limit || '75' }}
+          BUILD_LIMIT: ${{ inputs.limit || '200' }}
         run: lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
       - name: Preserve independent successfully compiled modules
         if: always() && steps.cache-restore.outputs.cache-hit != 'true'
