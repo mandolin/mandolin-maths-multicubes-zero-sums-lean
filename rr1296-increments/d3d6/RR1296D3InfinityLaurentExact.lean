@@ -27,7 +27,7 @@ theorem explicit_raw_substitution (m : Nat) (p : Fin 3 → Polynomial K) (W : Po
   intro a _
   exact actual_monomial _ _ _ _
 variable [CharZero K] [IsAlgClosed K]
-theorem exact_pole_in_some_actual_infinity (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K)
+theorem exact_pole_in_some_actual_infinity (m : Nat) (hm : 4 ≤ m) (p : Fin 3 → Polynomial K)
     (h : ∃ j : Fin 3, (p j).coeff (m-2*j.val)≠0) :
     ∃ a ∈ (infinityResiduePoly (K:=K)).roots, ∃ W : PowerSeries K,
       PowerSeries.constantCoeff W=a ∧
