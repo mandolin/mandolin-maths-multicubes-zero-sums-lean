@@ -1,0 +1,121 @@
+import D6Direct536LCMAll
+import D6Direct536SourceAll
+import D6Direct536IntegralPivotData
+import D6Direct536PivotRow0
+import D6Direct536PivotRow1
+import D6Direct536PivotRow2
+import D6Direct536PivotRow3
+import D6Direct536PivotRow4
+import D6Direct536PivotRow5
+import D6Direct536PivotRow6
+import D6Direct536PivotRow7
+import D6Direct536PivotRow8
+import D6Direct536PivotRow9
+import D6Direct536PivotRow10
+import D6Direct536PivotRow11
+import D6Direct536PivotRow12
+import D6Direct536PivotRow13
+import D6Direct536PivotRow14
+import D6Direct536PivotRow15
+import D6Direct536PivotRow16
+import D6Direct536PivotRow17
+import D6Direct536PivotRow18
+import D6Direct536PivotRow19
+import D6Direct536PivotRow20
+import D6Direct536PivotRow21
+import D6Direct536PivotRow22
+import D6Direct536PivotRow23
+import D6Direct536PivotRow24
+import D6Direct536PivotRow25
+import D6Direct536PivotRow26
+import D6Direct536IntegralPivotBlock0
+import D6Direct536IntegralPivotBlock1
+import D6Direct536IntegralPivotBlock2
+import D6Direct536IntegralPivotBlock3
+import D6Direct536IntegralPivotBlock4
+import D6Direct536IntegralPivotBlock5
+import D6Direct536IntegralPivotBlock6
+import D6Direct536IntegralPivotBlock7
+import D6Direct536IntegralPivotBlock8
+import D6Direct536IntegralPivotAll
+import D6Direct536OriginalDense
+import D6Direct536NormalizedReference
+import D6Direct536FieldReference
+#print axioms D6Direct536SourceAll.rowAt_source
+#print axioms D6Direct536SourceAll.actual_dense_kernel
+#print axioms D6Direct536Free.free_block
+#print axioms D6Direct536LCMAll.minimal_lc
+#print axioms D6Direct536IntegralPivotData.ARow_eq
+#print axioms D6Direct536IntegralPivotData.A_eq
+#print axioms D6Direct536IntegralPivotBlock0.left0
+#print axioms D6Direct536IntegralPivotBlock0.right0
+#print axioms D6Direct536IntegralPivotBlock0.left1
+#print axioms D6Direct536IntegralPivotBlock0.right1
+#print axioms D6Direct536IntegralPivotBlock0.left2
+#print axioms D6Direct536IntegralPivotBlock0.right2
+#print axioms D6Direct536IntegralPivotBlock1.left3
+#print axioms D6Direct536IntegralPivotBlock1.right3
+#print axioms D6Direct536IntegralPivotBlock1.left4
+#print axioms D6Direct536IntegralPivotBlock1.right4
+#print axioms D6Direct536IntegralPivotBlock1.left5
+#print axioms D6Direct536IntegralPivotBlock1.right5
+#print axioms D6Direct536IntegralPivotBlock2.left6
+#print axioms D6Direct536IntegralPivotBlock2.right6
+#print axioms D6Direct536IntegralPivotBlock2.left7
+#print axioms D6Direct536IntegralPivotBlock2.right7
+#print axioms D6Direct536IntegralPivotBlock2.left8
+#print axioms D6Direct536IntegralPivotBlock2.right8
+#print axioms D6Direct536IntegralPivotBlock3.left9
+#print axioms D6Direct536IntegralPivotBlock3.right9
+#print axioms D6Direct536IntegralPivotBlock3.left10
+#print axioms D6Direct536IntegralPivotBlock3.right10
+#print axioms D6Direct536IntegralPivotBlock3.left11
+#print axioms D6Direct536IntegralPivotBlock3.right11
+#print axioms D6Direct536IntegralPivotBlock4.left12
+#print axioms D6Direct536IntegralPivotBlock4.right12
+#print axioms D6Direct536IntegralPivotBlock4.left13
+#print axioms D6Direct536IntegralPivotBlock4.right13
+#print axioms D6Direct536IntegralPivotBlock4.left14
+#print axioms D6Direct536IntegralPivotBlock4.right14
+#print axioms D6Direct536IntegralPivotBlock5.left15
+#print axioms D6Direct536IntegralPivotBlock5.right15
+#print axioms D6Direct536IntegralPivotBlock5.left16
+#print axioms D6Direct536IntegralPivotBlock5.right16
+#print axioms D6Direct536IntegralPivotBlock5.left17
+#print axioms D6Direct536IntegralPivotBlock5.right17
+#print axioms D6Direct536IntegralPivotBlock6.left18
+#print axioms D6Direct536IntegralPivotBlock6.right18
+#print axioms D6Direct536IntegralPivotBlock6.left19
+#print axioms D6Direct536IntegralPivotBlock6.right19
+#print axioms D6Direct536IntegralPivotBlock6.left20
+#print axioms D6Direct536IntegralPivotBlock6.right20
+#print axioms D6Direct536IntegralPivotBlock7.left21
+#print axioms D6Direct536IntegralPivotBlock7.right21
+#print axioms D6Direct536IntegralPivotBlock7.left22
+#print axioms D6Direct536IntegralPivotBlock7.right22
+#print axioms D6Direct536IntegralPivotBlock7.left23
+#print axioms D6Direct536IntegralPivotBlock7.right23
+#print axioms D6Direct536IntegralPivotBlock8.left24
+#print axioms D6Direct536IntegralPivotBlock8.right24
+#print axioms D6Direct536IntegralPivotBlock8.left25
+#print axioms D6Direct536IntegralPivotBlock8.right25
+#print axioms D6Direct536IntegralPivotBlock8.left26
+#print axioms D6Direct536IntegralPivotBlock8.right26
+#print axioms D6Direct536IntegralPivotAll.all_left
+#print axioms D6Direct536IntegralPivotAll.all_right
+#print axioms D6Direct536IntegralPivotAll.eval_diag
+#print axioms D6Direct536IntegralPivotAll.eval_left
+#print axioms D6Direct536IntegralPivotAll.eval_right
+#print axioms D6Direct536OriginalDense.support_left
+#print axioms D6Direct536OriginalDense.support_right
+#print axioms D6Direct536OriginalDense.rowAt_source
+#print axioms D6Direct536OriginalDense.pivot_source
+#print axioms D6Direct536OriginalDense.dense_left
+#print axioms D6Direct536OriginalDense.dense_right
+#print axioms D6Direct536OriginalDense.actual_dense_kernel
+#print axioms D6Direct536OriginalDense.source_kernel_cancel
+#print axioms D6Direct536NormalizedReference.physical_free_eval
+#print axioms D6Direct536NormalizedReference.actual_physical_kernel
+#print axioms D6Direct536NormalizedReference.compare_physical_normalized
+#print axioms D6Direct536NormalizedReference.normalized_reference_exact
+#print axioms D6Direct536FieldReference.normalized_reference536_field
