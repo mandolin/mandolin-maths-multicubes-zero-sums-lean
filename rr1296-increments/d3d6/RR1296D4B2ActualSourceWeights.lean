@@ -12,6 +12,7 @@ theorem actual_U_weighted (r:K) (p : Nat→R) :
   have H : (∑ j : Fin 80,(if j.val+1+1≤1 then (1:K) else 0) • p (j.val+1+1))=0 := by
     apply Finset.sum_eq_zero
     intro j _; rw [if_neg (by omega),zero_smul]
+  change p 0 + (p 1 + (∑ j : Fin 80,(if j.val+1+1≤1 then (1:K) else 0) • p (j.val+1+1))) = p 0+p 1
   rw [H,add_zero]
 theorem actual_Ut_weighted (r:K) (p : Nat→R) :
     (∑ j : Fin 82,((newtonReg r (trace4 r fs) j.val).hi*(1:K)^(81-j.val)) • p j.val)=0 := by simp [actual_e_hi_zero]
@@ -23,6 +24,7 @@ theorem actual_W_weighted (r:K) (i:Fin 5) (p:Nat→R) :
   have H : (∑ j:Fin 79,(if j.val+1+1=1 then (-1:K) else 0) • p (j.val+1+1))=0 := by
     apply Finset.sum_eq_zero
     intro j _;rw [if_neg (by omega),zero_smul]
+  change -p 1 + (∑ j : Fin 79,(if j.val+1+1=1 then (-1:K) else 0) • p (j.val+1+1)) = -p 1
   rw [H,add_zero]
 #print axioms actual_U_weighted
 #print axioms actual_Ut_weighted
