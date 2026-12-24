@@ -9,7 +9,7 @@ noncomputable def rawAt (m : Nat) (p : Fin 3 → Polynomial K)
     (W : PowerSeries K) : LaurentSeries K :=
   ∑ j : Fin 3, ∑ a : Fin (m-2*j.val+1),
     single (-(a.val : Int)-2*j.val) ((p j).coeff a.val) * (W : LaurentSeries K)^j.val
-theorem normalization (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K) (W : PowerSeries K) :
+theorem normalization (m : Nat) (hm : 4 ≤ m) (p : Fin 3 → Polynomial K) (W : PowerSeries K) :
     single (m : Int) (1 : K) * rawAt m p W = (normalizedAt m p W : LaurentSeries K) := by
   classical
   unfold rawAt normalizedAt
@@ -31,12 +31,12 @@ theorem normalization (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K) (W : P
     have hj := j.isLt
     omega
   rw [h]
-theorem normalization_coeff (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K)
+theorem normalization_coeff (m : Nat) (hm : 4 ≤ m) (p : Fin 3 → Polynomial K)
     (W : PowerSeries K) :
     (rawAt m p W).coeff (-(m : Int)) = PowerSeries.constantCoeff (normalizedAt m p W) := by
   have H := congrArg (fun x : LaurentSeries K => x.coeff 0) (normalization m hm p W)
   simpa [HahnSeries.coeff_single_mul,PowerSeries.coeff_coe] using H
-theorem no_lower_coeff (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K)
+theorem no_lower_coeff (m : Nat) (hm : 4 ≤ m) (p : Fin 3 → Polynomial K)
     (W : PowerSeries K) (k : ℤ) (hk : k < -(m : Int)) :
     (rawAt m p W).coeff k=0 := by
   have H := congrArg (fun x : LaurentSeries K => x.coeff (k+(m : Int))) (normalization m hm p W)
