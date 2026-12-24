@@ -1,0 +1,31 @@
+import D6Direct527LCMAll
+import D6Direct527FieldReference
+#print axioms D6Direct527Source.label527_back
+#print axioms D6Direct527Source.denom_source
+#print axioms D6Direct527Source.fast_col
+#print axioms D6Direct527Source.weight_source
+#print axioms D6Direct527Source.sourceRow_inserted
+#print axioms D6Direct527Source.sourceRow_old
+#print axioms D6Direct527SourceAll.old_rows_same
+#print axioms D6Direct527SourceAll.source_sparse10
+#print axioms D6Direct527SourceAll.source_dense_all
+#print axioms D6Direct527SourceAll.source_dense_root
+#print axioms D6Direct527Checks.direct527_all
+#print axioms D6Direct527Free.free_block
+#print axioms D6Direct527LCMAll.lc_positive
+#print axioms D6Direct527LCMAll.minimal_lc
+#print axioms D6Direct527IntegralPivotAll.all_left
+#print axioms D6Direct527IntegralPivotAll.all_right
+#print axioms D6Direct527IntegralPivotAll.eval_left
+#print axioms D6Direct527IntegralPivotAll.eval_right
+#print axioms D6Direct527OriginalDense.rowAt_source
+#print axioms D6Direct527OriginalDense.pivot_source
+#print axioms D6Direct527OriginalDense.dense_left
+#print axioms D6Direct527OriginalDense.dense_right
+#print axioms D6Direct527OriginalDense.actual_dense_kernel
+#print axioms D6Direct527OriginalDense.source_kernel_cancel
+#print axioms D6Direct527NormalizedReference.physical_free_eval
+#print axioms D6Direct527NormalizedReference.actual_physical_kernel
+#print axioms D6Direct527NormalizedReference.compare_physical_normalized
+#print axioms D6Direct527NormalizedReference.normalized_reference_exact
+#print axioms D6Direct527FieldReference.normalized_reference527_field

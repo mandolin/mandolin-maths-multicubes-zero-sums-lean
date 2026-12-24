@@ -1,0 +1,58 @@
+import D6Direct528Data
+namespace D6Direct528Proofs
+open D6Direct528Data D6DirectWeightedBasisCore
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+theorem row19 (k:Nat)(hk:k<24):residual 19 k=zero6:=by
+  have h:k=0 ∨ k=1 ∨ k=2 ∨ k=3 ∨ k=4 ∨ k=5 ∨ k=6 ∨ k=7 ∨ k=8 ∨ k=9 ∨ k=10 ∨ k=11 ∨ k=12 ∨ k=13 ∨ k=14 ∨ k=15 ∨ k=16 ∨ k=17 ∨ k=18 ∨ k=19 ∨ k=20 ∨ k=21 ∨ k=22 ∨ k=23:=by omega
+  rcases h with h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h | h
+  · rw [h, residual_slim_eq 19 0 r19 c0 r19_exact c0_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 1 r19 c1 r19_exact c1_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 2 r19 c2 r19_exact c2_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 3 r19 c3 r19_exact c3_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 4 r19 c4 r19_exact c4_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 5 r19 c5 r19_exact c5_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 6 r19 c6 r19_exact c6_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 7 r19 c7 r19_exact c7_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 8 r19 c8 r19_exact c8_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 9 r19 c9 r19_exact c9_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 10 r19 c10 r19_exact c10_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 11 r19 c11 r19_exact c11_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 12 r19 c12 r19_exact c12_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 13 r19 c13 r19_exact c13_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 14 r19 c14 r19_exact c14_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 15 r19 c15 r19_exact c15_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 16 r19 c16 r19_exact c16_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 17 r19 c17 r19_exact c17_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 18 r19 c18 r19_exact c18_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 19 r19 c19 r19_exact c19_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 20 r19 c20 r19_exact c20_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 21 r19 c21 r19_exact c21_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 22 r19 c22 r19_exact c22_exact]
+    decide +kernel
+  · rw [h, residual_slim_eq 19 23 r19 c23 r19_exact c23_exact]
+    decide +kernel
+#print axioms row19
+end D6Direct528Proofs
