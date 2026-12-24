@@ -78,7 +78,7 @@ theorem A_overlap_laurent_map (W : PowerSeries K) (hc : PowerSeries.C (4:K)*W^3=
     unfold affineZ
     rw [single_pow]
     simp [mul_comm]
-theorem poleBound_iff_actual_overlap (n : Nat) (hn : 4≤n) (p : ActualAffine K) :
+theorem poleBound_iff_actual_overlap (n : Nat) (hn : 4 ≤ n) (p : ActualAffine K) :
     poleBound n p ↔ ∃ q : InfinityAffine K, it^n*overlapForward (algebraMap (ActualAffine K) (FiniteOverlap K) p)=
       algebraMap (InfinityAffine K) (InfinityOverlap K) q := by
   constructor
