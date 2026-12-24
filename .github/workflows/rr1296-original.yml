@@ -12,11 +12,11 @@ on:
         type: boolean
         default: false
       limit:
-        description: 'Topological prefix count (maximum 2122)'
+        description: 'Topological prefix count (0 = all manifest roots)'
         required: true
-        default: '2122'
+        default: '0'
         type: choice
-        options: ['75', '200', '500', '1000', '2122']
+        options: ['75', '200', '500', '1000', '2122', '0']
 permissions:
   contents: read
 concurrency:
@@ -71,14 +71,15 @@ jobs:
             rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-
       - name: Compile frozen source modules and audit printed axioms
         env:
-          BUILD_LIMIT: ${{ inputs.limit || '2122' }}
+          BUILD_LIMIT: ${{ inputs.limit || '0' }}
         run: |
           lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
           if [ "${{ inputs.clean }}" = true ]; then
             python3 - <<'PY'
           from pathlib import Path
           rows = Path(".rr1296-ci-cache/build-summary.tsv").read_text().splitlines()[1:]
-          assert len(rows) == int(__import__("os").environ["BUILD_LIMIT"])
+          limit = int(__import__("os").environ["BUILD_LIMIT"])
+          assert len(rows) == (limit or len(Path("BUILD_ORDER.txt").read_text().split()))
           assert all(row.endswith("\tpassed") for row in rows), "Clean replay must compile every module"
           print("Clean replay confirmed:", len(rows))
           PY
