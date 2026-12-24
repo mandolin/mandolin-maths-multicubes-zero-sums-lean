@@ -113,20 +113,20 @@ def kR (x:Fin 7→K):K:=nK (x 1) (x 2) (x 3) (dR x) (aR x) (fR x)
 lemma evD (x:Fin 7→K):eval x D=dR x:=rfl
 lemma evM (x:Fin 7→K):eval x M=mR x:=rfl
 lemma evA (x:Fin 7→K):eval x A=aR x:=by simp [A,aR,nA,eval,pow_two,mul_assoc]
-lemma evF (x:Fin 7→K):eval x F=fR x:=by simp only [F,ev_add,ev_sub,ev_mul,ev_sq,ev_scale,evM,evD,eval,fR,nF,Int.cast_ofNat,pow_two,mul_assoc]
+lemma evF (x:Fin 7→K):eval x F=fR x:=by simp only [F,ev_add,ev_sub,ev_mul,ev_sq,ev_scale,evM,evD,eval,fR,nF,Int.cast_ofNat,pow_two,mul_assoc] <;> ring
 lemma evU0 (x:Fin 7→K):eval x U0=u0R x:=by
- simp only [U0,ev_add,ev_sub,ev_mul,ev_cb,ev_scale,evA,evF,evD,eval,u0R,nU0,Int.cast_ofNat]
+ simp only [U0,ev_add,ev_sub,ev_mul,ev_cb,ev_scale,evA,evF,evD,eval,u0R,nU0,Int.cast_ofNat] <;> ring
 lemma evU1 (x:Fin 7→K):eval x U1=u1R x:=by
- simp only [U1,ev_add,ev_sub,ev_mul,ev_cb,ev_scale,evA,evF,evD,eval,u1R,nU1,Int.cast_ofNat]
+ simp only [U1,ev_add,ev_sub,ev_mul,ev_cb,ev_scale,evA,evF,evD,eval,u1R,nU1,Int.cast_ofNat] <;> ring
 lemma evE (x:Fin 7→K):eval x E=eR x:=by simp only [E,ev_mul,ev_cb,ev_scale,evM,eR,eval,Int.cast_ofNat]
-lemma evP (x:Fin 7→K):eval x P=pR x:=by simp only [P,ev_mul,ev_add,ev_sub,evE,evU0,evU1,eval,pR]
+lemma evP (x:Fin 7→K):eval x P=pR x:=by simp only [P,ev_mul,ev_add,ev_sub,evE,evU0,evU1,eval,pR] <;> ring
 lemma evQ (x:Fin 7→K):eval x Q=qR x:=by simp only [Q,ev_mul,ev_add,evU0,evU1,eval,qR]
 lemma evK (x:Fin 7→K):eval x K0=kR x:=by simp only [K0,ev_mul,ev_add,ev_scale,evA,evF,evD,kR,nK,Int.cast_ofNat,eval]
 lemma evV (x:Fin 7→K):(fun i=>eval x (V i))=![pR x,0,-pR x,0,0]:=by unfold V;rw [eval_vec5];simp [evP]
 lemma evW (x:Fin 7→K):(fun i=>eval x (W i))=![0,x 0^3*eR x-qR x,2*x 0*(x 1*eR x),x 0^3*eR x+qR x,-2*x 0*mR x*(24*x 3)*kR x]:=by
  unfold W
  rw [eval_vec5]
- simp only [ev_zero,ev_add,ev_sub,ev_mul,ev_cb,ev_scale,evE,evQ,evM,evK,eval,Int.cast_ofNat,Int.cast_neg]
+ simp only [ev_zero,ev_add,ev_sub,ev_mul,ev_cb,ev_scale,evE,evQ,evM,evK,eval,Int.cast_ofNat,Int.cast_neg,sub_eq_add_neg]
 lemma evA0 (x:Fin 7→K):(fun i=>eval x (A0 i))=![x 0,x 6,-x 0,0,-x 6]:=by unfold A0;rw [eval_vec5];rfl
 theorem rawExpr_eval (x:Fin 7→K):
  (fun i=>eval x (rawExpr i))=rawFirst (x 0) (x 1) (x 2) (x 3) (x 4) (x 5) (x 6):=by
@@ -141,7 +141,8 @@ theorem rawExpr_eval (x:Fin 7→K):
  have ha' (i:Fin 5):eval x (A0 i)=a i:=congrFun ha i
  unfold rawExpr
  simp only [ev_mul,ev_add,ev_sub,ev_scale,ev_polar,ev_cross,hv,hw,ha,hv',hw',ha',eval,Int.cast_ofNat]
- rfl
+ simp only [rawFirst, sub_eq_add_neg, v, w, a, pR, qR, eR, mR, dR, aR, fR, u0R, u1R, kR]
+ <;> rfl
 theorem rawExpr_pair_cube (ca cb:Ctx K)(x:Fin 7→Pair K)(ha:ca.x^3=ca.V+ca.n*ca.w)(hb:cb.x^3=cb.V+cb.n*cb.w):
  sumCube (fun i=>pval ca cb (evalP ca cb x (rawExpr i)))=0:=by
  simp_rw [eval_map ca cb x ha hb]
