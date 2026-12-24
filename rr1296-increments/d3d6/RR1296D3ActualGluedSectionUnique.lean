@@ -33,7 +33,7 @@ theorem finite_overlap_injective :
   intro x hx
   obtain ⟨n,rfl⟩ := hx
   exact pow_mem finite_s_regular _
-theorem poleBound_iff_unique_glued (n : Nat) (hn : 4≤n) (p : ActualAffine K) :
+theorem poleBound_iff_unique_glued (n : Nat) (hn : 4 ≤ n) (p : ActualAffine K) :
     poleBound n p ↔ ∃! q : InfinityAffine K,
       it^n*overlapForward (algebraMap (ActualAffine K) (FiniteOverlap K) p) =
       algebraMap (InfinityAffine K) (InfinityOverlap K) q := by
@@ -46,7 +46,7 @@ theorem poleBound_iff_unique_glued (n : Nat) (hn : 4≤n) (p : ActualAffine K) :
     exact hq'.symm.trans hq
   · rintro ⟨q,hq,_⟩
     exact ⟨q,hq⟩
-noncomputable def gluedSectionsEquiv (n : Nat) (hn : 4≤n) :
+noncomputable def gluedSectionsEquiv (n : Nat) (hn : 4 ≤ n) :
     {p : ActualAffine K // poleBound n p} ≃
       {pq : ActualAffine K × InfinityAffine K //
         it^n*overlapForward (algebraMap (ActualAffine K) (FiniteOverlap K) pq.1)=
