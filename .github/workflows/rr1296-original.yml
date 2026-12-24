@@ -60,7 +60,7 @@ jobs:
       - name: Static source hashes and import-closure preflight
         run: lake env python3 ci/verify.py --preflight-only
       - name: Restore verified module cache
-        if: github.event_name == 'workflow_dispatch' && !inputs.clean
+        if: github.event_name != 'workflow_dispatch' || !inputs.clean
         id: cache-restore
         uses: actions/cache/restore@v4
         with:
@@ -74,7 +74,7 @@ jobs:
           BUILD_LIMIT: ${{ inputs.limit || '2122' }}
         run: |
           lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
-          if [ "$GITHUB_EVENT_NAME" = push ] || [ "${{ inputs.clean }}" = true ]; then
+          if [ "${{ inputs.clean }}" = true ]; then
             python3 - <<'PY'
           from pathlib import Path
           rows = Path(".rr1296-ci-cache/build-summary.tsv").read_text().splitlines()[1:]
