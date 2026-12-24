@@ -1,0 +1,15 @@
+import D6Direct524OriginalDense
+import D6Direct525OriginalDense
+import D6Direct526NormalizedReference
+#print axioms D6DirectOriginalDenseCore.lookup_filtered_map
+#print axioms D6Direct524OriginalDense.pivot_source
+#print axioms D6Direct524OriginalDense.source_kernel_cancel
+#print axioms D6Direct525OriginalDense.pivot_source
+#print axioms D6Direct525OriginalDense.source_kernel_cancel
+#print axioms D6Direct526OriginalDense.pivot_source
+#print axioms D6Direct526OriginalDense.source_kernel_cancel
+#print axioms D6DirectOriginalNormalizationCore.prefix_difference_zero
+#print axioms D6Direct526NormalizedReference.physical_free_eval
+#print axioms D6Direct526NormalizedReference.compare_physical_normalized
+#print axioms D6Direct526NormalizedReference.normalized_reference_exact
+

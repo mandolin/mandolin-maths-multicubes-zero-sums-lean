@@ -1,0 +1,8 @@
+import D6Direct526IntegralPivotAll
+#print axioms D6Direct526IntegralPivotData.ARow_eq
+#print axioms D6Direct526IntegralPivotData.A_eq
+#print axioms D6Direct526IntegralPivotAll.all_left
+#print axioms D6Direct526IntegralPivotAll.all_right
+#print axioms D6Direct526IntegralPivotAll.eval_left
+#print axioms D6Direct526IntegralPivotAll.eval_right
+
