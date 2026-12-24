@@ -1,0 +1,66 @@
+name: RR1296 original 4.33.1 dependency-locked verification
+on:
+  push:
+    branches: [rr1296-original-4.33.1]
+    paths:
+      - 'rr1296-original/**'
+      - '.github/workflows/rr1296-original.yml'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Topological prefix count (maximum 2122)'
+        required: true
+        default: '75'
+        type: choice
+        options: ['75', '200', '500', '1000', '2122']
+permissions:
+  contents: read
+concurrency:
+  group: rr1296-original-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    defaults:
+      run:
+        working-directory: rr1296-original
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact Lean and locked Mathlib
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: rr1296-original
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'true'
+      - name: Verify toolchain and immutable manifest
+        run: |
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          lean --version
+          git diff --exit-code -- lake-manifest.json lakefile.toml lean-toolchain
+      - name: Static source hashes and import-closure preflight
+        run: lake env python3 ci/verify.py --preflight-only
+      - name: Restore verified module cache
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: rr1296-original/.rr1296-ci-cache
+          key: rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-${{ github.sha }}-
+            rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-
+      - name: Compile frozen source modules and audit printed axioms
+        env:
+          BUILD_LIMIT: ${{ inputs.limit || '75' }}
+        run: lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
+      - name: Preserve independent successfully compiled modules
+        if: always() && steps.cache-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: rr1296-original/.rr1296-ci-cache
+          key: rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
