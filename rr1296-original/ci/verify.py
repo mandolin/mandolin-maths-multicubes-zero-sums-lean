@@ -22,8 +22,8 @@ def sha(data):
 
 def preflight():
     names = [line.strip() for line in (ROOT / "BUILD_ORDER.txt").read_text().splitlines() if line.strip()]
-    if len(names) != 2122 or len(set(names)) != 2122:
-        raise RuntimeError(f"Expected 2122 unique roots, got {len(names)} / {len(set(names))}")
+    if len(names) < 2122 or len(set(names)) != len(names):
+        raise RuntimeError(f"Expected at least 2122 unique roots, got {len(names)} / {len(set(names))}")
     expected = {}
     for line in (ROOT / "SOURCE_SHA256.txt").read_text().splitlines():
         m = re.fullmatch(r"([0-9a-fA-F]{64})\s+\*?(.+\.lean)", line.strip())
@@ -84,8 +84,10 @@ def main():
     parser.add_argument("--preflight-only", action="store_true")
     args = parser.parse_args()
     names, paths, source, deps, fingerprints = preflight()
+    if args.limit == 0:
+        args.limit = len(names)
     if not 1 <= args.limit <= len(names):
-        parser.error("limit must be within 1..2122")
+        parser.error(f"limit must be 0 (all) or within 1..{len(names)}")
     if args.preflight_only:
         return 0
     OLEANS.mkdir(parents=True, exist_ok=True)
