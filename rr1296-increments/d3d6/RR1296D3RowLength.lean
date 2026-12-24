@@ -9,12 +9,12 @@ theorem actual_rows_length (b : RRLabel) :
     unfold rrH
     omega
   have hh : rrWeight b + rrL b + 18 = rrRowCount (rrN b) := by
-    unfold rrL rrRowCount rrN
+    unfold rrL rrRowCount rrN Multicubes.rrN
     unfold rrH at hb ⊢
     omega
   rw [← hh]
   simp [rrChartRows, List.finRange_succ, List.flatMap_map, rrSelectedRows, rrFixedSteps, rrVariableRows,
-    rrWeight, Fin.sum_univ_succ] <;> omega
+    rrWeight, Multicubes.rrWeight, Fin.sum_univ_succ] <;> omega
 
 #print axioms actual_rows_length
 end RR1296D3RowLength
