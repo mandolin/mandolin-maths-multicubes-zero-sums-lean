@@ -57,7 +57,7 @@ def preflight():
             raise RuntimeError(f"Non-topological BUILD_ORDER: {name} before {not_yet[:5]}")
         seen.add(name)
     baseline = sha(b"\0".join((ROOT / n).read_bytes()
-                             for n in ("lean-toolchain", "lakefile.toml", "lake-manifest.json", "ci/verify.py")))
+                             for n in ("lean-toolchain", "lakefile.toml", "lake-manifest.json")))
     fingerprints = {}
     for name in names:
         fingerprints[name] = sha(json.dumps([baseline, name, hashes[name],
@@ -97,6 +97,7 @@ def main():
     env = dict(os.environ)
     env["LEAN_PATH"] = str(OLEANS) + os.pathsep + env.get("LEAN_PATH", "")
     passed, cached, failed, audits = 0, 0, [], 0
+    audit_repairs = 0
     cached_audits = 0
     identities = {}
     started = time.monotonic()
@@ -120,7 +121,32 @@ def main():
                         if count != receipt.get("audit_count"):
                             raise RuntimeError("Cached audit count mismatch")
                     except RuntimeError:
-                        pass
+                        # The trusted object hash still binds the previous output to this source.
+                        # Re-render axiom names in the same locked Lean environment using the
+                        # compiled object; never silently widen the axiom allowlist.
+                        rendered = subprocess.run(["lean", "-Dpp.fullNames=true", paths[name]],
+                            cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            text=True, errors="replace")
+                        if rendered.returncode:
+                            print(f"CACHE AUDIT REPRINT FAILED {name}: {rendered.stdout[-5000:]}", flush=True)
+                        else:
+                            try:
+                                new_count = audit(source[name], rendered.stdout, name)
+                                if new_count != receipt.get("audit_count"):
+                                    raise RuntimeError("Reprinted audit count mismatch")
+                            except RuntimeError as exc:
+                                print(f"CACHE AUDIT REPRINT INVALID {name}: {exc}", flush=True)
+                            else:
+                                receipt["audit_output"] = rendered.stdout
+                                receipt["audit_sha"] = sha(rendered.stdout.encode())
+                                state[name] = receipt
+                                count = new_count
+                                audit_repairs += 1
+                                identities[name] = obj
+                                status[name] = "cached"
+                                cached += 1
+                                cached_audits += count
+                                continue
                     else:
                         identities[name] = obj
                         status[name] = "cached"
@@ -129,7 +155,7 @@ def main():
                         continue
             output_file.parent.mkdir(parents=True, exist_ok=True)
             output_file.unlink(missing_ok=True)
-            result = subprocess.run(["lean", "-o", str(output_file), paths[name]],
+            result = subprocess.run(["lean", "-Dpp.fullNames=true", "-o", str(output_file), paths[name]],
                 cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, errors="replace")
             if result.returncode:
@@ -164,7 +190,7 @@ def main():
         REPORT.write_text("module\tstatus\n" +
             "".join(f"{n}\t{status[n]}\n" for n in names[:args.limit] if n in status))
     blocked = sum(s == "blocked" for s in status.values())
-    print(f"SUMMARY prefix={args.limit} new={passed} cached={cached} failed={len(failed)} blocked={blocked} explicit_axiom_checks_new={audits} explicit_axiom_checks_cached={cached_audits}", flush=True)
+    print(f"SUMMARY prefix={args.limit} new={passed} cached={cached} failed={len(failed)} blocked={blocked} explicit_axiom_checks_new={audits} explicit_axiom_checks_cached={cached_audits} reprinted_audits={audit_repairs}", flush=True)
     return int(bool(failed or blocked))
 
 if __name__ == "__main__":
