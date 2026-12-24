@@ -22,10 +22,10 @@ theorem positive_branch_row_coeff (u i : K) (x y : Fin 4 → K)
   split_ifs <;> first | omega | simp
 theorem positive_branch_block_iff (u i : K) (x y : Fin 4 → K)
     (b : RRLabel) (v : Fin (rrColumnCount (rrN b)) → K)
-    (m : Nat) (hm : m≤3) (S : PowerSeries K)
+    (m : Nat) (hm : m ≤ 3) (S : PowerSeries K)
     (h0 : PowerSeries.constantCoeff S=1)
     (hc : S^6-1=PowerSeries.C (4:K)*(PowerSeries.X : PowerSeries K)^3) :
-    (∀ h<m, ∑ j, rrChartEntry u i x y (rrN b) (8,h)
+    (∀ h < m, ∑ j, rrChartEntry u i x y (rrN b) (8,h)
        ((rrMonomials (rrN b)).getD j.val (0,0))*v j=0) ↔
       (PowerSeries.X : PowerSeries K)^m ∣ actualAffineToRamified S hc (actualColumnPoleSpaceEquiv b v).val := by
   have hs : (PowerSeries.X : PowerSeries K)^3 ∣ S-PowerSeries.C (1:K) :=
