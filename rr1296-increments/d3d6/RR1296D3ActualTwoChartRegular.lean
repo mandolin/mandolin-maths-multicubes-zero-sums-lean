@@ -12,7 +12,7 @@ def regularInfinityRepresentation (n : Nat) (p : ActualAffine K) (q : InfinityAf
     ∀ hc : PowerSeries.C (4:K)*W^3=1-PowerSeries.X^6,
       single (n:ℤ) (1:K)*actualAffineToLaurent W hc p =
         ((infinityAffineToSeries W hc q : PowerSeries K) : LaurentSeries K)
-theorem poleBound_iff_regular_infinity (n : Nat) (hn : 4≤n) (p : ActualAffine K) :
+theorem poleBound_iff_regular_infinity (n : Nat) (hn : 4 ≤ n) (p : ActualAffine K) :
     poleBound n p ↔ ∃ q : InfinityAffine K, regularInfinityRepresentation n p q := by
   constructor
   · intro h
