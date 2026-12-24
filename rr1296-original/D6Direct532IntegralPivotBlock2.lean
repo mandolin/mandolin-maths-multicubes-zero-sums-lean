@@ -1,0 +1,3 @@
+import D6Direct532PivotRow6
+import D6Direct532PivotRow7
+import D6Direct532PivotRow8

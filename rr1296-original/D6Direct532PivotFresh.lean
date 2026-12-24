@@ -1,0 +1,19 @@
+import D6Direct532FieldReference
+#print axioms D6Direct532IntegralPivotData.ARow_eq
+#print axioms D6Direct532IntegralPivotData.A_eq
+#print axioms D6Direct532IntegralPivotAll.all_left
+#print axioms D6Direct532IntegralPivotAll.all_right
+#print axioms D6Direct532IntegralPivotAll.eval_diag
+#print axioms D6Direct532IntegralPivotAll.eval_left
+#print axioms D6Direct532IntegralPivotAll.eval_right
+#print axioms D6Direct532OriginalDense.rowAt_source
+#print axioms D6Direct532OriginalDense.pivot_source
+#print axioms D6Direct532OriginalDense.dense_left
+#print axioms D6Direct532OriginalDense.dense_right
+#print axioms D6Direct532OriginalDense.actual_dense_kernel
+#print axioms D6Direct532OriginalDense.source_kernel_cancel
+#print axioms D6Direct532NormalizedReference.physical_free_eval
+#print axioms D6Direct532NormalizedReference.actual_physical_kernel
+#print axioms D6Direct532NormalizedReference.compare_physical_normalized
+#print axioms D6Direct532NormalizedReference.normalized_reference_exact
+#print axioms D6Direct532FieldReference.normalized_reference532_field
