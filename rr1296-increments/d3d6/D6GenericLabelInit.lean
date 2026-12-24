@@ -70,6 +70,7 @@ theorem label_initial_residual {r j:Type*}[Fintype r][Fintype j]
       rw [degree_eq_natDegree hhs.1.ne_zero,hhs.2] at hg
       exact coeff_eq_zero_of_degree_lt (hg.trans_le (by exact_mod_cast (show x.dH≤k by omega)))
     have hc:=congrArg (fun p:K[X]=>p.coeff k) hsum
+    change ((actualCut NP (x.dH+28))%ₘ HP+HP*(actualCut NP (x.dH+28)/ₘ HP)).coeff k = (actualCut NP (x.dH+28)).coeff k at hc
     rw [coeff_add,hrem,zero_add,actualCut_coeff,if_neg (show ¬k<x.dH+28 by omega)] at hc
     exact hc
 #print axioms label_initial_residual
