@@ -26,10 +26,10 @@ theorem infinityResidue_nodup : (infinityResiduePoly (K:=K)).roots.Nodup := by
   exact ha0 hda
 noncomputable def leadingPolynomial (c : Fin 3 → K) : Polynomial K :=
   C (c 0)+C (c 1)*X+C (c 2)*X^2
-theorem leadingPolynomial_degree (c : Fin 3 → K) : (leadingPolynomial c).natDegree≤2 := by
+theorem leadingPolynomial_degree (c : Fin 3 → K) : (leadingPolynomial c).natDegree ≤ 2 := by
   unfold leadingPolynomial
-  have h1 : (C (c 1)*X).natDegree≤1 := natDegree_mul_le.trans (by simp)
-  have h2 : (C (c 2)*X^2).natDegree≤2 := natDegree_mul_le.trans (by simp)
+  have h1 : (C (c 1)*X).natDegree ≤ 1 := natDegree_mul_le.trans (by simp)
+  have h2 : (C (c 2)*X^2).natDegree ≤ 2 := natDegree_mul_le.trans (by simp)
   exact (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le (by simp) (h1.trans (by decide)))) h2)
 theorem leadingPolynomial_zero (c : Fin 3 → K) (h : leadingPolynomial c=0) : ∀ j, c j=0 := by
   intro j
