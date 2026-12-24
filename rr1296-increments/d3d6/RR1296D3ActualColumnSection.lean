@@ -4,7 +4,7 @@ open Polynomial D3Isolated RR1296D3ActualAffineNormalForm RR1296D3ActualBoundedN
 open RR1296D3ActualAffinePoleSpace RR1296D3ActualMonomialBasis RR1296D3Bridge
 open scoped BigOperators
 variable {K : Type*} [Field K] [CharZero K] [IsAlgClosed K]
-def monomialPairEquiv (n : Nat) (hn : 4≤n) :
+def monomialPairEquiv (n : Nat) (hn : 4 ≤ n) :
     (Σ j : Fin 3, Fin (n-2*j.val+1)) ≃ admissibleMonomial n where
   toFun s := chartIndex n hn s.1 s.2
   invFun a := ⟨⟨a.val.2,a.property.1⟩,⟨a.val.1,by
