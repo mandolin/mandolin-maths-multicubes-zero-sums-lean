@@ -35,7 +35,7 @@ theorem actual_map_eq_raw (m : Nat) (hm : 4 ≤ m) (p : Fin 3 → Polynomial K)
     intro a ha
     have hj := j.isLt
     exact hp j a (by omega)
-  rw [baseEval_expansion _ _ (by omega : (p j).natDegree<m-2*j.val+1),Finset.sum_mul]
+  rw [baseEval_expansion _ _ (Nat.lt_succ_of_le hd),Finset.sum_mul]
 variable [IsAlgClosed K]
 theorem actual_affine_pole_iff (n m : Nat) (hn : 4 ≤ n) (hnm : n ≤ m)
     (p : ActualAffine K) (hp : capped m (normalEquiv p)) :
