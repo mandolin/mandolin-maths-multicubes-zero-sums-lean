@@ -7,6 +7,10 @@ on:
       - '.github/workflows/rr1296-original.yml'
   workflow_dispatch:
     inputs:
+      clean:
+        description: 'Replay without any project module cache'
+        type: boolean
+        default: false
       limit:
         description: 'Topological prefix count (maximum 2122)'
         required: true
@@ -56,6 +60,7 @@ jobs:
       - name: Static source hashes and import-closure preflight
         run: lake env python3 ci/verify.py --preflight-only
       - name: Restore verified module cache
+        if: github.event_name == 'workflow_dispatch' && !inputs.clean
         id: cache-restore
         uses: actions/cache/restore@v4
         with:
@@ -67,7 +72,17 @@ jobs:
       - name: Compile frozen source modules and audit printed axioms
         env:
           BUILD_LIMIT: ${{ inputs.limit || '2122' }}
-        run: lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
+        run: |
+          lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
+          if [ "$GITHUB_EVENT_NAME" = push ] || [ "${{ inputs.clean }}" = true ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          rows = Path(".rr1296-ci-cache/build-summary.tsv").read_text().splitlines()[1:]
+          assert len(rows) == int(__import__("os").environ["BUILD_LIMIT"])
+          assert all(row.endswith("\tpassed") for row in rows), "Clean replay must compile every module"
+          print("Clean replay confirmed:", len(rows))
+          PY
+          fi
       - name: Preserve independent successfully compiled modules
         if: always() && steps.cache-restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
