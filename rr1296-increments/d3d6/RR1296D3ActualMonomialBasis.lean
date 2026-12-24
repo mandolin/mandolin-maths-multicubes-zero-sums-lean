@@ -30,7 +30,7 @@ theorem actual_monomials_length (n : Nat) (hn : 4≤n) :
   simp [rrMonomials,List.range_succ,List.flatMap_append,rrColumnCount]
   omega
 theorem actual_rrN_bound (b : RRLabel) : 4≤rrN b := by
-  unfold rrN
+  change 4 ≤ 6 + (11 + Multicubes.rrWeight b) / 3
   omega
 theorem pickedMonomial_admissible (b : RRLabel) (j : Fin (rrColumnCount (rrN b))) :
     (pickedMonomial b j).2<3 ∧ (pickedMonomial b j).1+2*(pickedMonomial b j).2≤rrN b := by
