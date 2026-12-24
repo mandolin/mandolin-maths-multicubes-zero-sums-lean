@@ -36,7 +36,7 @@ theorem rrN_le_23 (b : RRLabel) : rrN b≤23 := by
   have h5 := (b.2 1).isLt
   have h6 := (b.2 2).isLt
   have h7 := (b.2 3).isLt
-  simp [rrN,rrWeight,Fin.sum_univ_four]
+  simp [rrN,rrWeight,Multicubes.rrN,Multicubes.rrWeight,Fin.sum_univ_four]
   omega
 noncomputable def infinityColumn (b : RRLabel) (v : Fin (rrColumnCount (rrN b)) → K)
     (W : PowerSeries K) : PowerSeries K :=
