@@ -11,7 +11,7 @@ def poleBound (n : Nat) (p : ActualAffine K) : Prop :=
       ∀ hW : PowerSeries.C (4:K)*W^3=1-PowerSeries.X^6,
       ∀ k : ℤ, k< -(n:ℤ) → (actualAffineToLaurent W hW p).coeff k=0
 theorem automatic_cap (n : Nat) (p : Fin 3 → Polynomial K) :
-    ∃ m : Nat, n≤m ∧ capped m p := by
+    ∃ m : Nat, n ≤ m ∧ capped m p := by
   let m := n+4+∑ j : Fin 3, (p j).natDegree
   refine ⟨m,by dsimp [m]; omega,?_⟩
   intro j a ha
@@ -20,11 +20,11 @@ theorem automatic_cap (n : Nat) (p : Fin 3 → Polynomial K) :
   have hj := j.isLt
   dsimp [m] at ha
   exact coeff_eq_zero_of_natDegree_lt (by omega)
-theorem poleBound_iff (n : Nat) (hn : 4≤n) (p : ActualAffine K) :
+theorem poleBound_iff (n : Nat) (hn : 4 ≤ n) (p : ActualAffine K) :
     poleBound n p ↔ capped n (normalEquiv p) := by
   obtain ⟨m,hnm,hm⟩ := automatic_cap n (normalEquiv p)
   exact (actual_affine_pole_iff n m hn hnm p hm).symm
-noncomputable def poleSpaceEquiv (n : Nat) (hn : 4≤n) :
+noncomputable def poleSpaceEquiv (n : Nat) (hn : 4 ≤ n) :
     cappedNormalForms (K:=K) n ≃ {p : ActualAffine K // poleBound n p} where
   toFun v := ⟨normalEquiv.symm v.val,(poleBound_iff n hn _).mpr (by
     rw [LinearEquiv.apply_symm_apply]; exact v.property)⟩
