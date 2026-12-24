@@ -23,7 +23,7 @@ theorem baseEval_expansion (p : Polynomial K) (n : Nat) (hn : p.natDegree<n) :
       let f : Nat → LaurentSeries K := fun a => single (0:ℤ) (p.coeff a)*affineS^a
       change (∑ a ∈ Finset.range n, f a)=(∑ a : Fin n, f a.val)
       rw [Fin.sum_univ_eq_sum_range]
-theorem actual_map_eq_raw (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K)
+theorem actual_map_eq_raw (m : Nat) (hm : 4 ≤ m) (p : Fin 3 → Polynomial K)
     (hp : capped m p) (W : PowerSeries K)
     (hW : PowerSeries.C (4:K)*W^3=1-PowerSeries.X^6) :
     actualAffineToLaurent W hW ((normalEquiv (K:=K)).symm p)=rawAt m p W := by
@@ -37,14 +37,14 @@ theorem actual_map_eq_raw (m : Nat) (hm : 4≤m) (p : Fin 3 → Polynomial K)
     exact hp j a (by omega)
   rw [baseEval_expansion _ _ (by omega : (p j).natDegree<m-2*j.val+1),Finset.sum_mul]
 variable [IsAlgClosed K]
-theorem actual_affine_pole_iff (n m : Nat) (hn : 4≤n) (hnm : n≤m)
+theorem actual_affine_pole_iff (n m : Nat) (hn : 4 ≤ n) (hnm : n ≤ m)
     (p : ActualAffine K) (hp : capped m (normalEquiv p)) :
     capped n (normalEquiv p) ↔
       ∀ a ∈ (infinityResiduePoly (K:=K)).roots, ∀ W : PowerSeries K,
       PowerSeries.constantCoeff W=a →
       ∀ hW : PowerSeries.C (4:K)*W^3=1-PowerSeries.X^6,
       ∀ k : ℤ, k< -(n:ℤ) → (actualAffineToLaurent W hW p).coeff k=0 := by
-  have hm : 4≤m := hn.trans hnm
+  have hm : 4 ≤ m := hn.trans hnm
   have E (W : PowerSeries K) (hW : PowerSeries.C (4:K)*W^3=1-PowerSeries.X^6) :
       actualAffineToLaurent W hW p=rawAt m (normalEquiv p) W := by
     rw [←actual_map_eq_raw m hm _ hp W hW,LinearEquiv.symm_apply_apply]
