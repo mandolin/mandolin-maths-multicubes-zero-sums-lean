@@ -10,7 +10,7 @@ on:
       limit:
         description: 'Topological prefix count (maximum 2122)'
         required: true
-        default: '1000'
+        default: '2122'
         type: choice
         options: ['75', '200', '500', '1000', '2122']
 permissions:
@@ -66,7 +66,7 @@ jobs:
             rr1296-original-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('rr1296-original/lean-toolchain', 'rr1296-original/lake-manifest.json', 'rr1296-original/lakefile.toml') }}-
       - name: Compile frozen source modules and audit printed axioms
         env:
-          BUILD_LIMIT: ${{ inputs.limit || '1000' }}
+          BUILD_LIMIT: ${{ inputs.limit || '2122' }}
         run: lake env python3 ci/verify.py --limit "$BUILD_LIMIT"
       - name: Preserve independent successfully compiled modules
         if: always() && steps.cache-restore.outputs.cache-hit != 'true'
