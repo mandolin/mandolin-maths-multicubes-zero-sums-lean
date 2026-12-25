@@ -5898,5 +5898,49 @@
   ],
   [
     "D6Short568Fresh"
+  ],
+  [
+    "D6Direct569Data"
+  ],
+  [
+    "D6Direct569Free",
+    "D6Direct569LCM",
+    "D6Direct569Source",
+    "D6Direct569ResidualBlock0",
+    "D6Direct569ResidualBlock1",
+    "D6Direct569ResidualBlock2",
+    "D6Direct569ResidualBlock3",
+    "D6Direct569ResidualBlock4",
+    "D6Direct569IntegralPivotData"
+  ],
+  [
+    "D6Direct569LCMAll",
+    "D6Direct569SourceBlock0",
+    "D6Direct569All",
+    "D6Direct569IntegralPivotBlock0",
+    "D6Direct569IntegralPivotBlock1",
+    "D6Direct569IntegralPivotBlock2",
+    "D6Direct569IntegralPivotBlock3",
+    "D6Direct569IntegralPivotBlock4"
+  ],
+  [
+    "D6Direct569SourceMapAll",
+    "D6Direct569IntegralPivotAll"
+  ],
+  [
+    "D6Direct569SourceAll"
+  ],
+  [
+    "D6Direct569Physical",
+    "D6Direct569OriginalDense"
+  ],
+  [
+    "D6Direct569NormalizedReference"
+  ],
+  [
+    "D6Direct569FieldReference"
+  ],
+  [
+    "D6Short569Fresh"
   ]
 ]
