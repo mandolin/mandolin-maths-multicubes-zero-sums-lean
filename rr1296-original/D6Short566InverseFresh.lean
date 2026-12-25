@@ -1,0 +1,113 @@
+import D6Direct566ResidualBlock13
+import D6Direct566ResidualBlock14
+import D6Direct566ResidualBlock15
+import D6Direct566ResidualBlock16
+import D6Direct566All
+import D6Direct566SourceAll
+import D6Direct566IntegralPivotData
+import D6Direct566PivotRow0
+import D6Direct566PivotRow1
+import D6Direct566PivotRow2
+import D6Direct566PivotRow3
+import D6Direct566PivotRow4
+import D6Direct566PivotRow5
+import D6Direct566PivotRow6
+import D6Direct566PivotRow7
+import D6Direct566PivotRow8
+import D6Direct566PivotRow9
+import D6Direct566PivotRow10
+import D6Direct566PivotRow11
+import D6Direct566PivotRow12
+import D6Direct566PivotRow13
+import D6Direct566PivotRow14
+import D6Direct566PivotRow15
+import D6Direct566PivotRow16
+import D6Direct566PivotRow17
+import D6Direct566PivotRow18
+import D6Direct566PivotRow19
+import D6Direct566PivotRow20
+import D6Direct566PivotRow21
+import D6Direct566PivotRow22
+import D6Direct566PivotRow23
+import D6Direct566PivotRow24
+import D6Direct566PivotRow25
+import D6Direct566PivotRow26
+import D6Direct566PivotRow27
+import D6Direct566PivotRow28
+import D6Direct566PivotRow29
+import D6Direct566PivotRow30
+#print axioms D6Direct566Proofs.row26
+#print axioms D6Direct566Proofs.row27
+#print axioms D6Direct566Proofs.row28
+#print axioms D6Direct566Proofs.row29
+#print axioms D6Direct566Proofs.row30
+#print axioms D6Direct566Proofs.row31
+#print axioms D6Direct566Proofs.row32
+#print axioms D6Direct566Checks.direct566_all
+#print axioms D6Direct566SourceAll.rowAt_source
+#print axioms D6Direct566SourceAll.support_rows
+#print axioms D6Direct566SourceAll.actual_dense_kernel
+#print axioms D6Direct566IntegralPivotData.ARow_eq
+#print axioms D6Direct566IntegralPivotData.A_eq
+#print axioms D6Direct566IntegralPivotBlock0.left0
+#print axioms D6Direct566IntegralPivotBlock0.right0
+#print axioms D6Direct566IntegralPivotBlock0.left1
+#print axioms D6Direct566IntegralPivotBlock0.right1
+#print axioms D6Direct566IntegralPivotBlock0.left2
+#print axioms D6Direct566IntegralPivotBlock0.right2
+#print axioms D6Direct566IntegralPivotBlock1.left3
+#print axioms D6Direct566IntegralPivotBlock1.right3
+#print axioms D6Direct566IntegralPivotBlock1.left4
+#print axioms D6Direct566IntegralPivotBlock1.right4
+#print axioms D6Direct566IntegralPivotBlock1.left5
+#print axioms D6Direct566IntegralPivotBlock1.right5
+#print axioms D6Direct566IntegralPivotBlock2.left6
+#print axioms D6Direct566IntegralPivotBlock2.right6
+#print axioms D6Direct566IntegralPivotBlock2.left7
+#print axioms D6Direct566IntegralPivotBlock2.right7
+#print axioms D6Direct566IntegralPivotBlock2.left8
+#print axioms D6Direct566IntegralPivotBlock2.right8
+#print axioms D6Direct566IntegralPivotBlock3.left9
+#print axioms D6Direct566IntegralPivotBlock3.right9
+#print axioms D6Direct566IntegralPivotBlock3.left10
+#print axioms D6Direct566IntegralPivotBlock3.right10
+#print axioms D6Direct566IntegralPivotBlock3.left11
+#print axioms D6Direct566IntegralPivotBlock3.right11
+#print axioms D6Direct566IntegralPivotBlock4.left12
+#print axioms D6Direct566IntegralPivotBlock4.right12
+#print axioms D6Direct566IntegralPivotBlock4.left13
+#print axioms D6Direct566IntegralPivotBlock4.right13
+#print axioms D6Direct566IntegralPivotBlock4.left14
+#print axioms D6Direct566IntegralPivotBlock4.right14
+#print axioms D6Direct566IntegralPivotBlock5.left15
+#print axioms D6Direct566IntegralPivotBlock5.right15
+#print axioms D6Direct566IntegralPivotBlock5.left16
+#print axioms D6Direct566IntegralPivotBlock5.right16
+#print axioms D6Direct566IntegralPivotBlock5.left17
+#print axioms D6Direct566IntegralPivotBlock5.right17
+#print axioms D6Direct566IntegralPivotBlock6.left18
+#print axioms D6Direct566IntegralPivotBlock6.right18
+#print axioms D6Direct566IntegralPivotBlock6.left19
+#print axioms D6Direct566IntegralPivotBlock6.right19
+#print axioms D6Direct566IntegralPivotBlock6.left20
+#print axioms D6Direct566IntegralPivotBlock6.right20
+#print axioms D6Direct566IntegralPivotBlock7.left21
+#print axioms D6Direct566IntegralPivotBlock7.right21
+#print axioms D6Direct566IntegralPivotBlock7.left22
+#print axioms D6Direct566IntegralPivotBlock7.right22
+#print axioms D6Direct566IntegralPivotBlock7.left23
+#print axioms D6Direct566IntegralPivotBlock7.right23
+#print axioms D6Direct566IntegralPivotBlock8.left24
+#print axioms D6Direct566IntegralPivotBlock8.right24
+#print axioms D6Direct566IntegralPivotBlock8.left25
+#print axioms D6Direct566IntegralPivotBlock8.right25
+#print axioms D6Direct566IntegralPivotBlock8.left26
+#print axioms D6Direct566IntegralPivotBlock8.right26
+#print axioms D6Direct566IntegralPivotBlock9.left27
+#print axioms D6Direct566IntegralPivotBlock9.right27
+#print axioms D6Direct566IntegralPivotBlock9.left28
+#print axioms D6Direct566IntegralPivotBlock9.right28
+#print axioms D6Direct566IntegralPivotBlock9.left29
+#print axioms D6Direct566IntegralPivotBlock9.right29
+#print axioms D6Direct566IntegralPivotBlock10.left30
+#print axioms D6Direct566IntegralPivotBlock10.right30
