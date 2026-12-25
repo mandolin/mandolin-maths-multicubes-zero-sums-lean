@@ -34,6 +34,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install exact Lean and locked Mathlib
+        id: locked-install
+        continue-on-error: true
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: rr1296-original
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'true'
+      - name: Retry exact Lean and locked Mathlib installation once
+        if: steps.locked-install.outcome == 'failure'
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: rr1296-original

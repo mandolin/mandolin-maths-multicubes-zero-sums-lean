@@ -6396,5 +6396,58 @@
   ],
   [
     "D6Short579Fresh"
+  ],
+  [
+    "D6Direct580Data"
+  ],
+  [
+    "D6Direct580Free",
+    "D6Direct580LCM",
+    "D6Direct580Source",
+    "D6Direct580ResidualBlock0",
+    "D6Direct580ResidualBlock1",
+    "D6Direct580ResidualBlock2",
+    "D6Direct580ResidualBlock3",
+    "D6Direct580ResidualBlock4",
+    "D6Direct580ResidualBlock5",
+    "D6Direct580ResidualBlock6",
+    "D6Direct580IntegralPivotData"
+  ],
+  [
+    "D6Direct580LCMAll",
+    "D6Direct580SourceBlock0",
+    "D6Direct580SourceBlock1",
+    "D6Direct580SourceBlock2",
+    "D6Direct580SourceBlock3",
+    "D6Direct580SourceBlock4",
+    "D6Direct580SourceBlock5",
+    "D6Direct580SourceBlock6",
+    "D6Direct580All",
+    "D6Direct580IntegralPivotBlock0",
+    "D6Direct580IntegralPivotBlock1",
+    "D6Direct580IntegralPivotBlock2",
+    "D6Direct580IntegralPivotBlock3",
+    "D6Direct580IntegralPivotBlock4",
+    "D6Direct580IntegralPivotBlock5",
+    "D6Direct580IntegralPivotBlock6"
+  ],
+  [
+    "D6Direct580SourceMapAll",
+    "D6Direct580IntegralPivotAll"
+  ],
+  [
+    "D6Direct580SourceAll"
+  ],
+  [
+    "D6Direct580OriginalDense"
+  ],
+  [
+    "D6Direct580NormalizedReference"
+  ],
+  [
+    "D6Direct580FieldReference"
+  ],
+  [
+    "D6Short580Fresh"
   ]
 ]
