@@ -5498,5 +5498,65 @@
   ],
   [
     "D6Short563Fresh"
+  ],
+  [
+    "D6Direct564Data"
+  ],
+  [
+    "D6Direct564Free",
+    "D6Direct564LCM",
+    "D6Direct564Source"
+  ],
+  [
+    "D6Direct564LCMAll",
+    "D6Direct564SourceNew11",
+    "D6Direct564SourceNew12"
+  ],
+  [
+    "D6Direct564SourceAll"
+  ],
+  [
+    "D6Short564Anchor"
+  ],
+  [
+    "D6Short564Coeff"
+  ],
+  [
+    "D6Short564Small",
+    "D6Short564Col0",
+    "D6Short564Cols1",
+    "D6Short564Cols4",
+    "D6Short564Cols7A",
+    "D6Short564Cols7B",
+    "D6Short564Cols10A",
+    "D6Short564Cols10B",
+    "D6Short564Cols13A",
+    "D6Short564Cols13B",
+    "D6Short564Cols16A",
+    "D6Short564Cols16B",
+    "D6Short564Cols19A",
+    "D6Short564Cols19B",
+    "D6Short564Cols22A"
+  ],
+  [
+    "D6Short564Cols7",
+    "D6Short564Cols10",
+    "D6Short564Cols13",
+    "D6Short564Cols16",
+    "D6Short564Cols19",
+    "D6Short564Cols22",
+    "D6Short564Cancel"
+  ],
+  [
+    "D6Short564All"
+  ],
+  [
+    "D6Short564Kernel"
+  ],
+  [
+    "D6Short564Normalized"
+  ],
+  [
+    "D6Short564Fresh"
   ]
 ]
