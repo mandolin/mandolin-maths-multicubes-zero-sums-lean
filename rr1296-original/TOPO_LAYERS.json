@@ -5840,5 +5840,63 @@
   ],
   [
     "D6Short567Fresh"
+  ],
+  [
+    "D6Direct568Data"
+  ],
+  [
+    "D6Direct568Free",
+    "D6Direct568LCM",
+    "D6Direct568Source",
+    "D6Direct568Row0",
+    "D6Direct568Row1",
+    "D6Direct568Row2",
+    "D6Direct568Row3",
+    "D6Direct568Row4",
+    "D6Direct568Row5",
+    "D6Direct568Row6",
+    "D6Direct568Row7",
+    "D6Direct568Row8",
+    "D6Direct568Row9",
+    "D6Direct568Row10",
+    "D6Direct568Row11",
+    "D6Direct568Row12",
+    "D6Direct568Row13",
+    "D6Direct568Row14",
+    "D6Direct568IntegralPivotData"
+  ],
+  [
+    "D6Direct568LCMAll",
+    "D6Direct568SourceBlock0",
+    "D6Direct568SourceBlock1",
+    "D6Direct568SourceBlock2",
+    "D6Direct568SourceBlock3",
+    "D6Direct568SourceBlock4",
+    "D6Direct568All",
+    "D6Direct568IntegralPivotBlock0",
+    "D6Direct568IntegralPivotBlock1",
+    "D6Direct568IntegralPivotBlock2",
+    "D6Direct568IntegralPivotBlock3",
+    "D6Direct568IntegralPivotBlock4"
+  ],
+  [
+    "D6Direct568SourceMapAll",
+    "D6Direct568IntegralPivotAll"
+  ],
+  [
+    "D6Direct568SourceAll"
+  ],
+  [
+    "D6Direct568Physical",
+    "D6Direct568OriginalDense"
+  ],
+  [
+    "D6Direct568NormalizedReference"
+  ],
+  [
+    "D6Direct568FieldReference"
+  ],
+  [
+    "D6Short568Fresh"
   ]
 ]
