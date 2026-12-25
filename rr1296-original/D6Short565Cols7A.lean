@@ -1,0 +1,19 @@
+import D6Short565Coeff
+namespace D6Short565Checks
+open D6Short565Coeff D6DirectWeightedBasisCore RR1296Portable
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+local instance (p:Fin n→Prop) [d:(i:Fin n)→Decidable (p i)] : Decidable (∀ i,p i) := RR1296Portable.finForallDecidable n p d
+theorem j0_7:j0I 7=J0 7:=by rw [j0_sparse];decide +kernel
+#print axioms j0_7
+theorem j1_7:j1I 7=J1 7:=by rw [j1_sparse];decide +kernel
+#print axioms j1_7
+theorem cross7 (j:Fin 54):shortL 7 j.val=shortR 7 j.val:=by revert j;decide +kernel
+#print axioms cross7
+theorem j0_8:j0I 8=J0 8:=by rw [j0_sparse];decide +kernel
+#print axioms j0_8
+theorem j1_8:j1I 8=J1 8:=by rw [j1_sparse];decide +kernel
+#print axioms j1_8
+theorem cross8 (j:Fin 54):shortL 8 j.val=shortR 8 j.val:=by revert j;decide +kernel
+#print axioms cross8
+end D6Short565Checks
