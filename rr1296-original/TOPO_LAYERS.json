@@ -5136,5 +5136,60 @@
   ],
   [
     "D6Short558Fresh"
+  ],
+  [
+    "D6Direct558PivotRow0",
+    "D6Direct558PivotRow1",
+    "D6Direct558PivotRow2",
+    "D6Direct558PivotRow3",
+    "D6Direct558PivotRow4",
+    "D6Direct558PivotRow5",
+    "D6Direct558PivotRow6",
+    "D6Direct558PivotRow7",
+    "D6Direct558PivotRow8",
+    "D6Direct558PivotRow9",
+    "D6Direct558PivotRow10",
+    "D6Direct558PivotRow11",
+    "D6Direct558PivotRow12",
+    "D6Direct558PivotRow13",
+    "D6Direct558PivotRow14",
+    "D6Direct558PivotRow15",
+    "D6Direct558PivotRow16",
+    "D6Direct558PivotRow17",
+    "D6Direct558PivotRow18",
+    "D6Direct558PivotRow19",
+    "D6Direct558PivotRow20",
+    "D6Direct558PivotRow21",
+    "D6Direct558PivotRow22",
+    "D6Direct558PivotRow23",
+    "D6Direct558PivotRow24",
+    "D6Direct558PivotRow25",
+    "D6Direct558PivotRow26"
+  ],
+  [
+    "D6Direct558IntegralPivotBlock0",
+    "D6Direct558IntegralPivotBlock1",
+    "D6Direct558IntegralPivotBlock2",
+    "D6Direct558IntegralPivotBlock3",
+    "D6Direct558IntegralPivotBlock4",
+    "D6Direct558IntegralPivotBlock5",
+    "D6Direct558IntegralPivotBlock6",
+    "D6Direct558IntegralPivotBlock7",
+    "D6Direct558IntegralPivotBlock8"
+  ],
+  [
+    "D6Direct558IntegralPivotAll"
+  ],
+  [
+    "D6Direct558OriginalDense"
+  ],
+  [
+    "D6Direct558NormalizedReference"
+  ],
+  [
+    "D6Direct558FieldReference"
+  ],
+  [
+    "D6Short558SelectedFresh"
   ]
 ]
