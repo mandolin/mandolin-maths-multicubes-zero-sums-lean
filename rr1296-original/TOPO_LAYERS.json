@@ -5558,5 +5558,65 @@
   ],
   [
     "D6Short564Fresh"
+  ],
+  [
+    "D5FixedTableShared",
+    "D5MasterIndexCore"
+  ],
+  [
+    "D5FullFixedLabel1",
+    "D5FullFixedLabel2",
+    "D5FullFixedLabel3",
+    "D5FullFixedLabel4",
+    "D5FullFixedLabel5",
+    "D5FullFixedLabel81",
+    "D5FullFixedLabel162"
+  ],
+  [
+    "D5PinnedSourceBindingCore"
+  ],
+  [
+    "D5PinnedSourceCloseCore",
+    "D5PinnedSelectedBindingCore"
+  ],
+  [
+    "D5PinnedFinKernelCore",
+    "D5PinnedSelectedPivotCore",
+    "D5PinnedSelectedLexCore"
+  ],
+  [
+    "D5PinnedSelectedCloseCore",
+    "D5GenericFixedCore"
+  ],
+  [
+    "D5GenericLabel324",
+    "D5GenericLabel9",
+    "D5GenericLabel27",
+    "D5GenericSourceCore",
+    "D5GenericRegression7Complete",
+    "D5GenericLayoutCore",
+    "D5WeightedKernelCore",
+    "D5GenericLeftInverseCore"
+  ],
+  [
+    "D5PinnedAllGroupsCore",
+    "D5GenericLabel0",
+    "D5GenericLabel648",
+    "D5GenericLabel6",
+    "D5ExistingTenLayoutsCore",
+    "D5GenericLexLinearCore",
+    "D5GenericSourceLeftCore"
+  ],
+  [
+    "D5ActualGenericSource324",
+    "D5ActualGenericSource9",
+    "D5ActualGenericSource27",
+    "D5ActualOldGenericSourceCore",
+    "D5ActualGenericSource0",
+    "D5ActualGenericSource648",
+    "D5ActualGenericSource6"
+  ],
+  [
+    "D5All13LeftLexCore"
   ]
 ]
