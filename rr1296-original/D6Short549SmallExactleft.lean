@@ -1,0 +1,10 @@
+import D6Short549SmallData
+namespace D6Short549Small
+open D6Short549Anchor D6Short549Coeff D6RankTwoCore D6RankTwoSparseCore D6DirectWeightedBasisCore D6InjectiveRing D6DirectListSum RR1296D3DenseCancellation D6RankFourSmallCancel
+open D6RankTwo538Det (scalarI dotI ev_dot ev_scalar ev_add)
+set_option maxRecDepth 30000
+set_option maxHeartbeats 0
+local instance (p:Fin n→Prop) [d:(i:Fin n)→Decidable (p i)] : Decidable (∀ i,p i) := RR1296Portable.finForallDecidable n p d
+theorem small_left_exact (r c:Fin 4):dotI (List.range 4) (CI r.val) (fun j=>BI j c.val)=scalarI (if r=c then DB else 0):=by revert r c;decide +kernel
+#print axioms small_left_exact
+end D6Short549Small
