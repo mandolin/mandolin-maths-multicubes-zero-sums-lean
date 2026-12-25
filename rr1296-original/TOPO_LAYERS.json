@@ -6078,5 +6078,51 @@
   ],
   [
     "D6Short572Fresh"
+  ],
+  [
+    "D6Direct573Data"
+  ],
+  [
+    "D6Direct573Free",
+    "D6Direct573LCM",
+    "D6Direct573Source",
+    "D6Direct573ResidualBlock0",
+    "D6Direct573ResidualBlock1",
+    "D6Direct573ResidualBlock2",
+    "D6Direct573ResidualBlock3",
+    "D6Direct573ResidualBlock4",
+    "D6Direct573ResidualBlock5",
+    "D6Direct573IntegralPivotData"
+  ],
+  [
+    "D6Direct573LCMAll",
+    "D6Direct573SourceBlock0",
+    "D6Direct573All",
+    "D6Direct573IntegralPivotBlock0",
+    "D6Direct573IntegralPivotBlock1",
+    "D6Direct573IntegralPivotBlock2",
+    "D6Direct573IntegralPivotBlock3",
+    "D6Direct573IntegralPivotBlock4",
+    "D6Direct573IntegralPivotBlock5"
+  ],
+  [
+    "D6Direct573SourceMapAll",
+    "D6Direct573IntegralPivotAll"
+  ],
+  [
+    "D6Direct573SourceAll"
+  ],
+  [
+    "D6Direct573Physical",
+    "D6Direct573OriginalDense"
+  ],
+  [
+    "D6Direct573NormalizedReference"
+  ],
+  [
+    "D6Direct573FieldReference"
+  ],
+  [
+    "D6Short573Fresh"
   ]
 ]
