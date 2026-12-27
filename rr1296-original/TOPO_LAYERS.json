@@ -6676,5 +6676,8 @@
   ],
   [
     "RR1296D3CoeffConvPowerCore"
+  ],
+  [
+    "RR1296D3HornerCoeffEvalCore"
   ]
 ]
