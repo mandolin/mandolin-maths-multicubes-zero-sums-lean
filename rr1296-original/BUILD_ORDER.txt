@@ -4740,3 +4740,5 @@ RR1296D3CRowBoundsCore
 RR1296D3CDescriptorCore
 RR1296D3CMonomialCore
 RR1296D3CColumnOrderCore
+RR1296D3CLabelArityCore
+RR1296D3CDescriptorOrderCore

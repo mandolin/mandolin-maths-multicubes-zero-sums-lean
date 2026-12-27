@@ -6658,5 +6658,11 @@
   ],
   [
     "RR1296D3CColumnOrderCore"
+  ],
+  [
+    "RR1296D3CLabelArityCore"
+  ],
+  [
+    "RR1296D3CDescriptorOrderCore"
   ]
 ]
