@@ -6613,5 +6613,8 @@
     "RR1296D3GridMapsNoGaloisFreshMerged",
     "RR1296D3Torsion149Rows00to11",
     "RR1296D3SixDescentCore"
+  ],
+  [
+    "RR1296D3FractionPairCore"
   ]
 ]
