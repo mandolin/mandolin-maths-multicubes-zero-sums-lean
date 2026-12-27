@@ -4742,3 +4742,4 @@ RR1296D3CMonomialCore
 RR1296D3CColumnOrderCore
 RR1296D3CLabelArityCore
 RR1296D3CDescriptorOrderCore
+RR1296D3MonicCoeffUniquenessCore
