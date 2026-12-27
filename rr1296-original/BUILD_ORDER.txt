@@ -4738,3 +4738,5 @@ RR1296D3CSampleScalarCore
 RR1296D3CLabelIndexCore
 RR1296D3CRowBoundsCore
 RR1296D3CDescriptorCore
+RR1296D3CMonomialCore
+RR1296D3CColumnOrderCore

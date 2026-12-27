@@ -6652,5 +6652,11 @@
   ],
   [
     "RR1296D3CDescriptorCore"
+  ],
+  [
+    "RR1296D3CMonomialCore"
+  ],
+  [
+    "RR1296D3CColumnOrderCore"
   ]
 ]
