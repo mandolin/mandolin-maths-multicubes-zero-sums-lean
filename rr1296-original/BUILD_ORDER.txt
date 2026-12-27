@@ -4730,3 +4730,4 @@ RR1296D3MonicStepCore
 RR1296D3SourceRemainderVectorsCore
 RR1296D3DetLaplaceCore
 RR1296D3GridAllActiveUnitsCore
+RR1296D3GridPairGuardCore

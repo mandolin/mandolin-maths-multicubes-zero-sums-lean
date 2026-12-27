@@ -6628,5 +6628,8 @@
   ],
   [
     "RR1296D3GridAllActiveUnitsCore"
+  ],
+  [
+    "RR1296D3GridPairGuardCore"
   ]
 ]
