@@ -4735,3 +4735,4 @@ RR1296D3StandaloneQuarticGuardCore
 RR1296D3ClearedEvalBindingCore
 RR1296D3SixthAvoidanceCore
 RR1296D3CSampleScalarCore
+RR1296D3CLabelIndexCore
