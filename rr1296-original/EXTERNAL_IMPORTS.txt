@@ -184,3 +184,4 @@ Mathlib.RingTheory.Ideal.Int
 Mathlib.RingTheory.Norm.Defs
 Mathlib.RingTheory.TensorProduct.Maps
 Mathlib.Topology.Algebra.UniformRing
+Lean.Elab.Tactic
