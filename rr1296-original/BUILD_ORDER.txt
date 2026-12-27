@@ -4744,3 +4744,5 @@ RR1296D3CLabelArityCore
 RR1296D3CDescriptorOrderCore
 RR1296D3MonicCoeffUniquenessCore
 RR1296D3MonicShiftWitnessCore
+RR1296D3MonicHornerWitnessCore
+RR1296D3CoeffConvPowerCore
