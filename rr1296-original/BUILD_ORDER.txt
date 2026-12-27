@@ -4734,3 +4734,4 @@ RR1296D3GridPairGuardCore
 RR1296D3StandaloneQuarticGuardCore
 RR1296D3ClearedEvalBindingCore
 RR1296D3SixthAvoidanceCore
+RR1296D3CSampleScalarCore
